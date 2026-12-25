@@ -1,3436 +1,384 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Club Shop | Ngongotāhā AFC</title>
-
-    <meta
-        name="description"
-        content="Shop official Ngongotāhā AFC football shirts, shorts, socks, hoodies and club merchandise."
-    >
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        /* =========================================================
-           NGONGOTĀHĀ AFC CLUB SHOP
-           Page-specific styles
-           ========================================================= */
-
-        .shop-page {
-            --shop-orange: #fe4300;
-            --shop-orange-light: #ff914d;
-            --shop-dark: #0b0b0b;
-            --shop-panel: rgba(17, 17, 17, 0.94);
-            --shop-border: rgba(255, 145, 77, 0.24);
-
-            color: #eeeeee;
-            min-height: 100vh;
-        }
-
-        .shop-page *,
-        .shop-page *::before,
-        .shop-page *::after {
-            box-sizing: border-box;
-        }
-
-        .shop-page button,
-        .shop-page input,
-        .shop-page select {
-            font: inherit;
-        }
-
-        .shop-page button {
-            cursor: pointer;
-        }
-
-        .shop-container {
-            width: min(1240px, 92%);
-            margin: 0 auto;
-        }
-
-        /* =========================================================
-           NAVIGATION ADDITIONS
-           ========================================================= */
-
-        .shop-page .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .shop-page .shop-nav-actions {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 12px;
-            margin-left: auto;
-        }
-
-        .shop-page .shop-nav-bag {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-
-            position: relative;
-
-            min-height: 44px;
-            padding: 10px 16px;
-
-            color: #ffffff;
-            background: linear-gradient(
-                135deg,
-                #fe4300,
-                #ff6a00
-            );
-
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 30px;
-
-            font-weight: 800;
-            white-space: nowrap;
-
-            box-shadow: 0 4px 18px rgba(254, 67, 0, 0.25);
-
-            transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
-        }
-
-        .shop-page .shop-nav-bag.visible {
-            display: inline-flex;
-        }
-
-        .shop-page .shop-nav-bag:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 24px rgba(254, 67, 0, 0.4);
-        }
-
-        .shop-page .shop-bag-icon {
-            width: 22px;
-            height: 22px;
-            flex-shrink: 0;
-        }
-
-        .shop-page .shop-bag-count {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-
-            min-width: 23px;
-            height: 23px;
-            padding: 0 5px;
-
-            background: #ffffff;
-            color: #fe4300;
-
-            border-radius: 50%;
-            font-size: 12px;
-            font-weight: 900;
-        }
-
-        /* =========================================================
-           HERO
-           ========================================================= */
-
-        .shop-page .shop-hero {
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-
-            min-height: 550px;
-
-            display: flex;
-            align-items: center;
-
-            padding: 65px 0 70px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(5, 5, 5, 0.92) 0%,
-                    rgba(5, 5, 5, 0.74) 45%,
-                    rgba(5, 5, 5, 0.24) 100%
-                ),
-                url("background.jpg") center center / cover no-repeat;
-        }
-
-        .shop-page .shop-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-
-            background:
-                linear-gradient(
-                    0deg,
-                    rgba(5, 5, 5, 0.9) 0%,
-                    transparent 25%,
-                    transparent 80%,
-                    rgba(5, 5, 5, 0.28) 100%
-                );
-
-            pointer-events: none;
-        }
-
-        .shop-page .shop-hero-inner {
-            position: relative;
-            z-index: 1;
-
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            align-items: center;
-            gap: 15px;
-
-            width: min(1340px, 94%);
-            margin: 0 auto;
-        }
-
-        .shop-page .shop-hero-copy {
-            position: relative;
-            z-index: 3;
-            max-width: 520px;
-            padding: 25px 0;
-        }
-
-        .shop-page .shop-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-
-            margin-bottom: 20px;
-
-            color: #ffad78;
-
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .shop-page .shop-eyebrow::before {
-            content: "";
-            display: block;
-
-            width: 30px;
-            height: 3px;
-
-            background: #fe4300;
-            border-radius: 5px;
-        }
-
-        .shop-page .shop-hero h1 {
-            margin: 0 0 22px;
-
-            color: #ffffff;
-
-            font-size: clamp(42px, 5.5vw, 76px);
-            font-weight: 950;
-            line-height: 0.98;
-            letter-spacing: -2.5px;
-
-            text-transform: uppercase;
-        }
-
-        .shop-page .shop-hero h1 span {
-            display: block;
-            margin-top: 9px;
-            color: #ff6a00;
-        }
-
-        .shop-page .shop-hero-description {
-            max-width: 440px;
-            margin: 0 0 30px;
-
-            color: #e0e0e0;
-
-            font-size: 17px;
-            line-height: 1.8;
-        }
-
-        .shop-page .shop-primary-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-
-            min-height: 52px;
-            padding: 14px 25px;
-
-            color: #ffffff;
-            background: linear-gradient(
-                135deg,
-                #fe4300,
-                #ff6a00
-            );
-
-            border: 0;
-            border-radius: 5px;
-
-            font-size: 14px;
-            font-weight: 900;
-            letter-spacing: 0.6px;
-            text-decoration: none;
-            text-transform: uppercase;
-
-            box-shadow: 0 8px 25px rgba(254, 67, 0, 0.22);
-
-            transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
-        }
-
-        .shop-page .shop-primary-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 32px rgba(254, 67, 0, 0.36);
-        }
-
-        .shop-page .shop-primary-button:focus-visible,
-        .shop-page .shop-secondary-button:focus-visible,
-        .shop-page .shop-product-add:focus-visible,
-        .shop-page .shop-nav-bag:focus-visible {
-            outline: 3px solid #ffffff;
-            outline-offset: 4px;
-        }
-
-        /* The transparent cutout of the shirt, shorts and hoodie */
-
-        .shop-page .shop-hero-art {
-            position: relative;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            min-width: 0;
-            min-height: 390px;
-        }
-
-        .shop-page .shop-hero-art img {
-            display: block;
-
-            width: 100%;
-            max-width: 780px;
-            max-height: 500px;
-
-            object-fit: contain;
-            object-position: center;
-
-            /*
-              This image should be a transparent PNG or WebP.
-              Its transparent areas allow background.jpg to show through.
-            */
-
-            background: transparent;
-            border: 0;
-            box-shadow: none;
-
-            filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
-
-            animation: shopHeroFloat 6s ease-in-out infinite;
-        }
-
-        @keyframes shopHeroFloat {
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-9px);
-            }
-        }
-
-        .shop-page .shop-hero-art-fallback {
-            display: none;
-
-            max-width: 440px;
-            padding: 25px;
-
-            color: #cccccc;
-            background: rgba(0, 0, 0, 0.5);
-
-            border: 1px dashed rgba(255, 145, 77, 0.6);
-            border-radius: 8px;
-
-            text-align: center;
-            line-height: 1.7;
-        }
-
-        /* =========================================================
-           SHOP BENEFITS STRIP
-           ========================================================= */
-
-        .shop-page .shop-benefits {
-            position: relative;
-            z-index: 2;
-
-            background: rgba(10, 10, 10, 0.96);
-            border-top: 1px solid rgba(255, 145, 77, 0.15);
-            border-bottom: 1px solid rgba(255, 145, 77, 0.15);
-        }
-
-        .shop-page .shop-benefits-inner {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-
-            padding: 24px 0;
-        }
-
-        .shop-page .shop-benefit {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 13px;
-        }
-
-        .shop-page .shop-benefit-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 43px;
-            height: 43px;
-            flex-shrink: 0;
-
-            color: #ff914d;
-            background: rgba(254, 67, 0, 0.12);
-
-            border: 1px solid rgba(255, 145, 77, 0.22);
-            border-radius: 50%;
-
-            font-size: 19px;
-        }
-
-        .shop-page .shop-benefit strong {
-            display: block;
-            margin-bottom: 4px;
-
-            color: #ffffff;
-            font-size: 13px;
-        }
-
-        .shop-page .shop-benefit span {
-            display: block;
-
-            color: #aaaaaa;
-            font-size: 11px;
-            line-height: 1.5;
-        }
-
-        /* =========================================================
-           CATALOGUE
-           ========================================================= */
-
-        .shop-page .shop-catalogue {
-            padding: 75px 0 90px;
-
-            background:
-                linear-gradient(
-                    rgba(5, 5, 5, 0.93),
-                    rgba(5, 5, 5, 0.96)
-                ),
-                url("background.jpg") center / cover fixed;
-        }
-
-        .shop-page .shop-section-heading {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 25px;
-
-            margin-bottom: 35px;
-        }
-
-        .shop-page .shop-section-heading h2 {
-            margin: 0 0 10px;
-
-            color: #ffffff;
-            font-size: clamp(29px, 3vw, 43px);
-            font-weight: 950;
-            line-height: 1.1;
-            letter-spacing: -1px;
-            text-transform: uppercase;
-        }
-
-        .shop-page .shop-section-heading h2 span {
-            color: #ff6a00;
-        }
-
-        .shop-page .shop-section-heading p {
-            max-width: 650px;
-            margin: 0;
-
-            color: #bdbdbd;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .shop-page .shop-search {
-            width: min(290px, 100%);
-            flex-shrink: 0;
-        }
-
-        .shop-page .shop-search input {
-            width: 100%;
-            min-height: 46px;
-            padding: 12px 15px;
-
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.06);
-
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 4px;
-
-            outline: none;
-        }
-
-        .shop-page .shop-search input:focus {
-            border-color: #ff6a00;
-            box-shadow: 0 0 0 3px rgba(254, 67, 0, 0.13);
-        }
-
-        .shop-page .shop-search input::placeholder {
-            color: #999999;
-        }
-
-        .shop-page .shop-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-
-            margin-bottom: 35px;
-        }
-
-        .shop-page .shop-filter-button {
-            padding: 11px 18px;
-
-            color: #d0d0d0;
-            background: rgba(255, 255, 255, 0.04);
-
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 3px;
-
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-
-            transition:
-                color 0.2s ease,
-                background 0.2s ease,
-                border-color 0.2s ease;
-        }
-
-        .shop-page .shop-filter-button:hover,
-        .shop-page .shop-filter-button.active {
-            color: #ffffff;
-            background: #fe4300;
-            border-color: #fe4300;
-        }
-
-        .shop-page .shop-product-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .shop-page .shop-product-card {
-            display: flex;
-            flex-direction: column;
-
-            min-width: 0;
-            overflow: hidden;
-
-            background: rgba(17, 17, 17, 0.96);
-
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 7px;
-
-            transition:
-                transform 0.25s ease,
-                border-color 0.25s ease,
-                box-shadow 0.25s ease;
-        }
-
-        .shop-page .shop-product-card:hover {
-            transform: translateY(-5px);
-
-            border-color: rgba(255, 106, 0, 0.65);
-
-            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
-        }
-
-        .shop-page .shop-product-card[hidden] {
-            display: none !important;
-        }
-
-        .shop-page .shop-product-image {
-            position: relative;
-            overflow: hidden;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            aspect-ratio: 1 / 0.86;
-
-            background:
-                radial-gradient(
-                    circle at 50% 35%,
-                    rgba(255, 106, 0, 0.13),
-                    transparent 65%
-                ),
-                #161616;
-
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-        }
-
-        .shop-page .shop-product-image img {
-            display: block;
-
-            width: 100%;
-            height: 100%;
-
-            object-fit: contain;
-            padding: 18px;
-
-            transition: transform 0.4s ease;
-        }
-
-        .shop-page .shop-product-card:hover .shop-product-image img {
-            transform: scale(1.045);
-        }
-
-        .shop-page .shop-product-image-fallback {
-            display: none;
-
-            position: absolute;
-            inset: 0;
-
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 10px;
-
-            padding: 20px;
-
-            color: #aaaaaa;
-            text-align: center;
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        .shop-page .shop-product-image-fallback-symbol {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 54px;
-            height: 54px;
-
-            color: #ff914d;
-            background: rgba(254, 67, 0, 0.1);
-
-            border: 1px solid rgba(255, 145, 77, 0.25);
-            border-radius: 50%;
-
-            font-size: 24px;
-        }
-
-        .shop-page .shop-product-badge {
-            position: absolute;
-            top: 13px;
-            left: 13px;
-            z-index: 2;
-
-            padding: 7px 10px;
-
-            color: #ffffff;
-            background: #fe4300;
-
-            border-radius: 3px;
-
-            font-size: 9px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .shop-page .shop-product-content {
-            display: flex;
-            flex: 1;
-            flex-direction: column;
-
-            padding: 21px;
-        }
-
-        .shop-page .shop-product-category {
-            margin-bottom: 8px;
-
-            color: #ff914d;
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .shop-page .shop-product-content h3 {
-            margin: 0 0 9px;
-
-            color: #ffffff;
-            font-size: 19px;
-            font-weight: 850;
-            line-height: 1.35;
-        }
-
-        .shop-page .shop-product-description {
-            min-height: 42px;
-            margin: 0 0 18px;
-
-            color: #aaaaaa;
-            font-size: 12px;
-            line-height: 1.7;
-        }
-
-        .shop-page .shop-product-price {
-            margin: auto 0 18px;
-
-            color: #ffffff;
-            font-size: 25px;
-            font-weight: 950;
-            letter-spacing: -0.5px;
-        }
-
-        .shop-page .shop-product-price small {
-            margin-left: 5px;
-
-            color: #999999;
-            font-size: 10px;
-            font-weight: 500;
-            letter-spacing: 0;
-        }
-
-        .shop-page .shop-product-options {
-            margin-bottom: 15px;
-        }
-
-        .shop-page .shop-product-options label {
-            display: block;
-            margin-bottom: 7px;
-
-            color: #cccccc;
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        .shop-page .shop-size-select {
-            width: 100%;
-            min-height: 43px;
-            padding: 10px 12px;
-
-            color: #ffffff;
-            background: #202020;
-
-            border: 1px solid #393939;
-            border-radius: 3px;
-
-            outline: none;
-        }
-
-        .shop-page .shop-size-select:focus {
-            border-color: #ff6a00;
-        }
-
-        .shop-page .shop-size-select option {
-            color: #ffffff;
-            background: #202020;
-        }
-
-        .shop-page .shop-product-add {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-
-            width: 100%;
-            min-height: 48px;
-            padding: 12px 15px;
-
-            color: #ffffff;
-            background: transparent;
-
-            border: 1px solid #fe4300;
-            border-radius: 3px;
-
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
-
-            transition:
-                color 0.2s ease,
-                background 0.2s ease,
-                transform 0.2s ease;
-        }
-
-        .shop-page .shop-product-add:hover {
-            color: #ffffff;
-            background: #fe4300;
-        }
-
-        .shop-page .shop-product-add:active {
-            transform: scale(0.98);
-        }
-
-        .shop-page .shop-product-add svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .shop-page .shop-empty-results {
-            display: none;
-
-            padding: 45px 20px;
-
-            color: #aaaaaa;
-            background: rgba(255, 255, 255, 0.03);
-
-            border: 1px dashed rgba(255, 255, 255, 0.15);
-            border-radius: 5px;
-
-            text-align: center;
-        }
-
-        .shop-page .shop-empty-results.visible {
-            display: block;
-        }
-
-        /* =========================================================
-           SHOP INFORMATION
-           ========================================================= */
-
-        .shop-page .shop-information {
-            padding: 65px 0;
-
-            background: rgba(12, 12, 12, 0.97);
-
-            border-top: 1px solid rgba(255, 145, 77, 0.13);
-        }
-
-        .shop-page .shop-information-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 35px;
-        }
-
-        .shop-page .shop-information-card {
-            padding: 30px;
-
-            background: rgba(255, 255, 255, 0.025);
-
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
-        }
-
-        .shop-page .shop-information-card h3 {
-            margin: 0 0 12px;
-
-            color: #ffffff;
-            font-size: 20px;
-            font-weight: 900;
-        }
-
-        .shop-page .shop-information-card h3 span {
-            color: #ff6a00;
-        }
-
-        .shop-page .shop-information-card p {
-            margin: 0;
-
-            color: #b5b5b5;
-            font-size: 13px;
-            line-height: 1.9;
-        }
-
-        .shop-page .shop-information-card a {
-            color: #ff914d;
-            text-decoration: none;
-        }
-
-        .shop-page .shop-information-card a:hover {
-            text-decoration: underline;
-        }
-
-        /* =========================================================
-           SHOPPING BAG DRAWER
-           ========================================================= */
-
-        .shop-page .shop-drawer-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 2000;
-
-            background: rgba(0, 0, 0, 0.74);
-            backdrop-filter: blur(4px);
-
-            opacity: 0;
-            visibility: hidden;
-
-            transition:
-                opacity 0.25s ease,
-                visibility 0.25s ease;
-        }
-
-        .shop-page .shop-drawer-overlay.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .shop-page .shop-drawer {
-            position: fixed;
-            top: 0;
-            right: 0;
-            z-index: 2001;
-
-            display: flex;
-            flex-direction: column;
-
-            width: min(460px, 100%);
-            height: 100dvh;
-            max-height: 100%;
-
-            color: #eeeeee;
-            background: #101010;
-
-            border-left: 1px solid rgba(255, 145, 77, 0.28);
-
-            box-shadow: -15px 0 60px rgba(0, 0, 0, 0.4);
-
-            transform: translateX(105%);
-            visibility: hidden;
-
-            transition:
-                transform 0.3s ease,
-                visibility 0.3s ease;
-        }
-
-        .shop-page .shop-drawer.open {
-            transform: translateX(0);
-            visibility: visible;
-        }
-
-        .shop-page .shop-drawer-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-
-            padding: 23px 24px;
-
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .shop-page .shop-drawer-header h2 {
-            margin: 0;
-
-            color: #ffffff;
-            font-size: 23px;
-            font-weight: 900;
-        }
-
-        .shop-page .shop-drawer-header h2 span {
-            color: #ff6a00;
-        }
-
-        .shop-page .shop-icon-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 40px;
-            height: 40px;
-            flex-shrink: 0;
-
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.06);
-
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 50%;
-
-            font-size: 22px;
-            line-height: 1;
-
-            transition:
-                background 0.2s ease,
-                border-color 0.2s ease;
-        }
-
-        .shop-page .shop-icon-button:hover {
-            background: #fe4300;
-            border-color: #fe4300;
-        }
-
-        .shop-page .shop-drawer-items {
-            flex: 1;
-            overflow-y: auto;
-
-            padding: 20px 24px;
-        }
-
-        .shop-page .shop-cart-empty {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-
-            min-height: 300px;
-            padding: 20px;
-
-            color: #aaaaaa;
-            text-align: center;
-        }
-
-        .shop-page .shop-cart-empty-icon {
-            margin-bottom: 15px;
-            color: #ff6a00;
-            font-size: 42px;
-        }
-
-        .shop-page .shop-cart-empty h3 {
-            margin: 0 0 10px;
-
-            color: #ffffff;
-            font-size: 18px;
-        }
-
-        .shop-page .shop-cart-empty p {
-            margin: 0;
-
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .shop-page .shop-cart-item {
-            display: grid;
-            grid-template-columns: 82px minmax(0, 1fr);
-            gap: 14px;
-
-            padding: 17px 0;
-
-            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-        }
-
-        .shop-page .shop-cart-item-image {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 82px;
-            height: 95px;
-            overflow: hidden;
-
-            background: #1a1a1a;
-
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 4px;
-        }
-
-        .shop-page .shop-cart-item-image img {
-            width: 100%;
-            height: 100%;
-
-            object-fit: contain;
-            padding: 5px;
-        }
-
-        .shop-page .shop-cart-item h3 {
-            margin: 0 0 5px;
-
-            color: #ffffff;
-            font-size: 14px;
-            line-height: 1.4;
-        }
-
-        .shop-page .shop-cart-item-meta {
-            margin-bottom: 8px;
-
-            color: #aaaaaa;
-            font-size: 11px;
-        }
-
-        .shop-page .shop-cart-item-price {
-            margin-bottom: 10px;
-
-            color: #ff914d;
-            font-size: 14px;
-            font-weight: 900;
-        }
-
-        .shop-page .shop-cart-item-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .shop-page .shop-quantity-control {
-            display: inline-flex;
-            align-items: center;
-
-            overflow: hidden;
-
-            border: 1px solid #393939;
-            border-radius: 3px;
-        }
-
-        .shop-page .shop-quantity-control button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 30px;
-            height: 29px;
-
-            color: #ffffff;
-            background: #202020;
-
-            border: 0;
-            font-size: 16px;
-        }
-
-        .shop-page .shop-quantity-control button:hover {
-            background: #fe4300;
-        }
-
-        .shop-page .shop-quantity-control span {
-            min-width: 28px;
-
-            color: #ffffff;
-            font-size: 12px;
-            text-align: center;
-        }
-
-        .shop-page .shop-remove-item {
-            padding: 5px 0;
-
-            color: #ff8d72;
-            background: transparent;
-
-            border: 0;
-
-            font-size: 11px;
-            text-decoration: underline;
-        }
-
-        .shop-page .shop-drawer-footer {
-            padding: 22px 24px 25px;
-
-            background: #151515;
-
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .shop-page .shop-subtotal-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-
-            margin-bottom: 9px;
-        }
-
-        .shop-page .shop-subtotal-row span:first-child {
-            color: #cccccc;
-            font-size: 14px;
-        }
-
-        .shop-page .shop-subtotal-row strong {
-            color: #ffffff;
-            font-size: 24px;
-            font-weight: 950;
-        }
-
-        .shop-page .shop-drawer-note {
-            margin: 0 0 18px;
-
-            color: #999999;
-            font-size: 11px;
-            line-height: 1.7;
-        }
-
-        .shop-page .shop-checkout-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-
-            width: 100%;
-            min-height: 51px;
-            padding: 13px 16px;
-
-            color: #ffffff;
-            background: linear-gradient(135deg, #fe4300, #ff6a00);
-
-            border: 0;
-            border-radius: 3px;
-
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-
-            transition:
-                opacity 0.2s ease,
-                transform 0.2s ease;
-        }
-
-        .shop-page .shop-checkout-button:hover {
-            transform: translateY(-2px);
-        }
-
-        .shop-page .shop-checkout-button:disabled {
-            cursor: not-allowed;
-            opacity: 0.45;
-            transform: none;
-        }
-
-        .shop-page .shop-continue-shopping {
-            display: block;
-
-            width: 100%;
-            margin-top: 13px;
-            padding: 8px;
-
-            color: #bbbbbb;
-            background: transparent;
-
-            border: 0;
-
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .shop-page .shop-continue-shopping:hover {
-            color: #ff914d;
-        }
-
-        /* =========================================================
-           CHECKOUT WORK-IN-PROGRESS MODAL
-           ========================================================= */
-
-        .shop-page .shop-modal-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 3000;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            padding: 20px;
-
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
-
-            opacity: 0;
-            visibility: hidden;
-
-            transition:
-                opacity 0.25s ease,
-                visibility 0.25s ease;
-        }
-
-        .shop-page .shop-modal-overlay.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .shop-page .shop-modal {
-            position: relative;
-
-            width: min(480px, 100%);
-            max-height: 90dvh;
-            overflow-y: auto;
-
-            padding: 38px 30px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(29, 29, 29, 0.99),
-                    rgba(12, 12, 12, 0.99)
-                );
-
-            border: 1px solid rgba(255, 145, 77, 0.35);
-            border-radius: 7px;
-
-            text-align: center;
-
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
-
-            transform: translateY(12px);
-            transition: transform 0.25s ease;
-        }
-
-        .shop-page .shop-modal-overlay.open .shop-modal {
-            transform: translateY(0);
-        }
-
-        .shop-page .shop-modal-close {
-            position: absolute;
-            top: 13px;
-            right: 13px;
-        }
-
-        .shop-page .shop-modal-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 76px;
-            height: 76px;
-            margin: 0 auto 22px;
-
-            color: #ff914d;
-            background: rgba(254, 67, 0, 0.12);
-
-            border: 1px solid rgba(255, 145, 77, 0.35);
-            border-radius: 50%;
-
-            font-size: 34px;
-        }
-
-        .shop-page .shop-modal h2 {
-            margin: 0 0 14px;
-
-            color: #ffffff;
-            font-size: 26px;
-            font-weight: 950;
-            line-height: 1.2;
-        }
-
-        .shop-page .shop-modal h2 span {
-            color: #ff6a00;
-        }
-
-        .shop-page .shop-modal p {
-            margin: 0 0 20px;
-
-            color: #bbbbbb;
-            font-size: 13px;
-            line-height: 1.9;
-        }
-
-        .shop-page .shop-modal-highlight {
-            margin: 20px 0;
-            padding: 15px;
-
-            color: #ffd4bd;
-            background: rgba(254, 67, 0, 0.08);
-
-            border: 1px solid rgba(255, 145, 77, 0.2);
-            border-radius: 4px;
-
-            font-size: 12px;
-            line-height: 1.8;
-        }
-
-        .shop-page .shop-modal .shop-primary-button {
-            width: 100%;
-            border: 0;
-        }
-
-        /* =========================================================
-           TOAST MESSAGE
-           ========================================================= */
-
-        .shop-page .shop-toast {
-            position: fixed;
-            right: 24px;
-            bottom: 24px;
-            z-index: 4000;
-
-            display: flex;
-            align-items: center;
-            gap: 12px;
-
-            max-width: calc(100% - 32px);
-            padding: 15px 19px;
-
-            color: #ffffff;
-            background: #191919;
-
-            border: 1px solid rgba(255, 145, 77, 0.45);
-            border-left: 4px solid #fe4300;
-            border-radius: 4px;
-
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(12px);
-
-            transition:
-                opacity 0.25s ease,
-                visibility 0.25s ease,
-                transform 0.25s ease;
-
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .shop-page .shop-toast.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .shop-page .shop-toast-check {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            width: 25px;
-            height: 25px;
-            flex-shrink: 0;
-
-            color: #ffffff;
-            background: #fe4300;
-
-            border-radius: 50%;
-            font-size: 14px;
-        }
-
-        /* =========================================================
-           ACCESSIBILITY
-           ========================================================= */
-
-        .shop-page .shop-sr-only {
-            position: absolute;
-
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-
-            white-space: nowrap;
-            border: 0;
-        }
-
-        .shop-page button:disabled {
-            cursor: not-allowed;
-            opacity: 0.5;
-        }
-
-        /* =========================================================
-           RESPONSIVE LAYOUT
-           ========================================================= */
-
-        
-        /* Keep the three main products first in the initial collection view. */
-        #shopProduct-shirt { order: 1; }
-        #shopProduct-shorts { order: 2; }
-        #shopProduct-hoodie { order: 3; }
-        #shopProduct-socks { order: 4; }
-        #shopProduct-training-top { order: 5; }
-        #shopProduct-jacket { order: 6; }
-        #shopProduct-beanie { order: 7; }
-        #shopProduct-scarf { order: 8; }
-        #shopProduct-cap { order: 9; }
-
-        .shop-page .shop-size-guide-row {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 12px;
-            margin: -18px 0 28px;
-            color: #bdbdbd;
-            font-size: 12px;
-        }
-        .shop-page .shop-size-guide-row p { margin: 0; }
-        .shop-page .shop-size-guide-button {
-            padding: 9px 13px;
-            color: #ffad78;
-            background: transparent;
-            border: 1px solid rgba(255,145,77,.55);
-            border-radius: 3px;
-            font-size: 11px;
-            font-weight: 800;
-            transition: background .2s ease, color .2s ease;
-        }
-        .shop-page .shop-size-guide-button:hover {
-            color: #fff;
-            background: #fe4300;
-        }
-        .shop-page .shop-size-guide-button:focus-visible {
-            outline: 3px solid #fff;
-            outline-offset: 3px;
-        }
-
-        .shop-page .shop-size-guide-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 2500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(0,0,0,.78);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity .2s ease, visibility .2s ease;
-        }
-        .shop-page .shop-size-guide-modal.open {
-            opacity: 1;
-            visibility: visible;
-        }
-        .shop-page .shop-size-guide-panel {
-            width: min(520px, 100%);
-            max-height: min(80vh, 700px);
-            overflow-y: auto;
-            padding: 28px;
-            color: #eee;
-            background: #151515;
-            border: 1px solid rgba(255,145,77,.4);
-            border-radius: 7px;
-            box-shadow: 0 20px 70px rgba(0,0,0,.5);
-        }
-        .shop-page .shop-size-guide-panel h2 {
-            margin: 0 0 12px;
-            color: #fff;
-            font-size: 24px;
-        }
-        .shop-page .shop-size-guide-panel h2 span { color: #ff6a00; }
-        .shop-page .shop-size-guide-panel p,
-        .shop-page .shop-size-guide-panel li {
-            color: #bdbdbd;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-        .shop-page .shop-size-guide-panel ul { padding-left: 20px; }
-        .shop-page .shop-size-guide-panel .shop-primary-button { margin-top: 10px; }
-
-        @media (max-width: 1000px) {
-            .shop-page .shop-hero {
-                min-height: 490px;
-            }
-
-            .shop-page .shop-hero-inner {
-                grid-template-columns: 0.9fr 1.1fr;
-            }
-
-            .shop-page .shop-hero h1 {
-                font-size: clamp(40px, 5.3vw, 62px);
-            }
-
-            .shop-page .shop-hero-art {
-                min-height: 330px;
-            }
-
-            .shop-page .shop-product-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .shop-page .shop-benefit {
-                justify-content: flex-start;
-            }
-        }
-
-        @media (max-width: 700px) {
-            .shop-page .shop-hero {
-                min-height: auto;
-                padding: 38px 0 35px;
-
-                background:
-                    linear-gradient(
-                        180deg,
-                        rgba(5, 5, 5, 0.84),
-                        rgba(5, 5, 5, 0.7)
-                    ),
-                    url("background.jpg") center / cover no-repeat;
-            }
-
-            .shop-page .shop-hero-inner {
-                grid-template-columns: 1fr;
-                gap: 0;
-                width: 90%;
-            }
-
-            .shop-page .shop-hero-copy {
-                max-width: 100%;
-                padding: 10px 0 0;
-                text-align: center;
-            }
-
-            .shop-page .shop-eyebrow {
-                justify-content: center;
-                margin-bottom: 15px;
-                font-size: 10px;
-                letter-spacing: 2px;
-            }
-
-            .shop-page .shop-hero h1 {
-                margin-bottom: 16px;
-
-                font-size: clamp(39px, 10vw, 58px);
-                letter-spacing: -1.5px;
-            }
-
-            .shop-page .shop-hero-description {
-                max-width: 420px;
-                margin: 0 auto 22px;
-
-                font-size: 14px;
-                line-height: 1.75;
-            }
-
-            .shop-page .shop-primary-button {
-                min-height: 48px;
-                padding: 12px 20px;
-                font-size: 12px;
-            }
-
-            .shop-page .shop-hero-art {
-                min-height: 0;
-                margin-top: 8px;
-            }
-
-            .shop-page .shop-hero-art img {
-                width: 100%;
-                max-width: 470px;
-                max-height: 310px;
-            }
-
-            .shop-page .shop-benefits-inner {
-                grid-template-columns: 1fr;
-                gap: 17px;
-                padding: 22px 0;
-            }
-
-            .shop-page .shop-benefit {
-                justify-content: flex-start;
-                max-width: 320px;
-                margin: 0 auto;
-                width: 100%;
-            }
-
-            .shop-page .shop-catalogue {
-                padding: 50px 0 60px;
-                background-attachment: scroll;
-            }
-
-            .shop-page .shop-section-heading {
-                align-items: stretch;
-                flex-direction: column;
-                gap: 22px;
-
-                margin-bottom: 25px;
-            }
-
-            .shop-page .shop-section-heading h2 {
-                font-size: 31px;
-            }
-
-            .shop-page .shop-search {
-                width: 100%;
-            }
-
-            .shop-page .shop-filters {
-                gap: 8px;
-                margin-bottom: 25px;
-            }
-
-            .shop-page .shop-filter-button {
-                padding: 10px 12px;
-                font-size: 11px;
-            }
-
-            .shop-page .shop-product-grid {
-                gap: 13px;
-            }
-
-            .shop-page .shop-product-content {
-                padding: 14px;
-            }
-
-            .shop-page .shop-product-content h3 {
-                font-size: 16px;
-            }
-
-            .shop-page .shop-product-description {
-                min-height: 55px;
-                font-size: 11px;
-            }
-
-            .shop-page .shop-product-price {
-                font-size: 22px;
-            }
-
-            .shop-page .shop-product-image {
-                aspect-ratio: 1 / 0.85;
-            }
-
-            .shop-page .shop-product-image img {
-                padding: 9px;
-            }
-
-            .shop-page .shop-product-add {
-                min-height: 43px;
-                padding: 10px 7px;
-                font-size: 10px;
-                letter-spacing: 0.3px;
-            }
-
-            .shop-page .shop-product-add svg {
-                width: 16px;
-                height: 16px;
-            }
-
-            .shop-page .shop-information {
-                padding: 45px 0;
-            }
-
-            .shop-page .shop-information-grid {
-                grid-template-columns: 1fr;
-                gap: 17px;
-            }
-
-            .shop-page .shop-information-card {
-                padding: 23px;
-            }
-
-            .shop-page .shop-nav-actions {
-                gap: 6px;
-            }
-
-            .shop-page .shop-nav-bag {
-                min-height: 38px;
-                padding: 7px 10px;
-                gap: 6px;
-                font-size: 11px;
-            }
-
-            .shop-page .shop-bag-icon {
-                width: 19px;
-                height: 19px;
-            }
-
-            .shop-page .shop-bag-count {
-                min-width: 19px;
-                height: 19px;
-                font-size: 10px;
-            }
-
-            .shop-page .shop-drawer-header {
-                padding: 18px;
-            }
-
-            .shop-page .shop-drawer-items {
-                padding: 15px 18px;
-            }
-
-            .shop-page .shop-drawer-footer {
-                padding: 18px;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .shop-page .shop-product-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .shop-page .shop-product-image {
-                aspect-ratio: 1 / 0.75;
-            }
-
-            .shop-page .shop-product-content {
-                padding: 18px;
-            }
-
-            .shop-page .shop-product-description {
-                min-height: 0;
-            }
-
-            .shop-page .shop-product-add {
-                min-height: 47px;
-                font-size: 12px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .shop-page *,
-            .shop-page *::before,
-            .shop-page *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Shop | Ngongotāhā AFC</title>
+<meta name="description" content="Shop official Ngongotāhā AFC football shirts, shorts, socks, hoodies and club merchandise.">
+<link rel="stylesheet" href="style.css">
+<style>
+.shop-page { --shop-orange: #fe4300; --shop-orange-light: #ff914d; --shop-dark: #0b0b0b; --shop-panel: rgba(17, 17, 17, 0.94); --shop-border: rgba(255, 145, 77, 0.24); color: #eeeeee; min-height: 100vh; }
+.shop-page *, .shop-page *::before, .shop-page *::after { box-sizing: border-box; }
+.shop-page button, .shop-page input, .shop-page select { font: inherit; }
+.shop-page button { cursor: pointer; }
+.shop-container { width: min(1240px, 92%); margin: 0 auto; }
+
+.shop-page .navbar { position: sticky; top: 0; z-index: 1000; }
+.shop-page .shop-nav-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-left: auto; }
+.shop-page .shop-nav-bag { display: none; align-items: center; justify-content: center; gap: 9px; position: relative; min-height: 44px; padding: 10px 16px; color: #ffffff; background: linear-gradient(135deg, #fe4300, #ff6a00); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 30px; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 18px rgba(254, 67, 0, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.shop-page .shop-nav-bag.visible { display: inline-flex; }
+.shop-page .shop-nav-bag:hover { transform: translateY(-2px); box-shadow: 0 7px 24px rgba(254, 67, 0, 0.4); }
+.shop-page .shop-bag-icon { width: 22px; height: 22px; flex-shrink: 0; }
+.shop-page .shop-bag-count { display: inline-flex; align-items: center; justify-content: center; min-width: 23px; height: 23px; padding: 0 5px; background: #ffffff; color: #fe4300; border-radius: 50%; font-size: 12px; font-weight: 900; }
+
+.shop-page .shop-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 550px; display: flex; align-items: center; padding: 65px 0 70px; background: linear-gradient(90deg, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.74) 45%, rgba(5, 5, 5, 0.24) 100%), url("background.jpg") center center / cover no-repeat; }
+.shop-page .shop-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(5, 5, 5, 0.9) 0%, transparent 25%, transparent 80%, rgba(5, 5, 5, 0.28) 100%); pointer-events: none; }
+.shop-page .shop-hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 15px; width: min(1340px, 94%); margin: 0 auto; }
+.shop-page .shop-hero-copy { position: relative; z-index: 3; max-width: 520px; padding: 25px 0; }
+.shop-page .shop-eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px; color: #ffad78; font-size: 12px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; }
+.shop-page .shop-eyebrow::before { content: ""; display: block; width: 30px; height: 3px; background: #fe4300; border-radius: 5px; }
+.shop-page .shop-hero h1 { margin: 0 0 22px; color: #ffffff; font-size: clamp(42px, 5.5vw, 76px); font-weight: 950; line-height: 0.98; letter-spacing: -2.5px; text-transform: uppercase; }
+.shop-page .shop-hero h1 span { display: block; margin-top: 9px; color: #ff6a00; }
+.shop-page .shop-hero-description { max-width: 440px; margin: 0 0 30px; color: #e0e0e0; font-size: 17px; line-height: 1.8; }
+.shop-page .shop-primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 25px; color: #ffffff; background: linear-gradient(135deg, #fe4300, #ff6a00); border: 0; border-radius: 5px; font-size: 14px; font-weight: 900; letter-spacing: 0.6px; text-decoration: none; text-transform: uppercase; box-shadow: 0 8px 25px rgba(254, 67, 0, 0.22); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.shop-page .shop-primary-button:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(254, 67, 0, 0.36); }
+.shop-page .shop-primary-button:focus-visible, .shop-page .shop-product-add:focus-visible, .shop-page .shop-nav-bag:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; }
+.shop-page .shop-hero-art { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 390px; }
+.shop-page .shop-hero-art img { display: block; width: 100%; max-width: 780px; max-height: 500px; object-fit: contain; object-position: center; background: transparent; border: 0; box-shadow: none; filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22)); animation: shopHeroFloat 6s ease-in-out infinite; }
+@keyframes shopHeroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.shop-page .shop-hero-art-fallback { display: none; max-width: 440px; padding: 25px; color: #cccccc; background: rgba(0, 0, 0, 0.5); border: 1px dashed rgba(255, 145, 77, 0.6); border-radius: 8px; text-align: center; line-height: 1.7; }
+
+.shop-page .shop-benefits { position: relative; z-index: 2; background: rgba(10, 10, 10, 0.96); border-top: 1px solid rgba(255, 145, 77, 0.15); border-bottom: 1px solid rgba(255, 145, 77, 0.15); }
+.shop-page .shop-benefits-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 24px 0; }
+.shop-page .shop-benefit { display: flex; align-items: center; justify-content: center; gap: 13px; }
+.shop-page .shop-benefit-icon { display: flex; align-items: center; justify-content: center; width: 43px; height: 43px; flex-shrink: 0; color: #ff914d; background: rgba(254, 67, 0, 0.12); border: 1px solid rgba(255, 145, 77, 0.22); border-radius: 50%; font-size: 19px; }
+.shop-page .shop-benefit strong { display: block; margin-bottom: 4px; color: #ffffff; font-size: 13px; }
+.shop-page .shop-benefit span { display: block; color: #aaaaaa; font-size: 11px; line-height: 1.5; }
+
+.shop-page .shop-catalogue { padding: 75px 0 90px; background: linear-gradient(rgba(5, 5, 5, 0.93), rgba(5, 5, 5, 0.96)), url("background.jpg") center / cover fixed; }
+.shop-page .shop-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 35px; }
+.shop-page .shop-section-heading h2 { margin: 0 0 10px; color: #ffffff; font-size: clamp(29px, 3vw, 43px); font-weight: 950; line-height: 1.1; letter-spacing: -1px; text-transform: uppercase; }
+.shop-page .shop-section-heading h2 span { color: #ff6a00; }
+.shop-page .shop-section-heading p { max-width: 650px; margin: 0; color: #bdbdbd; font-size: 14px; line-height: 1.8; }
+.shop-page .shop-search { width: min(290px, 100%); flex-shrink: 0; }
+.shop-page .shop-search input { width: 100%; min-height: 46px; padding: 12px 15px; color: #ffffff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 4px; outline: none; }
+.shop-page .shop-search input:focus { border-color: #ff6a00; box-shadow: 0 0 0 3px rgba(254, 67, 0, 0.13); }
+.shop-page .shop-search input::placeholder { color: #999999; }
+.shop-page .shop-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 35px; }
+.shop-page .shop-filter-button { padding: 11px 18px; color: #d0d0d0; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 3px; font-size: 12px; font-weight: 800; letter-spacing: 0.4px; transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+.shop-page .shop-filter-button:hover, .shop-page .shop-filter-button.active { color: #ffffff; background: #fe4300; border-color: #fe4300; }
+
+.shop-page .shop-size-guide-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: -18px 0 28px; color: #bdbdbd; font-size: 12px; }
+.shop-page .shop-size-guide-row p { margin: 0; }
+.shop-page .shop-size-guide-button { padding: 9px 13px; color: #ffad78; background: transparent; border: 1px solid rgba(255,145,77,.55); border-radius: 3px; font-size: 11px; font-weight: 800; transition: background .2s ease, color .2s ease; }
+.shop-page .shop-size-guide-button:hover { color: #fff; background: #fe4300; }
+.shop-page .shop-size-guide-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.shop-page .shop-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.shop-page .shop-product-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: rgba(17, 17, 17, 0.96); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 7px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.shop-page .shop-product-card:hover { transform: translateY(-5px); border-color: rgba(255, 106, 0, 0.65); box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28); }
+.shop-page .shop-product-card[hidden] { display: none !important; }
+.shop-page .shop-product-image { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 0.86; background: radial-gradient(circle at 50% 35%, rgba(255, 106, 0, 0.13), transparent 65%), #161616; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.shop-page .shop-product-image img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 18px; transition: transform 0.4s ease; }
+.shop-page .shop-product-card:hover .shop-product-image img { transform: scale(1.045); }
+.shop-page .shop-product-image-fallback { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 20px; color: #aaaaaa; text-align: center; font-size: 12px; line-height: 1.6; }
+.shop-page .shop-product-image-fallback-symbol { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; color: #ff914d; background: rgba(254, 67, 0, 0.1); border: 1px solid rgba(255, 145, 77, 0.25); border-radius: 50%; font-size: 24px; }
+.shop-page .shop-product-badge { position: absolute; top: 13px; left: 13px; z-index: 2; padding: 7px 10px; color: #ffffff; background: #fe4300; border-radius: 3px; font-size: 9px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+.shop-page .shop-product-content { display: flex; flex: 1; flex-direction: column; padding: 21px; }
+.shop-page .shop-product-category { margin-bottom: 8px; color: #ff914d; font-size: 10px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; }
+.shop-page .shop-product-content h3 { margin: 0 0 9px; color: #ffffff; font-size: 19px; font-weight: 850; line-height: 1.35; }
+.shop-page .shop-product-description { min-height: 42px; margin: 0 0 18px; color: #aaaaaa; font-size: 12px; line-height: 1.7; }
+.shop-page .shop-product-price { margin: auto 0 18px; color: #ffffff; font-size: 25px; font-weight: 950; letter-spacing: -0.5px; }
+.shop-page .shop-product-price small { margin-left: 5px; color: #999999; font-size: 10px; font-weight: 500; letter-spacing: 0; }
+.shop-page .shop-product-options { margin-bottom: 15px; }
+.shop-page .shop-product-options label { display: block; margin-bottom: 7px; color: #cccccc; font-size: 11px; font-weight: 800; }
+.shop-page .shop-size-select { width: 100%; min-height: 43px; padding: 10px 12px; color: #ffffff; background: #202020; border: 1px solid #393939; border-radius: 3px; outline: none; }
+.shop-page .shop-size-select:focus { border-color: #ff6a00; }
+.shop-page .shop-size-select option { color: #ffffff; background: #202020; }
+.shop-page .shop-product-add { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; padding: 12px 15px; color: #ffffff; background: transparent; border: 1px solid #fe4300; border-radius: 3px; font-size: 12px; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase; transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease; }
+.shop-page .shop-product-add:hover { color: #ffffff; background: #fe4300; }
+.shop-page .shop-product-add:active { transform: scale(0.98); }
+.shop-page .shop-product-add svg { width: 18px; height: 18px; }
+.shop-page .shop-empty-results { display: none; padding: 45px 20px; color: #aaaaaa; background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.15); border-radius: 5px; text-align: center; }
+.shop-page .shop-empty-results.visible { display: block; }
+
+.shop-page .shop-information { padding: 65px 0; background: rgba(12, 12, 12, 0.97); border-top: 1px solid rgba(255, 145, 77, 0.13); }
+.shop-page .shop-information-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+.shop-page .shop-information-card { padding: 30px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 5px; }
+.shop-page .shop-information-card h3 { margin: 0 0 12px; color: #ffffff; font-size: 20px; font-weight: 900; }
+.shop-page .shop-information-card h3 span { color: #ff6a00; }
+.shop-page .shop-information-card p { margin: 0; color: #b5b5b5; font-size: 13px; line-height: 1.9; }
+.shop-page .shop-information-card a { color: #ff914d; text-decoration: none; }
+.shop-page .shop-information-card a:hover { text-decoration: underline; }
+
+.shop-page .shop-drawer-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; }
+.shop-page .shop-drawer-overlay.open { opacity: 1; visibility: visible; }
+.shop-page .shop-drawer { position: fixed; top: 0; right: 0; z-index: 2001; display: flex; flex-direction: column; width: min(460px, 100%); height: 100dvh; max-height: 100%; color: #eeeeee; background: #101010; border-left: 1px solid rgba(255, 145, 77, 0.28); box-shadow: -15px 0 60px rgba(0, 0, 0, 0.4); transform: translateX(105%); visibility: hidden; transition: transform 0.3s ease, visibility 0.3s ease; }
+.shop-page .shop-drawer.open { transform: translateX(0); visibility: visible; }
+.shop-page .shop-drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 23px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.shop-page .shop-drawer-header h2 { margin: 0; color: #ffffff; font-size: 23px; font-weight: 900; }
+.shop-page .shop-drawer-header h2 span { color: #ff6a00; }
+.shop-page .shop-icon-button { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; color: #ffffff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 50%; font-size: 22px; line-height: 1; transition: background 0.2s ease, border-color 0.2s ease; }
+.shop-page .shop-icon-button:hover { background: #fe4300; border-color: #fe4300; }
+.shop-page .shop-drawer-items { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.shop-page .shop-cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; padding: 20px; color: #aaaaaa; text-align: center; }
+.shop-page .shop-cart-empty-icon { margin-bottom: 15px; color: #ff6a00; font-size: 42px; }
+.shop-page .shop-cart-empty h3 { margin: 0 0 10px; color: #ffffff; font-size: 18px; }
+.shop-page .shop-cart-empty p { margin: 0; font-size: 13px; line-height: 1.7; }
+.shop-page .shop-cart-item { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 14px; padding: 17px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
+.shop-page .shop-cart-item-image { display: flex; align-items: center; justify-content: center; width: 82px; height: 95px; overflow: hidden; background: #1a1a1a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 4px; }
+.shop-page .shop-cart-item-image img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+.shop-page .shop-cart-item h3 { margin: 0 0 5px; color: #ffffff; font-size: 14px; line-height: 1.4; }
+.shop-page .shop-cart-item-meta { margin-bottom: 8px; color: #aaaaaa; font-size: 11px; }
+.shop-page .shop-cart-item-price { margin-bottom: 10px; color: #ff914d; font-size: 14px; font-weight: 900; }
+.shop-page .shop-cart-item-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shop-page .shop-quantity-control { display: inline-flex; align-items: center; overflow: hidden; border: 1px solid #393939; border-radius: 3px; }
+.shop-page .shop-quantity-control button { display: flex; align-items: center; justify-content: center; width: 30px; height: 29px; color: #ffffff; background: #202020; border: 0; font-size: 16px; }
+.shop-page .shop-quantity-control button:hover { background: #fe4300; }
+.shop-page .shop-quantity-control span { min-width: 28px; color: #ffffff; font-size: 12px; text-align: center; }
+.shop-page .shop-remove-item { padding: 5px 0; color: #ff8d72; background: transparent; border: 0; font-size: 11px; text-decoration: underline; }
+.shop-page .shop-drawer-footer { padding: 22px 24px 25px; background: #151515; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.shop-page .shop-subtotal-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 9px; }
+.shop-page .shop-subtotal-row span:first-child { color: #cccccc; font-size: 14px; }
+.shop-page .shop-subtotal-row strong { color: #ffffff; font-size: 24px; font-weight: 950; }
+.shop-page .shop-drawer-note { margin: 0 0 18px; color: #999999; font-size: 11px; line-height: 1.7; }
+.shop-page .shop-checkout-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 51px; padding: 13px 16px; color: #ffffff; background: linear-gradient(135deg, #fe4300, #ff6a00); border: 0; border-radius: 3px; font-size: 12px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; transition: opacity 0.2s ease, transform 0.2s ease; }
+.shop-page .shop-checkout-button:hover { transform: translateY(-2px); }
+.shop-page .shop-checkout-button:disabled { cursor: not-allowed; opacity: 0.45; transform: none; }
+.shop-page .shop-continue-shopping { display: block; width: 100%; margin-top: 13px; padding: 8px; color: #bbbbbb; background: transparent; border: 0; font-size: 12px; font-weight: 700; }
+.shop-page .shop-continue-shopping:hover { color: #ff914d; }
+
+.shop-page .shop-modal-overlay { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; }
+.shop-page .shop-modal-overlay.open { opacity: 1; visibility: visible; }
+.shop-page .shop-modal { position: relative; width: min(480px, 100%); max-height: 90dvh; overflow-y: auto; padding: 38px 30px; background: linear-gradient(145deg, rgba(29, 29, 29, 0.99), rgba(12, 12, 12, 0.99)); border: 1px solid rgba(255, 145, 77, 0.35); border-radius: 7px; text-align: center; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5); transform: translateY(12px); transition: transform 0.25s ease; }
+.shop-page .shop-modal-overlay.open .shop-modal { transform: translateY(0); }
+.shop-page .shop-modal-close { position: absolute; top: 13px; right: 13px; }
+.shop-page .shop-modal-icon { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 0 auto 22px; color: #ff914d; background: rgba(254, 67, 0, 0.12); border: 1px solid rgba(255, 145, 77, 0.35); border-radius: 50%; font-size: 34px; }
+.shop-page .shop-modal h2 { margin: 0 0 14px; color: #ffffff; font-size: 26px; font-weight: 950; line-height: 1.2; }
+.shop-page .shop-modal h2 span { color: #ff6a00; }
+.shop-page .shop-modal p { margin: 0 0 20px; color: #bbbbbb; font-size: 13px; line-height: 1.9; }
+.shop-page .shop-modal-highlight { margin: 20px 0; padding: 15px; color: #ffd4bd; background: rgba(254, 67, 0, 0.08); border: 1px solid rgba(255, 145, 77, 0.2); border-radius: 4px; font-size: 12px; line-height: 1.8; }
+.shop-page .shop-modal .shop-primary-button { width: 100%; border: 0; }
+
+.shop-page .shop-toast { position: fixed; right: 24px; bottom: 24px; z-index: 4000; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 15px 19px; color: #ffffff; background: #191919; border: 1px solid rgba(255, 145, 77, 0.45); border-left: 4px solid #fe4300; border-radius: 4px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease; font-size: 13px; font-weight: 700; }
+.shop-page .shop-toast.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.shop-page .shop-toast-check { display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; flex-shrink: 0; color: #ffffff; background: #fe4300; border-radius: 50%; font-size: 14px; }
+
+.shop-page .shop-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.shop-page button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.shop-page .shop-size-guide-modal { position: fixed; inset: 0; z-index: 2500; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.78); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+.shop-page .shop-size-guide-modal.open { opacity: 1; visibility: visible; }
+.shop-page .shop-size-guide-panel { width: min(520px, 100%); max-height: min(80vh, 700px); overflow-y: auto; padding: 28px; color: #eee; background: #151515; border: 1px solid rgba(255,145,77,.4); border-radius: 7px; box-shadow: 0 20px 70px rgba(0,0,0,.5); }
+.shop-page .shop-size-guide-panel h2 { margin: 0 0 12px; color: #fff; font-size: 24px; }
+.shop-page .shop-size-guide-panel h2 span { color: #ff6a00; }
+.shop-page .shop-size-guide-panel p, .shop-page .shop-size-guide-panel li { color: #bdbdbd; font-size: 13px; line-height: 1.8; }
+.shop-page .shop-size-guide-panel ul { padding-left: 20px; }
+.shop-page .shop-size-guide-panel .shop-primary-button { margin-top: 10px; }
+
+@media (max-width: 1000px) {
+  .shop-page .shop-hero { min-height: 490px; }
+  .shop-page .shop-hero-inner { grid-template-columns: 0.9fr 1.1fr; }
+  .shop-page .shop-hero h1 { font-size: clamp(40px, 5.3vw, 62px); }
+  .shop-page .shop-hero-art { min-height: 330px; }
+  .shop-page .shop-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-page .shop-benefit { justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .shop-page .shop-hero { min-height: auto; padding: 38px 0 35px; background: linear-gradient(180deg, rgba(5, 5, 5, 0.84), rgba(5, 5, 5, 0.7)), url("background.jpg") center / cover no-repeat; }
+  .shop-page .shop-hero-inner { grid-template-columns: 1fr; gap: 0; width: 90%; }
+  .shop-page .shop-hero-copy { max-width: 100%; padding: 10px 0 0; text-align: center; }
+  .shop-page .shop-eyebrow { justify-content: center; margin-bottom: 15px; font-size: 10px; letter-spacing: 2px; }
+  .shop-page .shop-hero h1 { margin-bottom: 16px; font-size: clamp(39px, 10vw, 58px); letter-spacing: -1.5px; }
+  .shop-page .shop-hero-description { max-width: 420px; margin: 0 auto 22px; font-size: 14px; line-height: 1.75; }
+  .shop-page .shop-primary-button { min-height: 48px; padding: 12px 20px; font-size: 12px; }
+  .shop-page .shop-hero-art { min-height: 0; margin-top: 8px; }
+  .shop-page .shop-hero-art img { width: 100%; max-width: 470px; max-height: 310px; }
+  .shop-page .shop-benefits-inner { grid-template-columns: 1fr; gap: 17px; padding: 22px 0; }
+  .shop-page .shop-benefit { justify-content: flex-start; max-width: 320px; margin: 0 auto; width: 100%; }
+  .shop-page .shop-catalogue { padding: 50px 0 60px; background-attachment: scroll; }
+  .shop-page .shop-section-heading { align-items: stretch; flex-direction: column; gap: 22px; margin-bottom: 25px; }
+  .shop-page .shop-section-heading h2 { font-size: 31px; }
+  .shop-page .shop-search { width: 100%; }
+  .shop-page .shop-filters { gap: 8px; margin-bottom: 25px; }
+  .shop-page .shop-filter-button { padding: 10px 12px; font-size: 11px; }
+  .shop-page .shop-product-grid { gap: 13px; }
+  .shop-page .shop-product-content { padding: 14px; }
+  .shop-page .shop-product-content h3 { font-size: 16px; }
+  .shop-page .shop-product-description { min-height: 55px; font-size: 11px; }
+  .shop-page .shop-product-price { font-size: 22px; }
+  .shop-page .shop-product-image { aspect-ratio: 1 / 0.85; }
+  .shop-page .shop-product-image img { padding: 9px; }
+  .shop-page .shop-product-add { min-height: 43px; padding: 10px 7px; font-size: 10px; letter-spacing: 0.3px; }
+  .shop-page .shop-product-add svg { width: 16px; height: 16px; }
+  .shop-page .shop-information { padding: 45px 0; }
+  .shop-page .shop-information-grid { grid-template-columns: 1fr; gap: 17px; }
+  .shop-page .shop-information-card { padding: 23px; }
+  .shop-page .shop-nav-actions { gap: 6px; }
+  .shop-page .shop-nav-bag { min-height: 38px; padding: 7px 10px; gap: 6px; font-size: 11px; }
+  .shop-page .shop-bag-icon { width: 19px; height: 19px; }
+  .shop-page .shop-bag-count { min-width: 19px; height: 19px; font-size: 10px; }
+  .shop-page .shop-drawer-header { padding: 18px; }
+  .shop-page .shop-drawer-items { padding: 15px 18px; }
+  .shop-page .shop-drawer-footer { padding: 18px; }
+}
+@media (max-width: 390px) {
+  .shop-page .shop-product-grid { grid-template-columns: 1fr; gap: 20px; }
+  .shop-page .shop-product-image { aspect-ratio: 1 / 0.75; }
+  .shop-page .shop-product-content { padding: 18px; }
+  .shop-page .shop-product-description { min-height: 0; }
+  .shop-page .shop-product-add { min-height: 47px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-page *, .shop-page *::before, .shop-page *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
 </head>
 
 <body class="shop-page">
 
-    <!-- =========================================================
-         NAVIGATION
-         Uses the existing shared style.css
-         ========================================================= -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo" aria-label="Ngongotāhā AFC home"><img src="logo.png" alt="Ngongotāhā Football Club Logo"></a>
+  <div class="nav-links"></div>
+  <div class="shop-nav-actions">
+    <button class="shop-nav-bag" id="shopOpenBag" type="button" aria-label="Open shopping bag" aria-controls="shopDrawer" aria-expanded="false">
+      <svg class="shop-bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+      <span class="shop-bag-label">Bag</span>
+      <span class="shop-bag-count" id="shopBagCount" aria-live="polite">0</span>
+    </button>
+  </div>
+</nav>
 
-    <nav class="navbar" id="navbar">
+<main>
 
-        <a href="index.html" class="navbar-logo" aria-label="Ngongotāhā AFC home">
-            <img
-                src="logo.png"
-                alt="Ngongotāhā Football Club Logo"
-            >
+  <section class="shop-hero">
+    <div class="shop-hero-inner">
+      <div class="shop-hero-copy">
+        <div class="shop-eyebrow">Official Club Merchandise</div>
+        <h1>Go The <span>Villagers.</span></h1>
+        <p class="shop-hero-description">Show your colours with official Ngongotāhā AFC gear. From matchday essentials to club merchandise, find something for every member of the whānau.</p>
+        <a href="#shopProducts" class="shop-primary-button">
+          Shop The Collection
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
         </a>
-
-        <div class="nav-links">
-
-            <div style="display:flex;flex-direction:column;align-items:center;">
-                <a href="index.html">Home</a>
-                <a href="aboutus.html">About Us</a>
-            </div>
-
-            <div style="display:flex;flex-direction:column;align-items:center;">
-                <a href="https://ngongotahaafc.friendlymanager.com">Login</a>
-                <a href="registrations.html">Registrations</a>
-            </div>
-
-            <div style="display:flex;flex-direction:column;align-items:center;">
-                <a href="cr1.html">CR1 Project</a>
-                <a href="hire.html">Hire &amp; Facilities</a>
-            </div>
-
-            <div style="display:flex;flex-direction:column;align-items:center;">
-                <a href="shop.html" aria-current="page">Club Shop</a>
-
-                <div class="dropdown">
-                    <button
-                        class="dropbtn"
-                        type="button"
-                        aria-haspopup="true"
-                    >
-                        Ngongotahā Teams
-                    </button>
-
-                    <div class="dropdown-content">
-                        <a href="senior-teams.html">Senior Teams</a>
-                        <a href="junior-teams.html">Junior Teams</a>
-                        <a href="womens-teams.html">Women's Teams</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- The shopping bag only becomes visible after an item is added. -->
-
-        <div class="shop-nav-actions">
-
-            <button
-                class="shop-nav-bag"
-                id="shopOpenBag"
-                type="button"
-                aria-label="Open shopping bag"
-                aria-controls="shopDrawer"
-                aria-expanded="false"
-            >
-                <svg
-                    class="shop-bag-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                >
-                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                </svg>
-
-                <span class="shop-bag-label">Bag</span>
-
-                <span
-                    class="shop-bag-count"
-                    id="shopBagCount"
-                    aria-live="polite"
-                >0</span>
-            </button>
-
-        </div>
-
-    </nav>
-
-
-    <main>
-
-        <!-- =====================================================
-             HERO SECTION
-             Change shop-hero.png to your actual transparent image
-             filename if necessary.
-             ===================================================== -->
-
-        <section class="shop-hero">
-
-            <div class="shop-hero-inner">
-
-                <div class="shop-hero-copy">
-
-                    <div class="shop-eyebrow">
-                        Official Club Merchandise
-                    </div>
-
-                    <h1>
-                        Go The
-                        <span>Villagers.</span>
-                    </h1>
-
-                    <p class="shop-hero-description">
-                        Show your colours with official Ngongotāhā AFC
-                        gear. From matchday essentials to club merchandise,
-                        find something for every member of the whānau.
-                    </p>
-
-                    <a
-                        href="#shopProducts"
-                        class="shop-primary-button"
-                    >
-                        Shop The Collection
-
-                        <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M5 12h14"></path>
-                            <path d="m12 5 7 7-7 7"></path>
-                        </svg>
-                    </a>
-
-                </div>
-
-
-                <div class="shop-hero-art">
-
-                    <!--
-                        IMPORTANT:
-                        Replace shop-hero.png with the filename of your
-                        transparent shirt, shorts and hoodie image.
-
-                        PNG is recommended because it supports transparency.
-                        Keep the image background transparent so the
-                        existing background.jpg can show through.
-                    -->
-
-                    <img
-                        src="shop-hero.png"
-                        alt="Ngongotāhā AFC shirt, shorts and hoodie"
-                        id="shopHeroImage"
-                    >
-
-                    <div
-                        class="shop-hero-art-fallback"
-                        id="shopHeroFallback"
-                    >
-                        Add your transparent shirt, shorts and hoodie
-                        image to display it here.
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             BENEFITS STRIP
-             ===================================================== -->
-
-        <section class="shop-benefits" aria-label="Shop information">
-
-            <div class="shop-container shop-benefits-inner">
-
-                <div class="shop-benefit">
-
-                    <div class="shop-benefit-icon" aria-hidden="true">
-                        ★
-                    </div>
-
-                    <div>
-                        <strong>Official Club Gear</strong>
-                        <span>Represent Ngongotāhā AFC.</span>
-                    </div>
-
-                </div>
-
-
-                <div class="shop-benefit">
-
-                    <div class="shop-benefit-icon" aria-hidden="true">
-                        ✓
-                    </div>
-
-                    <div>
-                        <strong>Choose Your Size</strong>
-                        <span>Find the right fit for you.</span>
-                    </div>
-
-                </div>
-
-
-                <div class="shop-benefit">
-
-                    <div class="shop-benefit-icon" aria-hidden="true">
-                        🛍
-                    </div>
-
-                    <div>
-                        <strong>Shop The Collection</strong>
-                        <span>Browse the club's gear and merchandise.</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             PRODUCTS
-             ===================================================== -->
-
-        <section
-            class="shop-catalogue"
-            id="shopProducts"
-        >
-
-            <div class="shop-container">
-
-                <div class="shop-section-heading">
-
-                    <div>
-                        <h2>
-                            The Club <span>Collection</span>
-                        </h2>
-
-                        <p>
-                            Get kitted out in Ngongotāhā colours.
-                            Browse our club gear and add your favourites
-                            to your shopping bag.
-                        </p>
-                    </div>
-
-                    <div class="shop-search">
-
-                        <label
-                            class="shop-sr-only"
-                            for="shopSearchInput"
-                        >
-                            Search club shop
-                        </label>
-
-                        <input
-                            type="search"
-                            id="shopSearchInput"
-                            placeholder="Search the shop..."
-                            autocomplete="off"
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- Category filters -->
-
-                <div
-                    class="shop-filters"
-                    role="group"
-                    aria-label="Filter products"
-                >
-
-                    <button
-                        type="button"
-                        class="shop-filter-button active"
-                        data-filter="all"
-                        aria-pressed="true"
-                    >
-                        All Products
-                    </button>
-
-                    <button
-                        type="button"
-                        class="shop-filter-button"
-                        data-filter="matchwear"
-                        aria-pressed="false"
-                    >
-                        Matchwear
-                    </button>
-
-                    <button
-                        type="button"
-                        class="shop-filter-button"
-                        data-filter="accessories"
-                        aria-pressed="false"
-                    >
-                        Accessories
-                    </button>
-
-                    <button
-                        type="button"
-                        class="shop-filter-button"
-                        data-filter="supporter-gear"
-                        aria-pressed="false"
-                    >
-                        Supporter Gear
-                    </button>
-
-                </div>
-
-                <div class="shop-size-guide-row">
-                    <p>Not sure which size to choose?</p>
-                    <button type="button" class="shop-size-guide-button" id="shopOpenSizeGuide">
-                        View Size Guide
-                    </button>
-                </div>
-
-                <div
-                    class="shop-product-grid"
-                    id="shopProductGrid"
-                >
-
-                    <!--
-                        PRODUCT IMAGE FILES
-
-                        shirt.jpg
-                        shorts.jpg
-                        socks.jpg
-                        hoodie.jpg
-                        training-top.jpg
-                        jacket.jpg
-                        beanie.jpg
-                        scarf.jpg
-                        cap.jpg
-
-                        Prices are examples in NZD. Update them to the
-                        club's confirmed prices before launching sales.
-                    -->
-
-
-                    <!-- CLUB SHIRT -->
-
-                    <article
-                        id="shopProduct-shirt"
-                        class="shop-product-card"
-                        data-category="matchwear"
-                        data-search="club playing shirt jersey match kit football"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <span class="shop-product-badge">
-                                Club Essential
-                            </span>
-
-                            <img
-                                src="shirt.jpg"
-                                alt="Ngongotāhā AFC playing shirt"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">👕</span>
-                                <span>shirt.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Matchwear</div>
-
-                            <h3>Club Playing Shirt</h3>
-
-                            <p class="shop-product-description">
-                                Show your club pride in the official
-                                Ngongotāhā AFC playing shirt.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $55.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-shirt">
-                                    Select Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-shirt"
-                                    data-size-for="shirt"
-                                >
-                                    <option value="">Choose a size</option>
-                                    <option value="Junior 4">Junior 4</option>
-                                    <option value="Junior 6">Junior 6</option>
-                                    <option value="Junior 8">Junior 8</option>
-                                    <option value="Junior 10">Junior 10</option>
-                                    <option value="Junior 12">Junior 12</option>
-                                    <option value="Junior 14">Junior 14</option>
-                                    <option value="Junior 16">Junior 16</option>
-                                    <option value="Adult XS">Adult XS</option>
-                                    <option value="Adult S">Adult S</option>
-                                    <option value="Adult M">Adult M</option>
-                                    <option value="Adult L">Adult L</option>
-                                    <option value="Adult XL">Adult XL</option>
-                                    <option value="Adult 2XL">Adult 2XL</option>
-                                    <option value="Adult 3XL">Adult 3XL</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="shirt"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CLUB SHORTS -->
-
-                    <article
-                        id="shopProduct-shorts"
-                        class="shop-product-card"
-                        data-category="matchwear"
-                        data-search="club playing shorts football match kit"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <img
-                                src="shorts.jpg"
-                                alt="Ngongotāhā AFC playing shorts"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">◈</span>
-                                <span>shorts.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Matchwear</div>
-
-                            <h3>Club Playing Shorts</h3>
-
-                            <p class="shop-product-description">
-                                Complete your matchday kit with official
-                                club playing shorts.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $35.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-shorts">
-                                    Select Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-shorts"
-                                    data-size-for="shorts"
-                                >
-                                    <option value="">Choose a size</option>
-                                    <option value="Junior 4">Junior 4</option>
-                                    <option value="Junior 6">Junior 6</option>
-                                    <option value="Junior 8">Junior 8</option>
-                                    <option value="Junior 10">Junior 10</option>
-                                    <option value="Junior 12">Junior 12</option>
-                                    <option value="Junior 14">Junior 14</option>
-                                    <option value="Junior 16">Junior 16</option>
-                                    <option value="Adult XS">Adult XS</option>
-                                    <option value="Adult S">Adult S</option>
-                                    <option value="Adult M">Adult M</option>
-                                    <option value="Adult L">Adult L</option>
-                                    <option value="Adult XL">Adult XL</option>
-                                    <option value="Adult 2XL">Adult 2XL</option>
-                                    <option value="Adult 3XL">Adult 3XL</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="shorts"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CLUB SOCKS -->
-
-                    <article
-                        id="shopProduct-socks"
-                        class="shop-product-card"
-                        data-category="accessories"
-                        data-search="club football socks match kit"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <span class="shop-product-badge">
-                                Matchday Essential
-                            </span>
-
-                            <img
-                                src="socks.jpg"
-                                alt="Ngongotāhā AFC football socks"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">▤</span>
-                                <span>socks.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Accessories</div>
-
-                            <h3>Club Football Socks</h3>
-
-                            <p class="shop-product-description">
-                                Matchday socks to complete your kit
-                                and support you throughout the season.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $18.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-socks">
-                                    Select Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-socks"
-                                    data-size-for="socks"
-                                >
-                                    <option value="">Choose a size</option>
-                                    <option value="Junior">Junior</option>
-                                    <option value="Youth">Youth</option>
-                                    <option value="Adult">Adult</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="socks"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CLUB HOODIE -->
-
-                    <article
-                        id="shopProduct-hoodie"
-                        class="shop-product-card"
-                        data-category="supporter-gear"
-                        data-search="club hoodie sweatshirt warm clothing supporter"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <span class="shop-product-badge">
-                                Club Favourite
-                            </span>
-
-                            <img
-                                src="hoodie.jpg"
-                                alt="Ngongotāhā AFC hoodie"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">♨</span>
-                                <span>hoodie.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Supporter Gear</div>
-
-                            <h3>Club Hoodie</h3>
-
-                            <p class="shop-product-description">
-                                Stay warm on the sideline and represent
-                                Ngongotāhā AFC wherever you go.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $65.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-hoodie">
-                                    Select Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-hoodie"
-                                    data-size-for="hoodie"
-                                >
-                                    <option value="">Choose a size</option>
-                                    <option value="Junior 4">Junior 4</option>
-                                    <option value="Junior 6">Junior 6</option>
-                                    <option value="Junior 8">Junior 8</option>
-                                    <option value="Junior 10">Junior 10</option>
-                                    <option value="Junior 12">Junior 12</option>
-                                    <option value="Junior 14">Junior 14</option>
-                                    <option value="Junior 16">Junior 16</option>
-                                    <option value="Adult XS">Adult XS</option>
-                                    <option value="Adult S">Adult S</option>
-                                    <option value="Adult M">Adult M</option>
-                                    <option value="Adult L">Adult L</option>
-                                    <option value="Adult XL">Adult XL</option>
-                                    <option value="Adult 2XL">Adult 2XL</option>
-                                    <option value="Adult 3XL">Adult 3XL</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="hoodie"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- TRAINING TOP -->
-
-                    <article
-                        id="shopProduct-training-top"
-                        class="shop-product-card"
-                        data-category="matchwear"
-                        data-search="training top football practice training shirt"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <img
-                                src="training-top.jpg"
-                                alt="Ngongotāhā AFC training top"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">👕</span>
-                                <span>training-top.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Matchwear</div>
-
-                            <h3>Training Top</h3>
-
-                            <p class="shop-product-description">
-                                A club training essential for practice,
-                                warm-ups and football sessions.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $40.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-training-top">
-                                    Select Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-training-top"
-                                    data-size-for="training-top"
-                                >
-                                    <option value="">Choose a size</option>
-                                    <option value="Junior 4">Junior 4</option>
-                                    <option value="Junior 6">Junior 6</option>
-                                    <option value="Junior 8">Junior 8</option>
-                                    <option value="Junior 10">Junior 10</option>
-                                    <option value="Junior 12">Junior 12</option>
-                                    <option value="Junior 14">Junior 14</option>
-                                    <option value="Junior 16">Junior 16</option>
-                                    <option value="Adult XS">Adult XS</option>
-                                    <option value="Adult S">Adult S</option>
-                                    <option value="Adult M">Adult M</option>
-                                    <option value="Adult L">Adult L</option>
-                                    <option value="Adult XL">Adult XL</option>
-                                    <option value="Adult 2XL">Adult 2XL</option>
-                                    <option value="Adult 3XL">Adult 3XL</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="training-top"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CLUB JACKET -->
-
-                    <article
-                        id="shopProduct-jacket"
-                        class="shop-product-card"
-                        data-category="supporter-gear"
-                        data-search="club training jacket warm up outerwear"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <img
-                                src="jacket.jpg"
-                                alt="Ngongotāhā AFC training jacket"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">♨</span>
-                                <span>jacket.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Supporter Gear</div>
-
-                            <h3>Club Training Jacket</h3>
-
-                            <p class="shop-product-description">
-                                An extra layer for cold training nights,
-                                matchdays and travelling with the team.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $80.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-jacket">
-                                    Select Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-jacket"
-                                    data-size-for="jacket"
-                                >
-                                    <option value="">Choose a size</option>
-                                    <option value="Junior 4">Junior 4</option>
-                                    <option value="Junior 6">Junior 6</option>
-                                    <option value="Junior 8">Junior 8</option>
-                                    <option value="Junior 10">Junior 10</option>
-                                    <option value="Junior 12">Junior 12</option>
-                                    <option value="Junior 14">Junior 14</option>
-                                    <option value="Junior 16">Junior 16</option>
-                                    <option value="Adult XS">Adult XS</option>
-                                    <option value="Adult S">Adult S</option>
-                                    <option value="Adult M">Adult M</option>
-                                    <option value="Adult L">Adult L</option>
-                                    <option value="Adult XL">Adult XL</option>
-                                    <option value="Adult 2XL">Adult 2XL</option>
-                                    <option value="Adult 3XL">Adult 3XL</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="jacket"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- BEANIE -->
-
-                    <article
-                        id="shopProduct-beanie"
-                        class="shop-product-card"
-                        data-category="supporter-gear"
-                        data-search="club beanie hat winter supporter merchandise"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <img
-                                src="beanie.jpg"
-                                alt="Ngongotāhā AFC beanie"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">♨</span>
-                                <span>beanie.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Supporter Gear</div>
-
-                            <h3>Club Beanie</h3>
-
-                            <p class="shop-product-description">
-                                Keep warm during winter football and
-                                support your club in style.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $25.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-beanie">
-                                    Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-beanie"
-                                    data-size-for="beanie"
-                                >
-                                    <option value="One Size">One Size</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="beanie"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- SUPPORTER SCARF -->
-
-                    <article
-                        id="shopProduct-scarf"
-                        class="shop-product-card"
-                        data-category="supporter-gear"
-                        data-search="club supporter scarf football merchandise"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <img
-                                src="scarf.jpg"
-                                alt="Ngongotāhā AFC supporter scarf"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">≋</span>
-                                <span>scarf.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Supporter Gear</div>
-
-                            <h3>Supporter Scarf</h3>
-
-                            <p class="shop-product-description">
-                                Bring the orange army spirit to the
-                                sideline with club supporter gear.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $30.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-scarf">
-                                    Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-scarf"
-                                    data-size-for="scarf"
-                                >
-                                    <option value="One Size">One Size</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="scarf"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CLUB CAP -->
-
-                    <article
-                        id="shopProduct-cap"
-                        class="shop-product-card"
-                        data-category="supporter-gear"
-                        data-search="club cap hat supporter merchandise"
-                    >
-
-                        <div class="shop-product-image">
-
-                            <img
-                                src="cap.jpg"
-                                alt="Ngongotāhā AFC cap"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="shop-product-image-fallback">
-                                <span class="shop-product-image-fallback-symbol">⌂</span>
-                                <span>cap.jpg</span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="shop-product-content">
-
-                            <div class="shop-product-category">Supporter Gear</div>
-
-                            <h3>Club Cap</h3>
-
-                            <p class="shop-product-description">
-                                A simple way to represent Ngongotāhā
-                                AFC on matchday and beyond.
-                            </p>
-
-                            <div class="shop-product-price">
-                                $28.00 <small>NZD</small>
-                            </div>
-
-                            <div class="shop-product-options">
-
-                                <label for="size-cap">
-                                    Size
-                                </label>
-
-                                <select
-                                    class="shop-size-select"
-                                    id="size-cap"
-                                    data-size-for="cap"
-                                >
-                                    <option value="One Size">One Size</option>
-                                </select>
-
-                            </div>
-
-                            <button
-                                type="button"
-                                class="shop-product-add"
-                                data-product-id="cap"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                                    <path d="M12 12v5"></path>
-                                    <path d="M9.5 14.5h5"></path>
-                                </svg>
-
-                                Add to Shopping Bag
-                            </button>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-
-                <div
-                    class="shop-empty-results"
-                    id="shopEmptyResults"
-                    role="status"
-                >
-                    <h3>No products found</h3>
-
-                    <p>
-                        Try another search or select a different category.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             INFORMATION
-             ===================================================== -->
-
-        <section class="shop-information">
-
-            <div class="shop-container shop-information-grid">
-
-                <div class="shop-information-card">
-
-                    <h3>
-                        Supporting <span>Our Club</span>
-                    </h3>
-
-                    <p>
-                        Every item in the club shop helps our football
-                        community look the part. Whether you're a player,
-                        parent, supporter or part of the wider whānau,
-                        thank you for supporting Ngongotāhā AFC.
-                    </p>
-
-                </div>
-
-
-                <div class="shop-information-card">
-
-                    <h3>
-                        Need <span>Help?</span>
-                    </h3>
-
-                    <p>
-                        If you have a question about club merchandise,
-                        sizing or availability, contact the club and
-                        we'll help point you in the right direction.
-
-                        <br><br>
-
-                        <a href="mailto:info@ngongotahafootball.co.nz">
-                            info@ngongotahafootball.co.nz
-                        </a>
-                        <br><br>
-                        <strong>Collection &amp; delivery:</strong> options will be confirmed when the live shop launches.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =========================================================
-         SIZE GUIDE
-         ========================================================= -->
-    <div
-        class="shop-size-guide-modal"
-        id="shopSizeGuideModal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="shopSizeGuideTitle"
-        aria-hidden="true"
-    >
-        <div class="shop-size-guide-panel">
-            <h2 id="shopSizeGuideTitle">Club <span>Size Guide</span></h2>
-            <p>Choose the size range that matches the item you are buying. Junior and adult sizes are kept separate in your shopping bag, even when the labels look similar.</p>
-            <ul>
-                <li><strong>Playing shirts, shorts and hoodies:</strong> junior sizes 4–16 and adult sizes XS–3XL where listed on the product.</li>
-                <li><strong>Football socks:</strong> choose Junior, Youth or Adult.</li>
-                <li><strong>One-size items:</strong> caps, beanies and scarves are listed as One Size.</li>
-            </ul>
-            <p>Exact garment measurements have not been supplied for this prototype. If you are unsure, please contact <a href="mailto:info@ngongotahafootball.co.nz">info@ngongotahafootball.co.nz</a> before choosing.</p>
-            <button type="button" class="shop-primary-button" id="shopCloseSizeGuide">Got It</button>
-        </div>
+      </div>
+      <div class="shop-hero-art">
+        <img src="shop-hero.png" alt="Ngongotāhā AFC shirt, shorts and hoodie" id="shopHeroImage">
+        <div class="shop-hero-art-fallback" id="shopHeroFallback">Add your transparent shirt, shorts and hoodie image to display it here.</div>
+      </div>
     </div>
+  </section>
 
-    <!-- =========================================================
-         SHOPPING BAG DRAWER
-         ========================================================= -->
+  <section class="shop-benefits" aria-label="Shop information">
+    <div class="shop-container shop-benefits-inner">
+      <div class="shop-benefit"><div class="shop-benefit-icon" aria-hidden="true">★</div><div><strong>Official Club Gear</strong><span>Represent Ngongotāhā AFC.</span></div></div>
+      <div class="shop-benefit"><div class="shop-benefit-icon" aria-hidden="true">✓</div><div><strong>Choose Your Size</strong><span>Find the right fit for you.</span></div></div>
+      <div class="shop-benefit"><div class="shop-benefit-icon" aria-hidden="true">🛍</div><div><strong>Shop The Collection</strong><span>Browse the club's gear and merchandise.</span></div></div>
+    </div>
+  </section>
 
-    <div
-        class="shop-drawer-overlay"
-        id="shopDrawerOverlay"
-        aria-hidden="true"
-    ></div>
+  <section class="shop-catalogue" id="shopProducts">
+    <div class="shop-container">
 
-
-    <aside
-        class="shop-drawer"
-        id="shopDrawer"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="shopDrawerTitle"
-        aria-hidden="true"
-        inert
-    >
-
-        <div class="shop-drawer-header">
-
-            <h2 id="shopDrawerTitle">
-                Your <span>Shopping Bag</span>
-            </h2>
-
-            <button
-                type="button"
-                class="shop-icon-button"
-                id="shopCloseBag"
-                aria-label="Close shopping bag"
-            >
-                &times;
-            </button>
-
+      <div class="shop-section-heading">
+        <div>
+          <h2>The Club <span>Collection</span></h2>
+          <p>Get kitted out in Ngongotāhā colours. Browse our club gear and add your favourites to your shopping bag.</p>
         </div>
-
-
-        <div
-            class="shop-drawer-items"
-            id="shopCartItems"
-            aria-live="polite"
-        >
-
-            <!-- JavaScript inserts the shopping bag contents here. -->
-
+        <div class="shop-search">
+          <label class="shop-sr-only" for="shopSearchInput">Search club shop</label>
+          <input type="search" id="shopSearchInput" placeholder="Search the shop..." autocomplete="off">
         </div>
+      </div>
 
+      <div class="shop-filters" role="group" aria-label="Filter products"></div>
 
-        <div class="shop-drawer-footer">
+      <div class="shop-size-guide-row">
+        <p>Not sure which size to choose?</p>
+        <button type="button" class="shop-size-guide-button" id="shopOpenSizeGuide">View Size Guide</button>
+      </div>
 
-            <div class="shop-subtotal-row">
-                <span>Subtotal</span>
+      <div class="shop-product-grid" id="shopProductGrid"></div>
 
-                <strong id="shopCartSubtotal">
-                    $0.00
-                </strong>
-            </div>
-
-            <p class="shop-drawer-note">
-                Prices are shown in NZD. The total is an estimate and
-                excludes any delivery charges. Final checkout is not
-                available yet.
-            </p>
-
-            <button
-                type="button"
-                class="shop-checkout-button"
-                id="shopCheckoutButton"
-                disabled
-            >
-                Continue to Checkout
-            </button>
-
-            <button
-                type="button"
-                class="shop-continue-shopping"
-                id="shopContinueShopping"
-            >
-                Continue Shopping
-            </button>
-
-        </div>
-
-    </aside>
-
-
-    <!-- =========================================================
-         CHECKOUT WORK-IN-PROGRESS MESSAGE
-         ========================================================= -->
-
-    <div
-        class="shop-modal-overlay"
-        id="shopCheckoutModal"
-        aria-hidden="true"
-    >
-
-        <div
-            class="shop-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="shopCheckoutTitle"
-        >
-
-            <button
-                type="button"
-                class="shop-icon-button shop-modal-close"
-                id="shopCloseCheckout"
-                aria-label="Close checkout message"
-            >
-                &times;
-            </button>
-
-
-            <div class="shop-modal-icon" aria-hidden="true">
-                <svg
-                    width="36"
-                    height="36"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <path d="M5 8h14l1 13H4L5 8Z"></path>
-                    <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
-                </svg>
-            </div>
-
-
-            <h2 id="shopCheckoutTitle">
-                Checkout <span>Coming Soon</span>
-            </h2>
-
-
-            <p>
-                Thanks for shopping with Ngongotāhā AFC.
-                We're working towards bringing you a complete online
-                club shop.
-            </p>
-
-
-            <div class="shop-modal-highlight">
-                <strong>
-                    Demonstration only for now due to the website not
-                    being live yet.
-                </strong>
-
-                <br><br>
-
-                This prototype does not collect customer details,
-                create a real order number, accept payment or send
-                emails. These features will be added when the club is
-                ready to launch its live shop.
-            </div>
-
-
-            <button
-                type="button"
-                class="shop-primary-button"
-                id="shopReturnToBag"
-            >
-                Back to My Shopping Bag
-            </button>
-
-        </div>
+      <div class="shop-empty-results" id="shopEmptyResults" role="status">
+        <h3>No products found</h3>
+        <p>Try another search or select a different category.</p>
+      </div>
 
     </div>
+  </section>
 
-
-    <!-- =========================================================
-         ADD-TO-BAG TOAST
-         ========================================================= -->
-
-    <div
-        class="shop-toast"
-        id="shopToast"
-        role="status"
-        aria-live="polite"
-    >
-
-        <span class="shop-toast-check" aria-hidden="true">
-            ✓
-        </span>
-
-        <span id="shopToastMessage">
-            Added to your shopping bag.
-        </span>
-
-    </div>
-
-
-    <!-- =========================================================
-         FOOTER
-         ========================================================= -->
-
-    <footer class="footer">
-
+  <section class="shop-information">
+    <div class="shop-container shop-information-grid">
+      <div class="shop-information-card">
+        <h3>Supporting <span>Our Club</span></h3>
+        <p>Every item in the club shop helps our football community look the part. Whether you're a player, parent, supporter or part of the wider whānau, thank you for supporting Ngongotāhā AFC.</p>
+      </div>
+      <div class="shop-information-card">
+        <h3>Need <span>Help?</span></h3>
         <p>
-            &copy; 2027 Ngongotāhā Football Club.
+          If you have a question about club merchandise, sizing or availability, contact the club and we'll help point you in the right direction.
+          <br><br>
+          <a href="mailto:info@ngongotahafootball.co.nz">info@ngongotahafootball.co.nz</a>
+          <br><br>
+          <strong>Collection &amp; delivery:</strong> options will be confirmed when the live shop launches.
         </p>
+      </div>
+    </div>
+  </section>
 
-        <p>
-            <a href="mailto:info@ngongotahafootball.co.nz">
-                Contact Us
-            </a>
-        </p>
+</main>
 
-    </footer>
+<div class="shop-size-guide-modal" id="shopSizeGuideModal" role="dialog" aria-modal="true" aria-labelledby="shopSizeGuideTitle" aria-hidden="true">
+  <div class="shop-size-guide-panel">
+    <h2 id="shopSizeGuideTitle">Club <span>Size Guide</span></h2>
+    <p>Choose the size range that matches the item you are buying. Junior and adult sizes are kept separate in your shopping bag, even when the labels look similar.</p>
+    <ul>
+      <li><strong>Playing shirts, shorts and hoodies:</strong> junior sizes 4–16 and adult sizes XS–3XL where listed on the product.</li>
+      <li><strong>Football socks:</strong> choose Junior, Youth or Adult.</li>
+      <li><strong>One-size items:</strong> caps, beanies and scarves are listed as One Size.</li>
+    </ul>
+    <p>Exact garment measurements have not been supplied for this prototype. If you are unsure, please contact <a href="mailto:info@ngongotahafootball.co.nz">info@ngongotahafootball.co.nz</a> before choosing.</p>
+    <button type="button" class="shop-primary-button" id="shopCloseSizeGuide">Got It</button>
+  </div>
+</div>
 
+<div class="shop-drawer-overlay" id="shopDrawerOverlay" aria-hidden="true"></div>
 
-    <!-- External JavaScript file -->
+<aside class="shop-drawer" id="shopDrawer" role="dialog" aria-modal="true" aria-labelledby="shopDrawerTitle" aria-hidden="true" inert>
+  <div class="shop-drawer-header">
+    <h2 id="shopDrawerTitle">Your <span>Shopping Bag</span></h2>
+    <button type="button" class="shop-icon-button" id="shopCloseBag" aria-label="Close shopping bag">&times;</button>
+  </div>
+  <div class="shop-drawer-items" id="shopCartItems" aria-live="polite"></div>
+  <div class="shop-drawer-footer">
+    <div class="shop-subtotal-row"><span>Subtotal</span><strong id="shopCartSubtotal">$0.00</strong></div>
+    <p class="shop-drawer-note">Prices are shown in NZD. The total is an estimate and excludes any delivery charges. Final checkout is not available yet.</p>
+    <button type="button" class="shop-checkout-button" id="shopCheckoutButton" disabled>Continue to Checkout</button>
+    <button type="button" class="shop-continue-shopping" id="shopContinueShopping">Continue Shopping</button>
+  </div>
+</aside>
 
-    <script src="shop.js" defer></script>
+<div class="shop-modal-overlay" id="shopCheckoutModal" aria-hidden="true">
+  <div class="shop-modal" role="dialog" aria-modal="true" aria-labelledby="shopCheckoutTitle">
+    <button type="button" class="shop-icon-button shop-modal-close" id="shopCloseCheckout" aria-label="Close checkout message">&times;</button>
+    <div class="shop-modal-icon" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+    </div>
+    <h2 id="shopCheckoutTitle">Checkout <span>Coming Soon</span></h2>
+    <p>Thanks for shopping with Ngongotāhā AFC. We're working towards bringing you a complete online club shop.</p>
+    <div class="shop-modal-highlight">
+      <strong>Demonstration only for now due to the website not being live yet.</strong>
+      <br><br>
+      This prototype does not collect customer details, create a real order number, accept payment or send emails. These features will be added when the club is ready to launch its live shop.
+    </div>
+    <button type="button" class="shop-primary-button" id="shopReturnToBag">Back to My Shopping Bag</button>
+  </div>
+</div>
 
+<div class="shop-toast" id="shopToast" role="status" aria-live="polite">
+  <span class="shop-toast-check" aria-hidden="true">✓</span>
+  <span id="shopToastMessage">Added to your shopping bag.</span>
+</div>
 
-    <!-- =========================================================
-         TEAMS DROPDOWN
-         Positions the menu just below the button on phones so it
-         never covers the button. Desktop uses the CSS, so hover
-         still opens flush under the button.
-         ========================================================= -->
+<footer class="footer">
+  <p>&copy; 2027 Ngongotāhā Football Club.</p>
+  <p><a href="mailto:info@ngongotahafootball.co.nz">Contact Us</a></p>
+</footer>
 
-    <script>
-        (function () {
-
-            function initialiseDropdown() {
-
-                var dropdown = document.querySelector(".dropdown");
-                var dropButton = document.querySelector(".dropbtn");
-                var dropMenu = document.querySelector(".dropdown-content");
-                var navBarElement = document.getElementById("navbar");
-                var navLinks = document.querySelector(".nav-links");
-
-                if (!dropdown || !dropButton || !dropMenu) {
-                    return;
-                }
-
-                var mobileQuery = window.matchMedia("(max-width: 900px)");
-
-                /* Space between the button and the menu on phones */
-                var GAP = 6;
-
-                function positionDropdown() {
-
-                    /* Desktop: let the CSS handle it */
-
-                    if (!mobileQuery.matches) {
-                        dropMenu.style.top = "";
-                        dropMenu.style.left = "";
-                        dropMenu.style.transform = "";
-                        return;
-                    }
-
-                    var buttonRect = dropButton.getBoundingClientRect();
-
-                    var navRect = navBarElement
-                        ? navBarElement.getBoundingClientRect()
-                        : buttonRect;
-
-                    var menuWidth = dropMenu.offsetWidth || 190;
-
-                    /* Always below the button and the navbar edge */
-
-                    var top = Math.max(buttonRect.bottom, navRect.bottom) + GAP;
-
-                    /* Centre under the button, but keep on screen */
-
-                    var left =
-                        buttonRect.left +
-                        buttonRect.width / 2 -
-                        menuWidth / 2;
-
-                    left = Math.max(
-                        10,
-                        Math.min(left, window.innerWidth - menuWidth - 10)
-                    );
-
-                    dropMenu.style.top = top + "px";
-                    dropMenu.style.left = left + "px";
-                    dropMenu.style.transform = "none";
-                }
-
-                function openDropdown() {
-                    dropdown.classList.add("mobile-open");
-                    dropButton.setAttribute("aria-expanded", "true");
-                    positionDropdown();
-                }
-
-                function closeDropdown() {
-                    dropdown.classList.remove("mobile-open");
-                    dropButton.setAttribute("aria-expanded", "false");
-                }
-
-                dropButton.setAttribute("aria-expanded", "false");
-
-                dropButton.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    event.stopPropagation();
-
-                    if (dropdown.classList.contains("mobile-open")) {
-                        closeDropdown();
-                    } else {
-                        openDropdown();
-                    }
-                });
-
-                /* Desktop hover: keep the position correct */
-
-                dropdown.addEventListener("mouseenter", positionDropdown);
-
-                document.addEventListener("click", function (event) {
-                    if (!dropdown.contains(event.target)) {
-                        closeDropdown();
-                    }
-                });
-
-                document.addEventListener("keydown", function (event) {
-                    if (event.key === "Escape") {
-                        closeDropdown();
-                    }
-                });
-
-                dropMenu.querySelectorAll("a").forEach(function (link) {
-                    link.addEventListener("click", closeDropdown);
-                });
-
-                /* Re-position if the phone rotates or resizes */
-
-                window.addEventListener("resize", positionDropdown);
-
-                /* If the nav bar is swiped sideways, close the menu */
-
-                if (navLinks) {
-                    navLinks.addEventListener("scroll", closeDropdown, { passive: true });
-                }
-            }
-
-            if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", initialiseDropdown);
-            } else {
-                initialiseDropdown();
-            }
-
-        })();
-    </script>
+<!-- content.js must load before shop.js -->
+<script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
+<script src="shop.js" defer></script>
 
 </body>
 </html>
