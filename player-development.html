@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Development Pathway | Ngongotahā Football Club</title>
+<meta name="description" content="From Little Dribblers to senior football: the player development pathway being built at Ngongotahā AFC.">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden] { display: none !important; }
+
+/* ---------- Reveal on scroll ---------- */
+.js .pd-reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js .pd-reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Hero ---------- */
+.pd-hero { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; padding: 60px 20px; min-height: calc(100vh - var(--nav, 82px)); min-height: calc(100svh - var(--nav, 82px)); overflow: hidden; }
+.pd-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(254,67,0,0.30), transparent 62%), linear-gradient(180deg, rgba(5,5,5,0.15), rgba(5,5,5,0.9)); pointer-events: none; }
+.pd-hero-inner { position: relative; max-width: 920px; will-change: transform, opacity; }
+.pd-eyebrow { display: inline-block; margin-bottom: 22px; padding: 9px 20px; color: #ffb07a; font-size: 12px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; border: 1px solid rgba(255,145,77,0.45); border-radius: 30px; background: rgba(254,67,0,0.10); }
+.pd-hero h1 { margin: 0 0 24px; font-size: clamp(44px, 9.5vw, 112px); line-height: 0.94; font-weight: 900; letter-spacing: -3px; text-transform: uppercase; background: linear-gradient(90deg, #ffffff 0%, #ffffff 35%, #ffb27e 65%, #ff6a00 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pd-hero p { max-width: 620px; margin: 0 auto; color: #dddddd; font-size: clamp(16px, 2.4vw, 21px); line-height: 1.65; }
+.pd-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 44px; color: #ff914d; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.pd-cue i { display: block; width: 2px; height: 46px; background: linear-gradient(#ff914d, transparent); animation: pdCue 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes pdCue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- Big statements ---------- */
+.pd-statements { padding: 70px 22px 40px; }
+.pd-statement { max-width: 920px; margin: 0 auto 64px; color: #ffffff; font-size: clamp(26px, 5.2vw, 54px); font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; }
+.pd-statement b { color: #ff914d; font-weight: 800; }
+
+/* ---------- Pathway (scroll-driven) ---------- */
+.pd-path { position: relative; height: calc(var(--n, 8) * 80vh); }
+.pd-stick { position: sticky; top: var(--nav, 82px); height: calc(100vh - var(--nav, 82px)); height: calc(100svh - var(--nav, 82px)); max-width: 1100px; margin: 0 auto; padding: 22px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.pd-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.pd-count { color: #ff914d; font-size: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.pd-meter { flex: 1; max-width: 320px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+.pd-meter i { display: block; height: 100%; background: linear-gradient(90deg, #ff914d, #fe4300); transform-origin: left; transform: scaleX(0); }
+
+.pd-stages { flex: 1; display: grid; align-items: center; }
+.pd-stage { grid-area: 1 / 1; opacity: 0; transform: translateY(26px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.pd-stage.on { opacity: 1; transform: none; pointer-events: auto; }
+.pd-stage.past { transform: translateY(-26px); }
+.pd-age { font-size: clamp(60px, 15vw, 168px); line-height: 0.95; font-weight: 900; letter-spacing: -4px; background: linear-gradient(90deg, #ffffff, #ffb27e 60%, #ff6a00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pd-unit { margin: 4px 0 14px; color: #ff914d; font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.pd-stage h2 { margin: 0 0 12px; color: #ffffff; font-size: clamp(24px, 4.4vw, 44px); line-height: 1.1; text-transform: none; letter-spacing: -0.5px; }
+.pd-stage p { max-width: 620px; margin: 0 0 16px; color: #d6d6d6; font-size: clamp(15px, 2vw, 18px); line-height: 1.65; }
+.pd-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-tags span { padding: 7px 12px; color: #fff; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,145,77,0.4); border-radius: 20px; background: rgba(255,145,77,0.1); }
+.pd-tags .pd-soon { color: #111; background: #ff914d; border-color: #ff914d; }
+
+.pd-chart { padding-top: 10px; }
+.pd-bars { display: grid; grid-template-columns: repeat(var(--n, 8), 1fr); gap: clamp(4px, 1.2vw, 12px); align-items: end; height: clamp(90px, 24vh, 200px); }
+.pd-bars i { display: block; height: var(--h); border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #ff914d, #fe4300); transform: scaleY(0.1); transform-origin: bottom; opacity: 0.2; transition: transform 0.6s cubic-bezier(.2,.7,.2,1), opacity 0.4s ease, box-shadow 0.4s ease; }
+.pd-bars i.unlocked { transform: scaleY(1); opacity: 0.5; }
+.pd-bars i.on { opacity: 1; box-shadow: 0 0 26px rgba(254,67,0,0.55); }
+.pd-bars i.future { background: repeating-linear-gradient(135deg, rgba(255,145,77,0.55) 0 6px, rgba(255,145,77,0.15) 6px 12px); border: 1px dashed rgba(255,145,77,0.8); border-bottom: 0; }
+.pd-labels { display: grid; grid-template-columns: repeat(var(--n, 8), 1fr); gap: clamp(4px, 1.2vw, 12px); margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; }
+.pd-labels span { color: #8e8e8e; font-size: clamp(9px, 2.3vw, 13px); font-weight: 700; text-align: center; transition: color 0.3s ease; }
+.pd-labels span.on { color: #ff914d; }
+
+/* ---------- Articles + CTA ---------- */
+.pd-articles-section { padding-top: 10px; }
+.pd-articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 26px; }
+.pd-article { display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(145deg, #161616, #090909); border: 1px solid rgba(255,145,77,0.22); border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.55); }
+.pd-article-img { height: 200px; background: #050505; }
+.pd-article-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pd-article-body { padding: 24px; }
+.pd-kicker { display: block; margin-bottom: 9px; color: #ff914d; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.pd-article h3 { margin: 0 0 12px; color: #fff; font-size: 23px; line-height: 1.18; }
+.pd-article p { margin: 0 0 12px; color: #ccc; font-size: 14px; line-height: 1.7; }
+.pd-link { display: inline-block; margin-top: 6px; color: #ff914d; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
+.pd-link:hover { text-decoration: underline; }
+.pd-cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+@media (max-width: 600px) {
+  .pd-statements { padding-top: 50px; }
+  .pd-statement { margin-bottom: 48px; }
+  .pd-age { letter-spacing: -2px; }
+  .pd-stick { padding: 16px 16px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .pd-reveal { opacity: 1; transform: none; transition: none; }
+  .pd-stage, .pd-bars i { transition: none; }
+  .pd-cue i { animation: none; transform: none; }
+}
+</style>
+</head>
+
+<body class="pd-page">
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo" aria-label="Ngongotāhā AFC home"><img src="logo.png" alt="Ngongotāhā Football Club Logo"></a>
+  <div class="nav-links"></div>
+</nav>
+
+<header class="pd-hero" id="pdHero">
+  <div class="pd-hero-inner" id="pdHeroInner">
+    <span class="pd-eyebrow">Ngongotahā AFC</span>
+    <h1>Player Development Pathway</h1>
+    <p>From a first kick at three years old to pulling on the orange and black as an adult. This is the journey we are building.</p>
+    <div class="pd-cue"><span>Scroll</span><i></i></div>
+  </div>
+</header>
+
+<section class="pd-statements">
+  <p class="pd-statement pd-reveal">Every great player starts <b>somewhere</b>.</p>
+  <p class="pd-statement pd-reveal">At Ngongotahā, that somewhere is <b>right here</b>.</p>
+  <p class="pd-statement pd-reveal">One club. One pathway. From <b>three years old</b> all the way to <b>senior football</b>.</p>
+</section>
+
+<section class="pd-path" id="pdPath" aria-label="The Ngongotahā player pathway">
+  <div class="pd-stick" id="pdStick">
+    <div class="pd-top">
+      <span class="pd-count" id="pdCount">Stage 1</span>
+      <div class="pd-meter"><i id="pdMeter"></i></div>
+    </div>
+    <div class="pd-stages" id="pdStages"></div>
+    <div class="pd-chart" aria-hidden="true">
+      <div class="pd-bars" id="pdBars"></div>
+      <div class="pd-labels" id="pdLabels"></div>
+    </div>
+  </div>
+</section>
+
+<main class="content">
+
+  <section class="section pd-articles-section" id="pdArticlesSection" hidden>
+    <span class="home-section-label">Latest</span>
+    <h2>Pathway News &amp; Updates</h2>
+    <div class="pd-articles" id="pathwayArticles"></div>
+  </section>
+
+  <section class="section registration-box pd-reveal">
+    <span class="home-section-label">Start Your Journey</span>
+    <h2>Be Part of the Pathway</h2>
+    <p>Whether your child is taking their first kick or you're ready to pull on the senior shirt, there is a place for you at Ngongotahā AFC.</p>
+    <div class="pd-cta-buttons">
+      <a href="https://ngongotahaafc.friendlymanager.com/public/register?form=5&pre=" class="registration-button" target="_blank" rel="noopener noreferrer">Register a Junior</a>
+      <a href="junior-teams.html" class="registration-button">Junior Teams</a>
+      <a href="senior-teams.html" class="registration-button">Senior Teams</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2027 Ngongotahā Football Club |
+  <a href="mailto:info@ngongotahafootball.co.nz?subject=Enquiry%20for%20Ngongotah%C4%81%20Football%20Club">info@ngongotahafootball.co.nz</a>
+</footer>
+
+<script>
+/* The pathway stages. Edit the wording here. "future" marks stages still being built. */
+var STAGES = [
+  { age: "3–4", unit: "years old", label: "3–4", title: "Little Dribblers", text: "Where it all begins. Fun, games and a ball at every foot, so our youngest players fall in love with football before anything else.", tags: ["Little Dribblers", "Play-based"] },
+  { age: "5–6", unit: "years old", label: "5–6", title: "First Steps in Junior Football", text: "Small-sided games, lots of touches on the ball and plenty of smiles as players start to enjoy being part of a team.", tags: ["5th–6th Grade", "3v3"] },
+  { age: "7–8", unit: "years old", label: "7–8", title: "Building Skills", text: "Players grow in confidence, learn to pass and move, and start playing games with goalkeepers as the game gets a little bigger.", tags: ["7th–8th Grade", "3v3 to 5v5"] },
+  { age: "9–10", unit: "years old", label: "9–10", title: "Growing the Game", text: "More space, more teammates and more tactics. Players start to understand positions, teamwork and how to play together.", tags: ["9th–10th Grade", "5v5 to 7v7"] },
+  { age: "11–13", unit: "years old", label: "11–13", title: "Ready for the Big Pitch", text: "Our oldest juniors build the game understanding, fitness and resilience they need as football moves towards full size.", tags: ["11th–12/13th Grade", "7v7 to 9v9"] },
+  { age: "U15–16", unit: "youth football", label: "U15/16", title: "Stepping Into Youth Football", text: "The next piece of the pathway. We are working towards entering the youth space with Under 15s and Under 16s, so players can keep progressing at their home club.", tags: ["Youth", "Planned"], future: "Coming soon" },
+  { age: "U19", unit: "youth football", label: "U19", title: "The Bridge to Senior Football", text: "We are looking at an Under 19s team as a vital link between youth football and our men's and women's senior sides.", tags: ["Youth", "Being explored"], future: "Under consideration" },
+  { age: "Seniors", unit: "men's · women's · bay", label: "Senior", title: "Senior Football at Ngongotahā", text: "The pathway leads home: the First Team, Bay League football and our new women's team. Players who started at three can one day pull on the orange and black as adults.", tags: ["First Team", "Bay League", "Women's"] }
+];
+
+(function () {
+  "use strict";
+
+  var N = STAGES.length;
+  var g = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var navbar = g("navbar");
+  var path = g("pdPath"), stick = g("pdStick");
+  var stagesEl = g("pdStages"), barsEl = g("pdBars"), labelsEl = g("pdLabels");
+  var countEl = g("pdCount"), meterEl = g("pdMeter");
+  var heroInner = g("pdHeroInner"), hero = g("pdHero");
+
+  root.style.setProperty("--n", N);
+  path.style.setProperty("--n", N);
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+
+  /* Build the stage text, bars and labels once. */
+  STAGES.forEach(function (s, i) {
+    var st = el("div", "pd-stage");
+    st.appendChild(el("div", "pd-age", s.age));
+    st.appendChild(el("div", "pd-unit", s.unit));
+    st.appendChild(el("h2", "", s.title));
+    st.appendChild(el("p", "", s.text));
+    var tags = el("div", "pd-tags");
+    if (s.future) { tags.appendChild(el("span", "pd-soon", s.future)); }
+    s.tags.forEach(function (t) { tags.appendChild(el("span", "", t)); });
+    st.appendChild(tags);
+    stagesEl.appendChild(st);
+
+    var bar = el("i", s.future ? "future" : "");
+    bar.style.setProperty("--h", (22 + i * (78 / (N - 1))) + "%");
+    barsEl.appendChild(bar);
+
+    labelsEl.appendChild(el("span", "", s.label));
+  });
+
+  var stageNodes = stagesEl.children, barNodes = barsEl.children, labelNodes = labelsEl.children;
+  var current = -1, ticking = false;
+
+  function setStage(idx) {
+    if (idx === current) { return; }
+    current = idx;
+    for (var i = 0; i < N; i++) {
+      stageNodes[i].className = "pd-stage" + (i === idx ? " on" : (i < idx ? " past" : ""));
+      var cls = (STAGES[i].future ? "future " : "") + (i <= idx ? "unlocked " : "") + (i === idx ? "on" : "");
+      barNodes[i].className = cls.trim();
+      labelNodes[i].className = i === idx ? "on" : "";
+    }
+    countEl.textContent = "Stage " + (idx + 1) + " of " + N;
+  }
+
+  function update() {
+    ticking = false;
+    var navH = navbar ? navbar.offsetHeight : 82;
+    root.style.setProperty("--nav", navH + "px");
+
+    /* Pathway progress */
+    var total = path.offsetHeight - stick.offsetHeight;
+    var p = total > 0 ? (navH - path.getBoundingClientRect().top) / total : 0;
+    p = Math.max(0, Math.min(1, p));
+    setStage(Math.min(N - 1, Math.floor(p * N)));
+    meterEl.style.transform = "scaleX(" + p.toFixed(3) + ")";
+
+    /* Hero fades and drifts as you scroll away */
+    var h = hero.offsetHeight, y = window.pageYOffset || 0;
+    if (y <= h) {
+      var hp = y / h;
+      heroInner.style.opacity = String(Math.max(0, 1 - hp * 1.15));
+      heroInner.style.transform = "translateY(" + (hp * 70).toFixed(1) + "px) scale(" + (1 - hp * 0.07).toFixed(3) + ")";
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  window.addEventListener("load", update);
+  update();
+
+  /* Fade things in as they come into view (also used by content.js for articles). */
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }) : null;
+
+  window.pdObserve = function (scope) {
+    (scope || document).querySelectorAll(".pd-reveal:not(.in)").forEach(function (n) {
+      if (io) { io.observe(n); } else { n.classList.add("in"); }
+    });
+  };
+  window.pdObserve();
+})();
+</script>
+<script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
+
+</body>
+</html>
