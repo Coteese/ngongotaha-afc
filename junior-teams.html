@@ -1,1821 +1,372 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Ngongotahā Football Club - Junior Teams</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-
-    /* =========================================================
-       JUNIOR TEAM DIRECTORY
-       ========================================================= */
-
-    .junior-teams-section { margin-top: 20px; }
-
-    .teams-intro { max-width: 850px; margin: 0 auto 35px; text-align: center; }
-    .teams-intro p { margin-bottom: 0; }
-
-    .team-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .team-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 22px 24px;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid rgba(255, 145, 77, 0.28);
-      border-radius: 12px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    }
-
-    .team-row:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 145, 77, 0.7);
-      background: rgba(15, 15, 15, 0.9);
-    }
-
-    .team-information { display: flex; align-items: center; gap: 18px; min-width: 0; }
-
-    .team-number {
-      min-width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: rgba(255, 145, 77, 0.12);
-      border: 1px solid rgba(255, 145, 77, 0.45);
-      color: #ff914d;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .team-information h3 { margin: 0 0 5px; font-size: 20px; }
-    .team-information p { margin: 0; font-size: 14px; opacity: 0.72; }
-
-    .team-profile-button {
-      border: none;
-      background: #ff914d;
-      color: #111;
-      padding: 11px 17px;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.6px;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .team-profile-button:hover { background: #ffb07a; transform: scale(1.04); }
-
-
-    /* =========================================================
-       TEAM PROFILE MODAL
-       ========================================================= */
-
-    .team-modal {
-      display: none;
-      position: fixed;
-      z-index: 9999;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .team-modal.active { display: flex; }
-
-    .team-modal-box {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      background: linear-gradient(145deg, rgba(28, 28, 28, 0.98), rgba(5, 5, 5, 0.98));
-      border: 1px solid rgba(255, 145, 77, 0.45);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
-      animation: teamModalOpen 0.25s ease;
-    }
-
-    @keyframes teamModalOpen {
-      from { opacity: 0; transform: translateY(15px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .team-modal-close {
-      position: absolute;
-      top: 12px;
-      right: 15px;
-      width: 35px;
-      height: 35px;
-      border: none;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      color: white;
-      font-size: 22px;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .team-modal-close:hover { background: rgba(255, 145, 77, 0.25); }
-
-    .team-modal-label {
-      color: #ff914d;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .team-modal-box h2 { margin: 0 0 25px; font-size: 30px; }
-
-    .team-detail {
-      display: flex;
-      gap: 14px;
-      padding: 15px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    }
-
-    .team-detail:last-child { border-bottom: none; }
-
-    .team-detail-icon { width: 30px; flex-shrink: 0; font-size: 19px; }
-
-    .team-detail-content strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 13px;
-      color: #ff914d;
-    }
-
-    .team-detail-content span,
-    .team-detail-content a { font-size: 15px; color: #fff; text-decoration: none; }
-
-    .team-detail-content a:hover { color: #ff914d; text-decoration: underline; }
-
-
-    /* =========================================================
-       FIND YOUR TEAM
-       ========================================================= */
-
-    .find-team-section { margin-top: 20px; }
-
-    .find-team-box {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 35px;
-      text-align: center;
-      background: linear-gradient(145deg, rgba(25, 25, 25, 0.95), rgba(0, 0, 0, 0.88));
-      border: 1px solid rgba(255, 145, 77, 0.35);
-      border-radius: 16px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-    }
-
-    .find-team-label {
-      color: #ff914d;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      margin-bottom: 8px;
-    }
-
-    .find-team-box h2 { margin-bottom: 12px; }
-    .find-team-box > p { max-width: 650px; margin: 0 auto 28px; }
-
-    .age-selector {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 25px auto;
-    }
-
-    .age-button {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 145, 77, 0.4);
-      background: rgba(255, 255, 255, 0.04);
-      color: white;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .age-button:hover {
-      background: rgba(255, 145, 77, 0.15);
-      border-color: #ff914d;
-      transform: translateY(-2px);
-    }
-
-    .age-button.selected { background: #ff914d; color: #111; border-color: #ff914d; }
-
-    .finder-result {
-      display: none;
-      margin: 25px auto 0;
-      padding: 22px;
-      max-width: 500px;
-      border-radius: 10px;
-      background: rgba(255, 145, 77, 0.1);
-      border: 1px solid rgba(255, 145, 77, 0.35);
-    }
-
-    .finder-result.active { display: block; }
-    .finder-result small { display: block; margin-bottom: 6px; opacity: 0.7; }
-    .finder-result strong { display: block; font-size: 27px; color: #ff914d; }
-    .finder-result p { margin: 8px 0 0; font-size: 14px; }
-
-    .finder-teams { margin-top: 18px; }
-
-    .finder-teams-label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #ff914d;
-    }
-
-    .finder-team-name {
-      display: inline-block;
-      margin: 4px;
-      padding: 7px 12px;
-      border-radius: 20px;
-      background: rgba(255, 145, 77, 0.14);
-      border: 1px solid rgba(255, 145, 77, 0.35);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-
-    /* =========================================================
-       FLIP CARDS
-       ========================================================= */
-
-    .development-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 330px));
-      justify-content: center;
-      align-items: stretch;
-      gap: 22px;
-      width: 100%;
-      margin: 25px auto 0;
-    }
-
-    .flip-card {
-      height: 330px;
-      width: 100%;
-      max-width: 330px;
-      perspective: 1200px;
-      -webkit-perspective: 1200px;
-      cursor: pointer;
-      position: relative;
-      margin: 0 auto;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      transition: transform 0.75s cubic-bezier(.2,.7,.2,1);
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .flip-card.flipped .flip-card-inner {
-      transform: rotateY(180deg);
-      -webkit-transform: rotateY(180deg);
-    }
-
-    .flip-card-front,
-    .flip-card-back {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border: 1px solid rgba(255,145,77,0.3);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-    }
-
-    .flip-card-front {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 30px;
-      background: linear-gradient(145deg, #181818, #0b0b0b);
-      transform: rotateY(0deg);
-      -webkit-transform: rotateY(0deg);
-      z-index: 2;
-    }
-
-    .flip-card.flipped .flip-card-front { z-index: 0; }
-
-    .flip-card-front::before {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: rgba(254,67,0,0.08);
-      box-shadow: 0 0 80px rgba(254,67,0,0.12);
-    }
-
-    .flip-card-front h3 {
-      position: relative;
-      margin: 0 0 15px;
-      color: #ff914d;
-      font-size: 23px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .flip-card-front p {
-      position: relative;
-      margin: 0;
-      color: #dddddd;
-      line-height: 1.6;
-      font-size: 15px;
-    }
-
-    .flip-icon {
-      position: relative;
-      margin-bottom: 20px;
-      width: 58px;
-      height: 58px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 50%;
-      border: 2px solid #fe4300;
-      color: #ff914d;
-      font-size: 25px;
-      box-shadow: 0 0 20px rgba(254,67,0,0.25);
-    }
-
-    .flip-card-back {
-      transform: rotateY(180deg);
-      -webkit-transform: rotateY(180deg);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      display: flex;
-      align-items: flex-end;
-      z-index: 1;
-    }
-
-    .flip-card.flipped .flip-card-back { z-index: 2; }
-
-    .flip-card-back::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(transparent 25%, rgba(0,0,0,0.92) 100%);
-    }
-
-    .back-content { position: relative; z-index: 2; padding: 25px; text-align: left; width: 100%; }
-    .back-content h3 { margin: 0 0 8px; color: #ff914d; font-size: 23px; }
-    .back-content p { margin: 0; color: white; line-height: 1.55; font-size: 14px; }
-
-
-    /* =========================================================
-       JUNIOR CARD IMAGES
-       ========================================================= */
-
-    .page-juniors .player-development { background-image: url("cr2.jpg"); }
-    .page-juniors .quality-environment { background-image: url("drone.jpg"); }
-    .page-juniors .future-pathway { background-image: url("mens.jpg"); }
-
-
-    /* =========================================================
-       MOBILE
-       ========================================================= */
-
-    @media (max-width: 700px) {
-
-      .team-list { grid-template-columns: 1fr; }
-      .team-row { padding: 18px; }
-      .team-information { gap: 12px; min-width: 0; }
-      .team-number { min-width: 42px; height: 42px; }
-      .team-information h3 { font-size: 17px; }
-      .team-information p { font-size: 13px; }
-      .team-profile-button { padding: 9px 11px; font-size: 11px; }
-      .team-modal { padding: 14px; }
-
-      .team-modal-box {
-        padding: 27px 22px;
-        max-height: calc(100vh - 28px);
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .team-modal-box h2 { font-size: 25px; }
-      .find-team-box { padding: 28px 18px; }
-
-      .development-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 330px);
-        justify-content: center;
-        align-items: center;
-        gap: 22px;
-        width: 100%;
-      }
-
-      .flip-card { width: 330px; max-width: 100%; height: 330px; margin: 0 auto; }
-
-    }
-
-
-    /* =========================================================
-       EXTRA PHONE FLIP-CARD STABILITY
-       ========================================================= */
-
-    @media (hover: none) and (pointer: coarse) {
-
-      .flip-card:hover { transform: none; }
-
-      .flip-card-front,
-      .flip-card-back {
-        -webkit-backface-visibility: hidden;
-        backface-visibility: hidden;
-      }
-
-    }
-
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngongotahā Football Club - Junior Teams</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.junior-teams-section { margin-top: 20px; }
+.teams-intro { max-width: 850px; margin: 0 auto 35px; text-align: center; }
+.teams-intro p { margin-bottom: 0; }
+.team-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 1000px; margin: 0 auto; }
+.team-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 24px; background: rgba(0, 0, 0, 0.72); border: 1px solid rgba(255, 145, 77, 0.28); border-radius: 12px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35); transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
+.team-row:hover { transform: translateY(-3px); border-color: rgba(255, 145, 77, 0.7); background: rgba(15, 15, 15, 0.9); }
+.team-information { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.team-number { min-width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 145, 77, 0.12); border: 1px solid rgba(255, 145, 77, 0.45); color: #ff914d; font-weight: 700; font-size: 15px; }
+.team-information h3 { margin: 0 0 5px; font-size: 20px; }
+.team-information p { margin: 0; font-size: 14px; opacity: 0.72; }
+.team-profile-button { border: none; background: #ff914d; color: #111; padding: 11px 17px; border-radius: 7px; font-weight: 700; font-size: 12px; letter-spacing: 0.6px; cursor: pointer; white-space: nowrap; touch-action: manipulation; transition: transform 0.2s ease, background 0.2s ease; }
+.team-profile-button:hover { background: #ffb07a; transform: scale(1.04); }
+.teams-message { grid-column: 1 / -1; text-align: center; opacity: 0.8; }
+
+.team-modal { display: none; position: fixed; z-index: 9999; inset: 0; background: rgba(0, 0, 0, 0.78); align-items: center; justify-content: center; padding: 20px; }
+.team-modal.active { display: flex; }
+.team-modal-box { position: relative; width: 100%; max-width: 520px; background: linear-gradient(145deg, rgba(28, 28, 28, 0.98), rgba(5, 5, 5, 0.98)); border: 1px solid rgba(255, 145, 77, 0.45); border-radius: 16px; padding: 32px; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7); animation: teamModalOpen 0.25s ease; }
+@keyframes teamModalOpen { from { opacity: 0; transform: translateY(15px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.team-modal-close { position: absolute; top: 12px; right: 15px; width: 35px; height: 35px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: white; font-size: 22px; cursor: pointer; transition: background 0.2s ease; }
+.team-modal-close:hover { background: rgba(255, 145, 77, 0.25); }
+.team-modal-label { color: #ff914d; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.team-modal-box h2 { margin: 0 0 25px; font-size: 30px; }
+.team-detail { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
+.team-detail:last-child { border-bottom: none; }
+.team-detail-icon { width: 30px; flex-shrink: 0; font-size: 19px; }
+.team-detail-content strong { display: block; margin-bottom: 4px; font-size: 13px; color: #ff914d; }
+.team-detail-content span, .team-detail-content a { font-size: 15px; color: #fff; text-decoration: none; }
+.team-detail-content a:hover { color: #ff914d; text-decoration: underline; }
+
+.find-team-section { margin-top: 20px; }
+.find-team-box { max-width: 900px; margin: 0 auto; padding: 35px; text-align: center; background: linear-gradient(145deg, rgba(25, 25, 25, 0.95), rgba(0, 0, 0, 0.88)); border: 1px solid rgba(255, 145, 77, 0.35); border-radius: 16px; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4); }
+.find-team-label { color: #ff914d; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 8px; }
+.find-team-box h2 { margin-bottom: 12px; }
+.find-team-box > p { max-width: 650px; margin: 0 auto 28px; }
+.age-selector { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 25px auto; }
+.age-button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255, 145, 77, 0.4); background: rgba(255, 255, 255, 0.04); color: white; font-size: 16px; font-weight: 700; cursor: pointer; touch-action: manipulation; transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
+.age-button:hover { background: rgba(255, 145, 77, 0.15); border-color: #ff914d; transform: translateY(-2px); }
+.age-button.selected { background: #ff914d; color: #111; border-color: #ff914d; }
+.finder-result { display: none; margin: 25px auto 0; padding: 22px; max-width: 500px; border-radius: 10px; background: rgba(255, 145, 77, 0.1); border: 1px solid rgba(255, 145, 77, 0.35); }
+.finder-result.active { display: block; }
+.finder-result small { display: block; margin-bottom: 6px; opacity: 0.7; }
+.finder-result strong { display: block; font-size: 27px; color: #ff914d; }
+.finder-result p { margin: 8px 0 0; font-size: 14px; }
+.finder-teams { margin-top: 18px; }
+.finder-teams-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #ff914d; }
+.finder-team-name { display: inline-block; margin: 4px; padding: 7px 12px; border-radius: 20px; background: rgba(255, 145, 77, 0.14); border: 1px solid rgba(255, 145, 77, 0.35); color: #fff; font-size: 14px; font-weight: 700; }
+
+.development-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 330px)); justify-content: center; align-items: stretch; gap: 22px; width: 100%; margin: 25px auto 0; }
+.flip-card { height: 330px; width: 100%; max-width: 330px; perspective: 1200px; -webkit-perspective: 1200px; cursor: pointer; position: relative; margin: 0 auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.75s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; will-change: transform; }
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid rgba(255,145,77,0.3); box-shadow: 0 12px 35px rgba(0,0,0,0.5); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
+.flip-card-front { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px; background: linear-gradient(145deg, #181818, #0b0b0b); transform: rotateY(0deg); -webkit-transform: rotateY(0deg); z-index: 2; }
+.flip-card.flipped .flip-card-front { z-index: 0; }
+.flip-card-front::before { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: rgba(254,67,0,0.08); box-shadow: 0 0 80px rgba(254,67,0,0.12); }
+.flip-card-front h3 { position: relative; margin: 0 0 15px; color: #ff914d; font-size: 23px; text-transform: uppercase; letter-spacing: 1px; }
+.flip-card-front p { position: relative; margin: 0; color: #dddddd; line-height: 1.6; font-size: 15px; }
+.flip-icon { position: relative; margin-bottom: 20px; width: 58px; height: 58px; display: flex; justify-content: center; align-items: center; border-radius: 50%; border: 2px solid #fe4300; color: #ff914d; font-size: 25px; box-shadow: 0 0 20px rgba(254,67,0,0.25); }
+.flip-card-back { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); background-size: cover; background-position: center; background-repeat: no-repeat; display: flex; align-items: flex-end; z-index: 1; }
+.flip-card.flipped .flip-card-back { z-index: 2; }
+.flip-card-back::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 25%, rgba(0,0,0,0.92) 100%); }
+.back-content { position: relative; z-index: 2; padding: 25px; text-align: left; width: 100%; }
+.back-content h3 { margin: 0 0 8px; color: #ff914d; font-size: 23px; }
+.back-content p { margin: 0; color: white; line-height: 1.55; font-size: 14px; }
+
+.page-juniors .player-development { background-image: url("cr2.jpg"); }
+.page-juniors .quality-environment { background-image: url("drone.jpg"); }
+.page-juniors .future-pathway { background-image: url("mens.jpg"); }
+
+@media (max-width: 700px) {
+  .team-list { grid-template-columns: 1fr; }
+  .team-row { padding: 18px; }
+  .team-information { gap: 12px; min-width: 0; }
+  .team-number { min-width: 42px; height: 42px; }
+  .team-information h3 { font-size: 17px; }
+  .team-information p { font-size: 13px; }
+  .team-profile-button { padding: 9px 11px; font-size: 11px; }
+  .team-modal { padding: 14px; }
+  .team-modal-box { padding: 27px 22px; max-height: calc(100vh - 28px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .team-modal-box h2 { font-size: 25px; }
+  .find-team-box { padding: 28px 18px; }
+  .development-grid { display: grid; grid-template-columns: minmax(0, 330px); justify-content: center; align-items: center; gap: 22px; width: 100%; }
+  .flip-card { width: 330px; max-width: 100%; height: 330px; margin: 0 auto; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .flip-card:hover { transform: none; }
+  .flip-card-front, .flip-card-back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+}
+</style>
 </head>
 
 <body class="page-juniors">
 
-  <!-- =========================================================
-     NGONGOTĀHĀ AFC NAVIGATION BAR
-     Uses the existing shared style.css
-     ========================================================= -->
-
 <nav class="navbar" id="navbar">
-
-    <!-- Club Logo -->
-    <a href="index.html" class="navbar-logo" aria-label="Ngongotāhā AFC home">
-        <img
-            src="logo.png"
-            alt="Ngongotāhā Football Club Logo"
-        >
-    </a>
-
-    <!-- Navigation Links -->
-    <div class="nav-links">
-
-        <!-- Home and About Us -->
-        <div style="display:flex;flex-direction:column;align-items:center;">
-            <a href="index.html">Home</a>
-            <a href="aboutus.html">About Us</a>
-        </div>
-
-        <!-- Login and Registrations -->
-        <div style="display:flex;flex-direction:column;align-items:center;">
-            <a href="https://ngongotahaafc.friendlymanager.com">Login</a>
-            <a href="registrations.html">Registrations</a>
-        </div>
-
-        <!-- CR1 Project and Facilities -->
-        <div style="display:flex;flex-direction:column;align-items:center;">
-            <a href="cr1.html">CR1 Project</a>
-            <a href="hire.html">Hire &amp; Facilities</a>
-        </div>
-
-        <!-- Club Shop and Teams Dropdown -->
-        <div style="display:flex;flex-direction:column;align-items:center;">
-
-            <a href="shop.html">Club Shop</a>
-
-            <div class="dropdown">
-
-                <button
-                    class="dropbtn"
-                    type="button"
-                    aria-haspopup="true"
-                >
-                    Ngongotahā Teams
-                </button>
-
-                <div class="dropdown-content">
-                    <a href="senior-teams.html">Senior Teams</a>
-                    <a href="junior-teams.html">Junior Teams</a>
-                    <a href="womens-teams.html">Women's Teams</a>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
+  <a href="index.html" class="navbar-logo" aria-label="Ngongotāhā AFC home"><img src="logo.png" alt="Ngongotāhā Football Club Logo"></a>
+  <div class="nav-links"></div>
 </nav>
 
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-small">Ngongotahā AFC</div>
+    <h1>Junior Football</h1>
+    <h2>Youth Registrations &amp; Development</h2>
+    <p>Junior football at Ngongotahā is about giving kids a place to play, improve and make friends. From our youngest players through to Senior football, our teams train locally, compete across Rotorua and form the foundation of the club's future.</p>
+  </div>
+</section>
 
-  <!-- =========================================================
-       HERO
-       ========================================================= -->
+<main class="content">
 
-  <section class="hero">
+  <section class="section">
+    <h2>Our Development Focus</h2>
+    <p>We are focused on giving children a good place to play football, learn the game and enjoy being part of a team.</p>
+    <div class="development-grid">
 
-    <div class="hero-content">
-
-      <div class="hero-small">
-        Ngongotahā AFC
+      <div class="flip-card" onclick="flipCard(this)" tabindex="0" role="button" aria-label="Player Development card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="flip-icon">⚽</div>
+            <h3>Player Development</h3>
+            <p>Helping players improve their football skills, confidence and understanding of the game.</p>
+          </div>
+          <div class="flip-card-back player-development"><div class="back-content">
+            <h3>Player Development</h3>
+            <p>Every player should have the opportunity to improve. We want our young footballers to develop skills that will stay with them throughout their football journey.</p>
+          </div></div>
+        </div>
       </div>
 
-      <h1>
-        Junior Football
-      </h1>
+      <div class="flip-card" onclick="flipCard(this)" tabindex="0" role="button" aria-label="Quality Environment card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="flip-icon">★</div>
+            <h3>Quality Environment</h3>
+            <p>A positive place where young players can enjoy football, meet people and develop their skills.</p>
+          </div>
+          <div class="flip-card-back quality-environment"><div class="back-content">
+            <h3>Quality Environment</h3>
+            <p>Good facilities, equipment, coaching and organisation all contribute to giving our juniors an environment they can be proud to be part of.</p>
+          </div></div>
+        </div>
+      </div>
 
-      <h2>
-        Youth Registrations &amp; Development
-      </h2>
-
-      <p>
-        Junior football at Ngongotahā is about giving kids a place to play,
-        improve and make friends. From our youngest players through to Senior
-        football, our teams train locally, compete across Rotorua and form
-        the foundation of the club's future.
-      </p>
+      <div class="flip-card" onclick="flipCard(this)" tabindex="0" role="button" aria-label="Future Pathway card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="flip-icon">↗</div>
+            <h3>Future Pathway</h3>
+            <p>Players can continue through youth football and eventually into senior football at Ngongotahā.</p>
+          </div>
+          <div class="flip-card-back future-pathway"><div class="back-content">
+            <h3>Future Pathway</h3>
+            <p>Our long-term aim is to create a strong pathway from junior football through youth football and ultimately into our senior teams.</p>
+          </div></div>
+        </div>
+      </div>
 
     </div>
-
   </section>
 
-
-  <!-- =========================================================
-       MAIN CONTENT
-       ========================================================= -->
-
-  <main class="content">
-
-
-    <!-- =========================================================
-         DEVELOPMENT FOCUS
-         ========================================================= -->
-
-    <section class="section">
-
-      <h2>
-        Our Development Focus
-      </h2>
-
-      <p>
-        We are focused on giving children a good place to play football,
-        learn the game and enjoy being part of a team.
-      </p>
-
-
-      <div class="development-grid">
-
-
-        <!-- PLAYER DEVELOPMENT -->
-
-        <div
-          class="flip-card"
-          onclick="flipCard(this)"
-          tabindex="0"
-          role="button"
-          aria-label="Player Development card"
-        >
-
-          <div class="flip-card-inner">
-
-            <div class="flip-card-front">
-
-              <div class="flip-icon">
-                ⚽
-              </div>
-
-              <h3>
-                Player Development
-              </h3>
-
-              <p>
-                Helping players improve their football skills,
-                confidence and understanding of the game.
-              </p>
-
-            </div>
-
-
-            <div class="flip-card-back player-development">
-
-              <div class="back-content">
-
-                <h3>
-                  Player Development
-                </h3>
-
-                <p>
-                  Every player should have the opportunity to improve.
-                  We want our young footballers to develop skills that
-                  will stay with them throughout their football journey.
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- QUALITY ENVIRONMENT -->
-
-        <div
-          class="flip-card"
-          onclick="flipCard(this)"
-          tabindex="0"
-          role="button"
-          aria-label="Quality Environment card"
-        >
-
-          <div class="flip-card-inner">
-
-            <div class="flip-card-front">
-
-              <div class="flip-icon">
-                ★
-              </div>
-
-              <h3>
-                Quality Environment
-              </h3>
-
-              <p>
-                A positive place where young players can enjoy football,
-                meet people and develop their skills.
-              </p>
-
-            </div>
-
-
-            <div class="flip-card-back quality-environment">
-
-              <div class="back-content">
-
-                <h3>
-                  Quality Environment
-                </h3>
-
-                <p>
-                  Good facilities, equipment, coaching and organisation
-                  all contribute to giving our juniors an environment
-                  they can be proud to be part of.
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- FUTURE PATHWAY -->
-
-        <div
-          class="flip-card"
-          onclick="flipCard(this)"
-          tabindex="0"
-          role="button"
-          aria-label="Future Pathway card"
-        >
-
-          <div class="flip-card-inner">
-
-            <div class="flip-card-front">
-
-              <div class="flip-icon">
-                ↗
-              </div>
-
-              <h3>
-                Future Pathway
-              </h3>
-
-              <p>
-                Players can continue through youth football and
-                eventually into senior football at Ngongotahā.
-              </p>
-
-            </div>
-
-
-            <div class="flip-card-back future-pathway">
-
-              <div class="back-content">
-
-                <h3>
-                  Future Pathway
-                </h3>
-
-                <p>
-                  Our long-term aim is to create a strong pathway from
-                  junior football through youth football and ultimately
-                  into our senior teams.
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================================================
-         JUNIOR TEAMS
-         The team rows are built by the script at the bottom of
-         this page from the club admin data (season file).
-         ========================================================= -->
-
-    <section class="section junior-teams-section">
-
-      <h2>
-        Our Junior Teams
-      </h2>
-
-      <div class="teams-intro">
-
-        <p>
-          Ngongotahā AFC has junior teams from 5th Grade through to
-          12th Grade. Select a team below to see their training
-          details and contact information.
-        </p>
-
-      </div>
-
-
-      <div class="team-list" id="teamList"></div>
-
-    </section>
-
-
-    <!-- =========================================================
-         FIND YOUR TEAM
-         ========================================================= -->
-
-    <section class="section find-team-section">
-
-      <div class="find-team-box">
-
-        <div class="find-team-label">
-          NEW TO NGONGOTAHĀ?
-        </div>
-
-        <h2>
-          ⚽ FIND YOUR TEAM
-        </h2>
-
-        <p>
-          Not sure which grade your child belongs in?
-          Select the age they turn during this calendar year.
-          This is based on the age they turn during the year,
-          regardless of which month their birthday falls in.
-        </p>
-
-
-        <div class="age-selector">
-
-          <button class="age-button" onclick="findTeam(5, this)" type="button">5</button>
-          <button class="age-button" onclick="findTeam(6, this)" type="button">6</button>
-          <button class="age-button" onclick="findTeam(7, this)" type="button">7</button>
-          <button class="age-button" onclick="findTeam(8, this)" type="button">8</button>
-          <button class="age-button" onclick="findTeam(9, this)" type="button">9</button>
-          <button class="age-button" onclick="findTeam(10, this)" type="button">10</button>
-          <button class="age-button" onclick="findTeam(11, this)" type="button">11</button>
-          <button class="age-button" onclick="findTeam(12, this)" type="button">12</button>
-          <button class="age-button" onclick="findTeam(13, this)" type="button">13</button>
-
-        </div>
-
-
-        <div class="finder-result" id="finderResult">
-
-          <small>
-            Based on the age they turn this year:
-          </small>
-
-          <strong id="finderGrade">
-            -
-          </strong>
-
-          <p id="finderMessage">
-            -
-          </p>
-
-          <div class="finder-teams">
-
-            <span class="finder-teams-label">
-              Ngongotahā Teams:
-            </span>
-
-            <div id="finderTeams">
-              -
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================================================
-         REGISTRATION
-         ========================================================= -->
-
-    <section class="section registration-box">
-
-      <h2>
-        Junior Registrations
-      </h2>
-
-      <p>
-        Ready to become part of Ngongotahā AFC?
-        Register your child and join our junior football community.
-      </p>
-
-      <a
-        href="https://ngongotahaafc.friendlymanager.com/public/register?form=5&pre="
-        class="registration-button"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Register Now
-      </a>
-
-    </section>
-
-
-  </main>
-
-
-  <!-- =========================================================
-       TEAM PROFILE MODAL
-       ========================================================= -->
-
-  <div
-    class="team-modal"
-    id="teamModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="teamModalTitle"
-  >
-
-    <div class="team-modal-box">
-
-      <button
-        class="team-modal-close"
-        type="button"
-        onclick="closeTeamProfile()"
-        aria-label="Close team profile"
-      >
-        ×
-      </button>
-
-
-      <div class="team-modal-label">
-        Ngongotahā AFC Junior Football
-      </div>
-
-
-      <h2 id="teamModalTitle">
-        Team Profile
-      </h2>
-
-
-      <div class="team-detail">
-
-        <div class="team-detail-icon">
-          📅
-        </div>
-
-        <div class="team-detail-content">
-
-          <strong>
-            Training
-          </strong>
-
-          <span id="teamTraining">
-            -
-          </span>
-
-        </div>
-
-      </div>
-
-
-      <div class="team-detail">
-
-        <div class="team-detail-icon">
-          📍
-        </div>
-
-        <div class="team-detail-content">
-
-          <strong>
-            Location
-          </strong>
-
-          <span id="teamLocation">
-            -
-          </span>
-
-        </div>
-
-      </div>
-
-
-      <div class="team-detail">
-
-        <div class="team-detail-icon">
-          ⚽
-        </div>
-
-        <div class="team-detail-content">
-
-          <strong>
-            Format
-          </strong>
-
-          <span id="teamFormat">
-            -
-          </span>
-
-        </div>
-
-      </div>
-
-
-      <div class="team-detail">
-
-        <div class="team-detail-icon">
-          👤
-        </div>
-
-        <div class="team-detail-content">
-
-          <strong>
-            Coach
-          </strong>
-
-          <span id="teamCoach">
-            -
-          </span>
-
-        </div>
-
-      </div>
-
-
-      <div
-        class="team-detail"
-        id="teamManagerDetail"
-      >
-
-        <div class="team-detail-icon">
-          📋
-        </div>
-
-        <div class="team-detail-content">
-
-          <strong>
-            Manager
-          </strong>
-
-          <span id="teamManager">
-            -
-          </span>
-
-        </div>
-
-      </div>
-
-
-      <div
-        class="team-detail"
-        id="teamContactDetail"
-      >
-
-        <div class="team-detail-icon">
-          ✉️
-        </div>
-
-        <div class="team-detail-content">
-
-          <strong>
-            Contact
-          </strong>
-
-          <a
-            id="teamContact"
-            href="#"
-          >
-            -
-          </a>
-
-        </div>
-
-      </div>
-
-
+  <section class="section junior-teams-section">
+    <h2>Our Junior Teams</h2>
+    <div class="teams-intro">
+      <p>Ngongotahā AFC has junior teams from 5th Grade through to 12th Grade. Select a team below to see their training details and contact information.</p>
     </div>
+    <div class="team-list" id="teamList"><p class="teams-message">Loading teams…</p></div>
+  </section>
 
+  <section class="section find-team-section">
+    <div class="find-team-box">
+      <div class="find-team-label">NEW TO NGONGOTAHĀ?</div>
+      <h2>⚽ FIND YOUR TEAM</h2>
+      <p>Not sure which grade your child belongs in? Select the age they turn during this calendar year. This is based on the age they turn during the year, regardless of which month their birthday falls in.</p>
+      <div class="age-selector">
+        <button class="age-button" onclick="findTeam(5, this)" type="button">5</button>
+        <button class="age-button" onclick="findTeam(6, this)" type="button">6</button>
+        <button class="age-button" onclick="findTeam(7, this)" type="button">7</button>
+        <button class="age-button" onclick="findTeam(8, this)" type="button">8</button>
+        <button class="age-button" onclick="findTeam(9, this)" type="button">9</button>
+        <button class="age-button" onclick="findTeam(10, this)" type="button">10</button>
+        <button class="age-button" onclick="findTeam(11, this)" type="button">11</button>
+        <button class="age-button" onclick="findTeam(12, this)" type="button">12</button>
+        <button class="age-button" onclick="findTeam(13, this)" type="button">13</button>
+      </div>
+      <div class="finder-result" id="finderResult">
+        <small>Based on the age they turn this year:</small>
+        <strong id="finderGrade">-</strong>
+        <p id="finderMessage">-</p>
+        <div class="finder-teams">
+          <span class="finder-teams-label">Ngongotahā Teams:</span>
+          <div id="finderTeams">-</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section registration-box">
+    <h2>Junior Registrations</h2>
+    <p>Ready to become part of Ngongotahā AFC? Register your child and join our junior football community.</p>
+    <a href="https://ngongotahaafc.friendlymanager.com/public/register?form=5&pre=" class="registration-button" target="_blank" rel="noopener noreferrer">Register Now</a>
+  </section>
+
+</main>
+
+<div class="team-modal" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+  <div class="team-modal-box">
+    <button class="team-modal-close" type="button" onclick="closeTeamProfile()" aria-label="Close team profile">×</button>
+    <div class="team-modal-label">Ngongotahā AFC Junior Football</div>
+    <h2 id="teamModalTitle">Team Profile</h2>
+    <div class="team-detail"><div class="team-detail-icon">📅</div><div class="team-detail-content"><strong>Training</strong><span id="teamTraining">-</span></div></div>
+    <div class="team-detail"><div class="team-detail-icon">📍</div><div class="team-detail-content"><strong>Location</strong><span id="teamLocation">-</span></div></div>
+    <div class="team-detail"><div class="team-detail-icon">⚽</div><div class="team-detail-content"><strong>Format</strong><span id="teamFormat">-</span></div></div>
+    <div class="team-detail"><div class="team-detail-icon">👤</div><div class="team-detail-content"><strong>Coach</strong><span id="teamCoach">-</span></div></div>
+    <div class="team-detail" id="teamManagerDetail"><div class="team-detail-icon">📋</div><div class="team-detail-content"><strong>Manager</strong><span id="teamManager">-</span></div></div>
+    <div class="team-detail" id="teamContactDetail"><div class="team-detail-icon">✉️</div><div class="team-detail-content"><strong>Contact</strong><a id="teamContact" href="#">-</a></div></div>
   </div>
+</div>
 
-
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
-
- <footer>
-
+<footer>
   © 2027 Ngongotahā Football Club |
-
-  <a href="mailto:info@ngongotahafootball.co.nz?subject=Enquiry%20for%20Ngongotah%C4%81%20Football%20Club">
-    info@ngongotahafootball.co.nz
-</a>
-
+  <a href="mailto:info@ngongotahafootball.co.nz?subject=Enquiry%20for%20Ngongotah%C4%81%20Football%20Club">info@ngongotahafootball.co.nz</a>
 </footer>
 
+<script>
+/* Teams come from the club admin (Juniors Page tab), saved in the season file.
+   NEW SEASON? Change season-2026.json to season-2027.json below. */
+const TEAMS_DATA_URL = "https://coteese.github.io/ngongotaha-data/season-2026.json";
 
-  <!-- =========================================================
-       JAVASCRIPT
-       ========================================================= -->
+let teams = [];
+const g = id => document.getElementById(id);
+const text = v => typeof v === "string" ? v.trim() : "";
+const gradeNumber = grade => parseInt(String(grade), 10) || 99;
 
-  <script>
+function cleanTeams(list) {
+  return list
+    .filter(function (t) { return t && text(t.name) !== ""; })
+    .map(function (t) {
+      return { name: text(t.name), grade: text(t.grade), coach: text(t.coach), manager: text(t.manager),
+               email: text(t.email), format: text(t.format), training: text(t.training), location: text(t.location) };
+    })
+    .sort(function (a, b) { return gradeNumber(a.grade) - gradeNumber(b.grade) || a.name.localeCompare(b.name); });
+}
 
+function showMessage(msg) {
+  const list = g("teamList");
+  list.textContent = "";
+  const p = document.createElement("p");
+  p.className = "teams-message";
+  p.textContent = msg;
+  list.appendChild(p);
+}
 
-    /* =========================================================
-       TEAM DATA
-       Teams, coaches, managers, formats, training and location
-       come from the club admin page, saved in the season file.
+function renderTeams() {
+  const list = g("teamList");
+  list.textContent = "";
+  if (!teams.length) { showMessage("Team details will be added soon."); return; }
 
-       SETTINGS: change the year here when a new season starts.
-       ========================================================= */
+  teams.forEach(function (team, index) {
+    const row = document.createElement("div");
+    row.className = "team-row";
 
-    const TEAMS_DATA_URL =
-      "https://coteese.github.io/ngongotaha-data/season-2026.json";
+    const info = document.createElement("div");
+    info.className = "team-information";
 
-    const DEFAULT_TRAINING = "Tuesday & Thursday";
-    const DEFAULT_LOCATION = "Ngongotahā Domain";
+    const number = document.createElement("div");
+    number.className = "team-number";
+    number.textContent = String(index + 1).padStart(2, "0");
 
+    const words = document.createElement("div");
+    const heading = document.createElement("h3");
+    heading.textContent = team.name;
+    const sub = document.createElement("p");
+    sub.textContent = team.grade + (team.coach ? " • Coach: " + team.coach : "");
+    words.append(heading, sub);
+    info.append(number, words);
 
-    /* Shown only if the data above cannot be loaded
-       (or has no teams saved yet). */
+    const button = document.createElement("button");
+    button.className = "team-profile-button";
+    button.type = "button";
+    button.textContent = "VIEW TEAM";
+    button.addEventListener("click", function () { openTeamProfile(team); });
 
-    const FALLBACK_TEAMS = [
-      ["Breeze",     "6th Grade",  "",                  "3v3 • No goalkeeper • 3 × 8 minute games"],
-      ["Mermaids",   "7th Grade",  "Maryanne Gibbs",    "3v3 • No goalkeeper • 3 × 8 minute games"],
-      ["Frost",      "7th Grade",  "Aaron Lawrence",    "3v3 • No goalkeeper • 3 × 8 minute games"],
-      ["Stars",      "7th Grade",  "Aaron Lawrence",    "3v3 • No goalkeeper • 3 × 8 minute games"],
-      ["Warriors",   "7th Grade",  "Harlem Simiona",    "3v3 • No goalkeeper • 3 × 8 minute games"],
-      ["Thunder",    "8th Grade",  "Kyle Hetherington", "5v5 • Goalkeeper • 2 x 20 minute games"],
-      ["Earthquake", "8th Grade",  "Kyle Hetherington", "5v5 • Goalkeeper • 2 x 20 minute games"],
-      ["Tornado",    "9th Grade",  "Shaun Kaupa",       "5v5 • Goalkeeper • 2 × 20 minute games"],
-      ["Lightning",  "9th Grade",  "",                  "5v5 • Goalkeeper • 2 × 20 minute games"],
-      ["Storm",      "10th Grade", "",                  "7v7 • Goalkeeper • 2 × 25 minute games"],
-      ["Avalanche",  "10th Grade", "",                  "7v7 • Goalkeeper • 2 × 25 minute games"],
-      ["Monsoon",    "11th Grade", "Kyle Hetherington", "7v7 • Goalkeeper • 2 x 25 minute halves"],
-      ["Typhoon",    "11th Grade", "Curtis",            "7v7 • Goalkeeper • 2 x 25 minute halves"],
-      ["Blizzard",   "12th Grade", "Te Wehi",           "9v9 • Goalkeeper • 2 × 30 minute halves"]
-    ].map(function (row) {
+    row.append(info, button);
+    list.appendChild(row);
+  });
+}
 
-      return {
-        name: row[0],
-        grade: row[1],
-        coach: row[2],
-        manager: "",
-        email: "",
-        format: row[3],
-        training: DEFAULT_TRAINING,
-        location: DEFAULT_LOCATION
-      };
+const teamModal = g("teamModal");
 
+function openTeamProfile(team) {
+  g("teamModalTitle").textContent = team.name || (team.grade + " Team");
+  g("teamTraining").textContent = team.training || "To be confirmed";
+  g("teamLocation").textContent = team.location || "To be confirmed";
+  g("teamFormat").textContent = team.format || "To be confirmed";
+  g("teamCoach").textContent = team.coach || "To be confirmed";
+
+  g("teamManager").textContent = team.manager;
+  g("teamManagerDetail").style.display = team.manager ? "flex" : "none";
+
+  const contact = g("teamContact");
+  contact.textContent = team.email;
+  if (team.email) { contact.href = "mailto:" + team.email; } else { contact.removeAttribute("href"); }
+  g("teamContactDetail").style.display = team.email ? "flex" : "none";
+
+  teamModal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeTeamProfile() {
+  teamModal.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+teamModal.addEventListener("click", function (e) { if (e.target === teamModal) { closeTeamProfile(); } });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && teamModal.classList.contains("active")) { closeTeamProfile(); } });
+
+function findTeam(age, button) {
+  document.querySelectorAll(".age-button").forEach(function (b) { b.classList.remove("selected"); });
+  button.classList.add("selected");
+
+  const older = age >= 12;
+  const grade = older ? "12/13th Grade" : age + "th Grade";
+  const names = teams
+    .filter(function (t) { const n = gradeNumber(t.grade); return older ? n >= 12 : n === age; })
+    .map(function (t) { return t.name; });
+
+  g("finderGrade").textContent = grade;
+  g("finderMessage").textContent = "If your child turns " + age + " during this calendar year, they are in " + grade + ".";
+
+  const box = g("finderTeams");
+  box.textContent = "";
+  if (names.length) {
+    names.forEach(function (name) {
+      const s = document.createElement("span");
+      s.className = "finder-team-name";
+      s.textContent = name;
+      box.appendChild(s);
     });
-
-
-    let teams = FALLBACK_TEAMS.slice();
-
-
-    function text(value) {
-
-      return typeof value === "string" ? value.trim() : "";
-
-    }
-
-
-    function gradeNumber(grade) {
-
-      return parseInt(String(grade), 10) || 99;
-
-    }
-
-
-    function cleanTeams(list) {
-
-      return list
-
-        .filter(function (t) {
-          return t && text(t.name) !== "";
-        })
-
-        .map(function (t) {
-
-          return {
-            name: text(t.name),
-            grade: text(t.grade),
-            coach: text(t.coach),
-            manager: text(t.manager),
-            email: text(t.email),
-            format: text(t.format),
-            training: text(t.training),
-            location: text(t.location)
-          };
-
-        })
-
-        .sort(function (a, b) {
-
-          return gradeNumber(a.grade) - gradeNumber(b.grade) ||
-                 a.name.localeCompare(b.name);
-
-        });
-
-    }
-
-
-    /* =========================================================
-       TEAM LIST
-       ========================================================= */
-
-    function renderTeams() {
-
-      const list =
-        document.getElementById("teamList");
-
-      list.textContent = "";
-
-
-      teams.forEach(function (team, index) {
-
-        const row = document.createElement("div");
-        row.className = "team-row";
-
-
-        const info = document.createElement("div");
-        info.className = "team-information";
-
-
-        const number = document.createElement("div");
-        number.className = "team-number";
-        number.textContent = String(index + 1).padStart(2, "0");
-
-
-        const words = document.createElement("div");
-
-        const heading = document.createElement("h3");
-        heading.textContent = team.name;
-
-        const sub = document.createElement("p");
-        sub.textContent =
-          team.grade + (team.coach ? " • Coach: " + team.coach : "");
-
-        words.appendChild(heading);
-        words.appendChild(sub);
-
-
-        info.appendChild(number);
-        info.appendChild(words);
-
-
-        const button = document.createElement("button");
-        button.className = "team-profile-button";
-        button.type = "button";
-        button.textContent = "VIEW TEAM";
-
-        button.addEventListener("click", function () {
-          openTeamProfile(team);
-        });
-
-
-        row.appendChild(info);
-        row.appendChild(button);
-
-        list.appendChild(row);
-
-      });
-
-    }
-
-
-    /* =========================================================
-       TEAM PROFILE POPUP
-       ========================================================= */
-
-    const teamModal =
-      document.getElementById("teamModal");
-
-    const teamModalTitle =
-      document.getElementById("teamModalTitle");
-
-    const teamTraining =
-      document.getElementById("teamTraining");
-
-    const teamLocation =
-      document.getElementById("teamLocation");
-
-    const teamFormat =
-      document.getElementById("teamFormat");
-
-    const teamCoach =
-      document.getElementById("teamCoach");
-
-    const teamManager =
-      document.getElementById("teamManager");
-
-    const teamManagerDetail =
-      document.getElementById("teamManagerDetail");
-
-    const teamContact =
-      document.getElementById("teamContact");
-
-    const teamContactDetail =
-      document.getElementById("teamContactDetail");
-
-
-    function openTeamProfile(team) {
-
-      teamModalTitle.textContent =
-        team.name || (team.grade + " Team");
-
-      teamTraining.textContent =
-        team.training || "To be confirmed";
-
-      teamLocation.textContent =
-        team.location || "To be confirmed";
-
-      teamFormat.textContent =
-        team.format || "To be confirmed";
-
-      teamCoach.textContent =
-        team.coach || "To be confirmed";
-
-
-      if (team.manager) {
-
-        teamManager.textContent =
-          team.manager;
-
-        teamManagerDetail.style.display =
-          "flex";
-
-      } else {
-
-        teamManager.textContent =
-          "";
-
-        teamManagerDetail.style.display =
-          "none";
-
-      }
-
-
-      if (team.email) {
-
-        teamContact.textContent =
-          team.email;
-
-        teamContact.href =
-          "mailto:" + team.email;
-
-        teamContactDetail.style.display =
-          "flex";
-
-      } else {
-
-        teamContact.textContent =
-          "";
-
-        teamContact.removeAttribute("href");
-
-        teamContactDetail.style.display =
-          "none";
-
-      }
-
-
-      teamModal.classList.add("active");
-
-      document.body.style.overflow =
-        "hidden";
-
-    }
-
-
-    function closeTeamProfile() {
-
-      teamModal.classList.remove("active");
-
-      document.body.style.overflow =
-        "";
-
-    }
-
-
-    teamModal.addEventListener(
-      "click",
-      function(event) {
-
-        if (event.target === teamModal) {
-
-          closeTeamProfile();
-
-        }
-
-      }
-    );
-
-
-    document.addEventListener(
-      "keydown",
-      function(event) {
-
-        if (
-          event.key === "Escape" &&
-          teamModal.classList.contains("active")
-        ) {
-
-          closeTeamProfile();
-
-        }
-
-      }
-    );
-
-
-    /* =========================================================
-       FIND YOUR TEAM
-       Uses the same team list, so it is always up to date.
-       ========================================================= */
-
-    function findTeam(age, button) {
-
-      const finderResult =
-        document.getElementById("finderResult");
-
-      const finderGrade =
-        document.getElementById("finderGrade");
-
-      const finderMessage =
-        document.getElementById("finderMessage");
-
-      const finderTeams =
-        document.getElementById("finderTeams");
-
-
-      document
-        .querySelectorAll(".age-button")
-        .forEach(function(ageButton) {
-
-          ageButton.classList.remove("selected");
-
-        });
-
-
-      button.classList.add("selected");
-
-
-      const older = age >= 12;
-
-      const grade =
-        older ? "12/13th Grade" : age + "th Grade";
-
-      const names = teams
-
-        .filter(function (team) {
-
-          const number = gradeNumber(team.grade);
-
-          return older ? number >= 12 : number === age;
-
-        })
-
-        .map(function (team) {
-          return team.name;
-        });
-
-
-      finderGrade.textContent =
-        grade;
-
-
-      finderMessage.textContent =
-        "If your child turns " +
-        age +
-        " during this calendar year, they are in " +
-        grade +
-        ".";
-
-
-      finderTeams.textContent =
-        "";
-
-
-      if (names.length > 0) {
-
-        names.forEach(function(name) {
-
-          const teamElement =
-            document.createElement("span");
-
-          teamElement.className =
-            "finder-team-name";
-
-          teamElement.textContent =
-            name;
-
-          finderTeams.appendChild(
-            teamElement
-          );
-
-        });
-
-      } else {
-
-        finderTeams.textContent =
-          "No junior team currently listed for this grade.";
-
-      }
-
-
-      finderResult.classList.add("active");
-
-    }
-
-
-    /* =========================================================
-       LOAD LIVE TEAMS
-       Shows the built-in list straight away, then swaps in the
-       saved teams as soon as they arrive.
-       ========================================================= */
-
+  } else {
+    box.textContent = "No junior team currently listed for this grade.";
+  }
+
+  g("finderResult").classList.add("active");
+}
+
+fetch(TEAMS_DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
+  .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
+  .then(function (data) {
+    teams = data && Array.isArray(data.teams) ? cleanTeams(data.teams) : [];
     renderTeams();
-
-
-    fetch(TEAMS_DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
-
-      .then(function (response) {
-
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
-        }
-
-        return response.json();
-
-      })
-
-      .then(function (data) {
-
-        if (!data || !Array.isArray(data.teams)) {
-          return;
-        }
-
-        const live = cleanTeams(data.teams);
-
-        if (live.length === 0) {
-          return;
-        }
-
-        teams = live;
-
-        renderTeams();
-
-      })
-
-      .catch(function (error) {
-
-        console.warn(
-          "Junior teams: showing the built-in list.",
-          error
-        );
-
-      });
-
-
-    /* =========================================================
-       FLIP CARDS
-       ========================================================= */
-
-    function flipCard(card) {
-
-      if (!card) {
-        return;
-      }
-
-      card.classList.toggle("flipped");
-
-    }
-
-
-    document
-      .querySelectorAll(".flip-card")
-      .forEach(function(card) {
-
-        card.addEventListener(
-          "keydown",
-          function(event) {
-
-            if (
-              event.key === "Enter" ||
-              event.key === " "
-            ) {
-
-              event.preventDefault();
-
-              card.classList.toggle("flipped");
-
-            }
-
-          }
-        );
-
-      });
-
-
-    /* =========================================================
-       TEAMS DROPDOWN
-       Positions the menu just below the button on phones so it
-       never covers the button. Desktop uses the CSS, so hover
-       still opens flush under the button.
-       ========================================================= */
-
-    (function () {
-
-      function initialiseDropdown() {
-
-        const dropdown =
-          document.querySelector(".dropdown");
-
-        const dropButton =
-          document.querySelector(".dropbtn");
-
-        const dropMenu =
-          document.querySelector(".dropdown-content");
-
-        const navBarElement =
-          document.getElementById("navbar");
-
-        const navLinks =
-          document.querySelector(".nav-links");
-
-
-        if (!dropdown || !dropButton || !dropMenu) {
-          return;
-        }
-
-
-        const mobileQuery =
-          window.matchMedia("(max-width: 900px)");
-
-        /* Space between the button and the menu on phones */
-        const GAP = 6;
-
-
-        function positionDropdown() {
-
-          /* Desktop: let the CSS handle it */
-
-          if (!mobileQuery.matches) {
-
-            dropMenu.style.top = "";
-            dropMenu.style.left = "";
-            dropMenu.style.transform = "";
-
-            return;
-
-          }
-
-
-          const buttonRect =
-            dropButton.getBoundingClientRect();
-
-          const navRect =
-            navBarElement
-              ? navBarElement.getBoundingClientRect()
-              : buttonRect;
-
-          const menuWidth =
-            dropMenu.offsetWidth || 190;
-
-
-          /* Always below the button and the navbar edge */
-
-          const top =
-            Math.max(buttonRect.bottom, navRect.bottom) + GAP;
-
-
-          /* Centre under the button, but keep on screen */
-
-          let left =
-            buttonRect.left +
-            buttonRect.width / 2 -
-            menuWidth / 2;
-
-          left =
-            Math.max(
-              10,
-              Math.min(
-                left,
-                window.innerWidth - menuWidth - 10
-              )
-            );
-
-
-          dropMenu.style.top = top + "px";
-          dropMenu.style.left = left + "px";
-          dropMenu.style.transform = "none";
-
-        }
-
-
-        function openDropdown() {
-
-          dropdown.classList.add("mobile-open");
-
-          dropButton.setAttribute("aria-expanded", "true");
-
-          positionDropdown();
-
-        }
-
-
-        function closeDropdown() {
-
-          dropdown.classList.remove("mobile-open");
-
-          dropButton.setAttribute("aria-expanded", "false");
-
-        }
-
-
-        dropButton.setAttribute("aria-expanded", "false");
-
-
-        dropButton.addEventListener(
-          "click",
-          function (event) {
-
-            event.preventDefault();
-
-            event.stopPropagation();
-
-
-            if (dropdown.classList.contains("mobile-open")) {
-
-              closeDropdown();
-
-            } else {
-
-              openDropdown();
-
-            }
-
-          }
-        );
-
-
-        /* Desktop hover: keep the position correct */
-
-        dropdown.addEventListener(
-          "mouseenter",
-          positionDropdown
-        );
-
-
-        document.addEventListener(
-          "click",
-          function (event) {
-
-            if (!dropdown.contains(event.target)) {
-
-              closeDropdown();
-
-            }
-
-          }
-        );
-
-
-        document.addEventListener(
-          "keydown",
-          function (event) {
-
-            if (event.key === "Escape") {
-
-              closeDropdown();
-
-            }
-
-          }
-        );
-
-
-        dropMenu.querySelectorAll("a").forEach(
-          function (link) {
-
-            link.addEventListener("click", closeDropdown);
-
-          }
-        );
-
-
-        /* Re-position if the phone rotates or resizes */
-
-        window.addEventListener(
-          "resize",
-          positionDropdown
-        );
-
-
-        /* If the nav bar is swiped sideways, close the menu */
-
-        if (navLinks) {
-
-          navLinks.addEventListener(
-            "scroll",
-            closeDropdown,
-            { passive: true }
-          );
-
-        }
-
-      }
-
-
-      if (document.readyState === "loading") {
-
-        document.addEventListener(
-          "DOMContentLoaded",
-          initialiseDropdown
-        );
-
-      } else {
-
-        initialiseDropdown();
-
-      }
-
-    })();
-
-
-  </script>
+  })
+  .catch(function () { showMessage("Teams are unavailable right now. Please check back soon."); });
+
+function flipCard(card) { if (card) { card.classList.toggle("flipped"); } }
+
+document.querySelectorAll(".flip-card").forEach(function (card) {
+  card.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.classList.toggle("flipped"); }
+  });
+});
+</script>
+<script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
 
 </body>
-
 </html>
