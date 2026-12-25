@@ -1,791 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>The ChildRen First (CR1) Project - Ngongotahā Football Club</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-
-    /* =========================================================
-       CR1 MOBILE LAYOUT
-       Keeps desktop layout unchanged.
-       ========================================================= */
-
-    @media (max-width: 900px) {
-
-      /* Give the page proper usable width on mobile */
-
-      .page-cr1 .content {
-        width: 100%;
-        max-width: 100%;
-        padding: 0 15px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-
-      /* Make every section use the available width */
-
-      .page-cr1 .section {
-        width: 100%;
-        max-width: 100%;
-        padding: 28px 22px;
-      }
-
-
-      /* Prevent text from being squeezed */
-
-      .page-cr1 .section p {
-        width: 100%;
-        max-width: 100%;
-        font-size: 15px;
-        line-height: 1.75;
-        word-break: normal;
-        overflow-wrap: normal;
-      }
-
-
-      /* Stack cards underneath each other */
-
-      .page-cr1 .latest-news-grid {
-        width: 100%;
-        max-width: 100%;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-
-      .page-cr1 .latest-news-card {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-      }
-
-
-      .page-cr1 .latest-news-content {
-        width: 100%;
-        max-width: 100%;
-        padding: 22px;
-      }
-
-
-      .page-cr1 .latest-news-content h3 {
-        font-size: 22px;
-        line-height: 1.2;
-      }
-
-
-      .page-cr1 .latest-news-content p {
-        width: 100%;
-        max-width: 100%;
-        font-size: 15px;
-        line-height: 1.7;
-      }
-
-
-      /* Gallery should use full available width */
-
-      .page-cr1 .gallery-section {
-        width: 100%;
-      }
-
-
-      .page-cr1 .gallery {
-        width: 100%;
-        max-width: 100%;
-      }
-
-
-      /* Better mobile hero */
-
-      .page-cr1 .hero {
-        width: auto;
-        margin-left: 15px;
-        margin-right: 15px;
-      }
-
-    }
-
-
-    /* =========================================================
-       SMALL MOBILE
-       ========================================================= */
-
-    @media (max-width: 600px) {
-
-      .page-cr1 .content {
-        padding: 0 12px;
-      }
-
-
-      .page-cr1 .section {
-        padding: 25px 20px;
-        margin-bottom: 20px;
-      }
-
-
-      .page-cr1 .section h2 {
-        font-size: 24px;
-        line-height: 1.15;
-        margin-bottom: 18px;
-      }
-
-
-      .page-cr1 .section p {
-        font-size: 15px;
-        line-height: 1.75;
-        margin-bottom: 18px;
-      }
-
-
-      .page-cr1 .section p:last-child {
-        margin-bottom: 0;
-      }
-
-
-      /* Cards are definitely full width */
-
-      .page-cr1 .latest-news-grid {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        gap: 18px;
-      }
-
-
-      .page-cr1 .latest-news-card {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-      }
-
-
-      .page-cr1 .latest-news-content {
-        padding: 21px;
-      }
-
-
-      .page-cr1 .latest-news-content h3 {
-        font-size: 21px;
-        line-height: 1.2;
-        margin-bottom: 12px;
-      }
-
-
-      .page-cr1 .latest-news-content p {
-        font-size: 14px;
-        line-height: 1.75;
-      }
-
-
-      .page-cr1 .registration-box {
-        padding: 30px 20px;
-      }
-
-
-      .page-cr1 .registration-box p {
-        max-width: 100%;
-      }
-
-
-      /* Gallery */
-
-      .page-cr1 .gallery-section {
-        padding-left: 12px;
-        padding-right: 12px;
-      }
-
-
-      .page-cr1 .gallery {
-        width: 100%;
-      }
-
-
-      .page-cr1 .gallery-controls {
-        padding: 0 10px;
-      }
-
-
-      .page-cr1 .gallery-btn {
-        width: 46px;
-        height: 55px;
-        font-size: 30px;
-      }
-
-    }
-
-
-    /* =========================================================
-       VERY SMALL PHONES
-       ========================================================= */
-
-    @media (max-width: 400px) {
-
-      .page-cr1 .content {
-        padding: 0 10px;
-      }
-
-
-      .page-cr1 .section {
-        padding: 23px 17px;
-      }
-
-
-      .page-cr1 .section h2 {
-        font-size: 22px;
-      }
-
-
-      .page-cr1 .section p {
-        font-size: 14px;
-        line-height: 1.75;
-      }
-
-
-      .page-cr1 .latest-news-content {
-        padding: 19px;
-      }
-
-
-      .page-cr1 .latest-news-content h3 {
-        font-size: 20px;
-      }
-
-
-      .page-cr1 .latest-news-content p {
-        font-size: 14px;
-        line-height: 1.7;
-      }
-
-    }
-
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The ChildRen First (CR1) Project - Ngongotahā Football Club</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@media (max-width: 900px) {
+  .page-cr1 .content { width: 100%; max-width: 100%; padding: 0 15px; margin-left: auto; margin-right: auto; }
+  .page-cr1 .section { width: 100%; max-width: 100%; padding: 28px 22px; }
+  .page-cr1 .section p { width: 100%; max-width: 100%; font-size: 15px; line-height: 1.75; word-break: normal; overflow-wrap: normal; }
+  .page-cr1 .latest-news-grid { width: 100%; max-width: 100%; display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .page-cr1 .latest-news-card { width: 100%; max-width: 100%; min-width: 0; }
+  .page-cr1 .latest-news-content { width: 100%; max-width: 100%; padding: 22px; }
+  .page-cr1 .latest-news-content h3 { font-size: 22px; line-height: 1.2; }
+  .page-cr1 .latest-news-content p { width: 100%; max-width: 100%; font-size: 15px; line-height: 1.7; }
+  .page-cr1 .gallery-section { width: 100%; }
+  .page-cr1 .gallery { width: 100%; max-width: 100%; }
+  .page-cr1 .hero { width: auto; margin-left: 15px; margin-right: 15px; }
+}
+@media (max-width: 600px) {
+  .page-cr1 .content { padding: 0 12px; }
+  .page-cr1 .section { padding: 25px 20px; margin-bottom: 20px; }
+  .page-cr1 .section h2 { font-size: 24px; line-height: 1.15; margin-bottom: 18px; }
+  .page-cr1 .section p { font-size: 15px; line-height: 1.75; margin-bottom: 18px; }
+  .page-cr1 .section p:last-child { margin-bottom: 0; }
+  .page-cr1 .latest-news-grid { display: flex; flex-direction: column; width: 100%; gap: 18px; }
+  .page-cr1 .latest-news-card { display: block; width: 100%; max-width: 100%; }
+  .page-cr1 .latest-news-content { padding: 21px; }
+  .page-cr1 .latest-news-content h3 { font-size: 21px; line-height: 1.2; margin-bottom: 12px; }
+  .page-cr1 .latest-news-content p { font-size: 14px; line-height: 1.75; }
+  .page-cr1 .registration-box { padding: 30px 20px; }
+  .page-cr1 .registration-box p { max-width: 100%; }
+  .page-cr1 .gallery-section { padding-left: 12px; padding-right: 12px; }
+  .page-cr1 .gallery { width: 100%; }
+  .page-cr1 .gallery-controls { padding: 0 10px; }
+  .page-cr1 .gallery-btn { width: 46px; height: 55px; font-size: 30px; }
+}
+@media (max-width: 400px) {
+  .page-cr1 .content { padding: 0 10px; }
+  .page-cr1 .section { padding: 23px 17px; }
+  .page-cr1 .section h2 { font-size: 22px; }
+  .page-cr1 .section p { font-size: 14px; line-height: 1.75; }
+  .page-cr1 .latest-news-content { padding: 19px; }
+  .page-cr1 .latest-news-content h3 { font-size: 20px; }
+  .page-cr1 .latest-news-content p { font-size: 14px; line-height: 1.7; }
+}
+</style>
 </head>
-
 
 <body class="page-cr1">
 
-
-<!-- =========================================================
-     NAVBAR
-     ========================================================= -->
-
 <nav class="navbar" id="navbar">
-
-    <a href="index.html" class="navbar-logo">
-        <img
-            src="logo.png"
-            alt="Ngongotahā Football Club Logo"
-        >
-    </a>
-
-    <div class="nav-links">
-
-        <!-- Home and About Us -->
-        <div style="display: flex; flex-direction: column; align-items: center;">
-
-            <a href="index.html">
-                Home
-            </a>
-
-            <a href="aboutus.html">
-                About Us
-            </a>
-
-        </div>
-
-        <!-- Registrations and Login -->
-        <div style="display: flex; flex-direction: column; align-items: center;">
-
-            <a href="https://ngongotahaafc.friendlymanager.com">
-                Login
-            </a>
-
-            <a href="registrations.html">
-                Registrations
-            </a>
-
-        </div>
-
-        <!-- CR1 Project and Hire & Facilities -->
-        <div style="display: flex; flex-direction: column; align-items: center;">
-
-            <a href="cr1.html">
-                CR1 Project
-            </a>
-
-            <a href="hire.html">
-                Hire &amp; Facilities
-            </a>
-
-        </div>
-
-        <!-- More Info and Ngongotahā Teams -->
-        <div style="display: flex; flex-direction: column; align-items: center;">
-
-            <a href="shop.html">
-                Club Shop
-            </a>
-
-            <div class="dropdown">
-
-                <button
-                    class="dropbtn"
-                    type="button"
-                    aria-expanded="false"
-                    aria-haspopup="true"
-                >
-                    Ngongotahā Teams
-                </button>
-
-                <div class="dropdown-content">
-
-                    <a href="senior-teams.html">
-                        Senior Teams
-                    </a>
-
-                    <a href="junior-teams.html">
-                        Junior Teams
-                    </a>
-
-                    <a href="womens-teams.html">
-                        Women's Teams
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
+  <a href="index.html" class="navbar-logo"><img src="logo.png" alt="Ngongotahā Football Club Logo"></a>
+  <div class="nav-links"></div>
 </nav>
 
-
-
-  <!-- =========================================================
-       HERO
-       ========================================================= -->
-
-  <section class="hero">
-
-    <div class="hero-content">
-
-      <span class="hero-small">
-        Community Football
-      </span>
-
-      <h1>
-        CR1 Project
-      </h1>
-
-      <h2>
-        The ChildRen First Project
-      </h2>
-
-      <p>
-        Supporting children in Rotorua through free football,
-        community connection and opportunities to grow.
-      </p>
-
-    </div>
-
-  </section>
-
-
-
-  <!-- =========================================================
-       MAIN CONTENT
-       ========================================================= -->
-
-  <main class="content">
-
-
-    <!-- =======================================================
-         INTRODUCTION
-         ======================================================= -->
-
-    <section class="section">
-
-      <span class="home-section-label">
-        The CR1 Project
-      </span>
-
-      <h2>
-        Supporting Children in Rotorua
-      </h2>
-
-      <p>
-        Children in Rotorua face numerous challenges, including
-        poverty, limited access to education, and fewer
-        opportunities for personal development. Football can play
-        a vital role in helping children build confidence,
-        teamwork skills, friendships and a sense of belonging.
-      </p>
-
-      <p>
-        Ngongotahā AFC's CR1 Project addresses these challenges
-        by providing a free football programme for children from
-        low-income families. Through football, we aim to support
-        physical, mental and educational development, giving every
-        child an opportunity to get involved, have fun and thrive.
-      </p>
-
-    </section>
-
-
-
-    <!-- =======================================================
-         GALLERY
-         ======================================================= -->
-
-    <section class="section gallery-section">
-
-      <span class="home-section-label">
-        Inside CR1
-      </span>
-
-      <h2>
-        The CR1 Experience
-      </h2>
-
-      <p>
-        A look at the people, football and community behind the
-        ChildRen First Project.
-      </p>
-
-
-      <div class="gallery">
-
-        <div class="gallery-slides">
-
-          <img
-            class="gallery-slide active"
-            src="cr1.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr2.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr3.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr4.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr5.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr6.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr7.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr8.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr9.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr10.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr11.jpg"
-            alt="CR1 Project football activity"
-          >
-
-          <img
-            class="gallery-slide"
-            src="cr12.jpg"
-            alt="CR1 Project football activity"
-          >
-
-        </div>
-
-
-        <div class="gallery-controls">
-
-          <button
-            class="gallery-btn"
-            type="button"
-            onclick="changeCR1Slide(-1)"
-            aria-label="Previous CR1 photo"
-          >
-            &#10094;
-          </button>
-
-          <button
-            class="gallery-btn"
-            type="button"
-            onclick="changeCR1Slide(1)"
-            aria-label="Next CR1 photo"
-          >
-            &#10095;
-          </button>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =======================================================
-         COMMUNITY EFFORT
-         ======================================================= -->
-
-    <section class="section">
-
-      <span class="home-section-label">
-        Community
-      </span>
-
-      <h2>
-        A Community Effort
-      </h2>
-
-      <p>
-        Together with our community, we aim to create a brighter
-        future for Rotorua's children. The CR1 programme gives
-        young people the opportunity to get involved in football
-        while learning valuable life skills that can help set them
-        up for a positive future.
-      </p>
-
-      <p>
-        We are extremely grateful to Aaron Lawrence and Trevor
-        Johnston for helping to get this programme off the ground,
-        and to the New Zealand Community Trust (NZCT) for their
-        generous grant of $21,060 to support the project.
-      </p>
-
-    </section>
-
-
-
-    <!-- =======================================================
-         WHAT CR1 PROVIDES
-         ======================================================= -->
-
-    <section class="section">
-
-      <span class="home-section-label">
-        More Than Football
-      </span>
-
-      <h2>
-        Building More Than Players
-      </h2>
-
-
-      <div class="latest-news-grid">
-
-
-        <article class="latest-news-card">
-
-          <div class="latest-news-content">
-
-            <span class="latest-news-kicker">
-              Physical Development
-            </span>
-
-            <h3>
-              Get Active
-            </h3>
-
-            <p>
-              CR1 gives children a chance to stay active, learn
-              football skills and enjoy regular physical activity
-              in a positive environment.
-            </p>
-
-          </div>
-
-        </article>
-
-
-
-        <article class="latest-news-card">
-
-          <div class="latest-news-content">
-
-            <span class="latest-news-kicker">
-              Personal Development
-            </span>
-
-            <h3>
-              Build Confidence
-            </h3>
-
-            <p>
-              Football provides opportunities to develop
-              confidence, teamwork, communication, resilience and
-              friendships.
-            </p>
-
-          </div>
-
-        </article>
-
-
-
-        <article class="latest-news-card">
-
-          <div class="latest-news-content">
-
-            <span class="latest-news-kicker">
-              Community
-            </span>
-
-            <h3>
-              Belong
-            </h3>
-
-            <p>
-              CR1 is about creating an environment where children
-              can feel welcome, included and connected through
-              football and their local community.
-            </p>
-
-          </div>
-
-        </article>
-
-
-
-        <article class="latest-news-card">
-
-          <div class="latest-news-content">
-
-            <span class="latest-news-kicker">
-              Opportunity
-            </span>
-
-            <h3>
-              Have Fun
-            </h3>
-
-            <p>
-              At its heart, CR1 is about giving children the
-              opportunity to play football, enjoy themselves and
-              experience the positive impact sport can have.
-            </p>
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-
-     <!-- ==========================================================================
-         UPCOMING SESSIONS
-         The dates are no longer edited in this file.
-         They are managed from the Club Admin page (CR1 tab) and read from:
-         https://coteese.github.io/ngongotaha-data/season-YYYY.json
-         =========================================================================== -->
-
-   <section class="section">
-
-  <span class="home-section-label">What’s Coming Up</span>
-  <h2>Upcoming CR1 Sessions</h2>
-
-  <div class="latest-news-grid" id="cr1-grid"></div>
-
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-small">Community Football</span>
+    <h1>CR1 Project</h1>
+    <h2>The ChildRen First Project</h2>
+    <p>Supporting children in Rotorua through free football, community connection and opportunities to grow.</p>
+  </div>
 </section>
 
+<main class="content">
+
+  <section class="section">
+    <span class="home-section-label">The CR1 Project</span>
+    <h2>Supporting Children in Rotorua</h2>
+    <p>Children in Rotorua face numerous challenges, including poverty, limited access to education, and fewer opportunities for personal development. Football can play a vital role in helping children build confidence, teamwork skills, friendships and a sense of belonging.</p>
+    <p>Ngongotahā AFC's CR1 Project addresses these challenges by providing a free football programme for children from low-income families. Through football, we aim to support physical, mental and educational development, giving every child an opportunity to get involved, have fun and thrive.</p>
+  </section>
+
+  <section class="section gallery-section">
+    <span class="home-section-label">Inside CR1</span>
+    <h2>The CR1 Experience</h2>
+    <p>A look at the people, football and community behind the ChildRen First Project.</p>
+    <div class="gallery">
+      <div class="gallery-slides">
+        <img class="gallery-slide active" src="cr1.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr2.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr3.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr4.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr5.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr6.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr7.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr8.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr9.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr10.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr11.jpg" alt="CR1 Project football activity">
+        <img class="gallery-slide" src="cr12.jpg" alt="CR1 Project football activity">
+      </div>
+      <div class="gallery-controls">
+        <button class="gallery-btn" type="button" onclick="changeCR1Slide(-1)" aria-label="Previous CR1 photo">&#10094;</button>
+        <button class="gallery-btn" type="button" onclick="changeCR1Slide(1)" aria-label="Next CR1 photo">&#10095;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="home-section-label">Community</span>
+    <h2>A Community Effort</h2>
+    <p>Together with our community, we aim to create a brighter future for Rotorua's children. The CR1 programme gives young people the opportunity to get involved in football while learning valuable life skills that can help set them up for a positive future.</p>
+    <p>We are extremely grateful to Aaron Lawrence and Trevor Johnston for helping to get this programme off the ground, and to the New Zealand Community Trust (NZCT) for their generous grant of $21,060 to support the project.</p>
+  </section>
+
+  <section class="section">
+    <span class="home-section-label">More Than Football</span>
+    <h2>Building More Than Players</h2>
+    <div class="latest-news-grid">
+      <article class="latest-news-card"><div class="latest-news-content">
+        <span class="latest-news-kicker">Physical Development</span>
+        <h3>Get Active</h3>
+        <p>CR1 gives children a chance to stay active, learn football skills and enjoy regular physical activity in a positive environment.</p>
+      </div></article>
+      <article class="latest-news-card"><div class="latest-news-content">
+        <span class="latest-news-kicker">Personal Development</span>
+        <h3>Build Confidence</h3>
+        <p>Football provides opportunities to develop confidence, teamwork, communication, resilience and friendships.</p>
+      </div></article>
+      <article class="latest-news-card"><div class="latest-news-content">
+        <span class="latest-news-kicker">Community</span>
+        <h3>Belong</h3>
+        <p>CR1 is about creating an environment where children can feel welcome, included and connected through football and their local community.</p>
+      </div></article>
+      <article class="latest-news-card"><div class="latest-news-content">
+        <span class="latest-news-kicker">Opportunity</span>
+        <h3>Have Fun</h3>
+        <p>At its heart, CR1 is about giving children the opportunity to play football, enjoy themselves and experience the positive impact sport can have.</p>
+      </div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="home-section-label">What’s Coming Up</span>
+    <h2>Upcoming CR1 Sessions</h2>
+    <div class="latest-news-grid" id="cr1-grid"></div>
+  </section>
+
+  <section class="section registration-box">
+    <span class="home-section-label">Ngongotahā Football Club</span>
+    <h2>Football For The Community</h2>
+    <p>The CR1 Project is part of Ngongotahā Football Club's commitment to creating positive opportunities through football and community.</p>
+    <a href="registrations.html" class="registration-button">Get Involved</a>
+  </section>
+
+</main>
+
+<footer>
+  © 2027 Ngongotahā Football Club |
+  <a href="mailto:info@ngongotahafootball.co.nz?subject=Enquiry%20for%20Ngongotah%C4%81%20Football%20Club">info@ngongotahafootball.co.nz</a>
+</footer>
+
 <script>
+/* CR1 session dates come from the club admin (CR1 Page tab) via season-YYYY.json */
 (function () {
   const DATA_BASE = "https://coteese.github.io/ngongotaha-data/season-";
   const TZ = "Pacific/Auckland";
-  const HOW_MANY = 2;   // number of sessions to show
+  const HOW_MANY = 2;
   const grid = document.getElementById("cr1-grid");
 
   function makeCard(kickerText, titleText, bodyText, dateText) {
     const article = document.createElement("article");
     article.className = "latest-news-card";
-
     const content = document.createElement("div");
     content.className = "latest-news-content";
-
     const k = document.createElement("span");
     k.className = "latest-news-kicker";
     k.textContent = kickerText;
-
     const h = document.createElement("h3");
     h.textContent = titleText;
-
     const p = document.createElement("p");
     p.textContent = bodyText;
-
     content.append(k, h, p);
-
     if (dateText) {
       const s = document.createElement("span");
       s.className = "read-story";
       s.textContent = dateText;
       content.append(s);
     }
-
     article.append(content);
     grid.append(article);
   }
 
-  // Looks for this year's file first, then last year's
   async function loadCR1() {
-    const year = parseInt(
-      new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric" }).format(new Date()), 10
-    );
-
+    const year = parseInt(new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric" }).format(new Date()), 10);
     for (const y of [year, year - 1]) {
       try {
         const res = await fetch(DATA_BASE + y + ".json?t=" + Date.now(), { cache: "no-store" });
@@ -797,476 +198,75 @@
     return null;
   }
 
-  // Every Saturday between start and end, minus cancelled dates
   function buildSessions(cfg) {
     const skip = Array.isArray(cfg.skip) ? cfg.skip : [];
     const sessions = [];
     let d = new Date(cfg.start + "T00:00:00Z");
     const last = new Date(cfg.end + "T00:00:00Z");
-
-    while (d <= last && d.getUTCDay() !== 6) {
-      d = new Date(d.getTime() + 24 * 60 * 60 * 1000);
-    }
+    while (d <= last && d.getUTCDay() !== 6) { d = new Date(d.getTime() + 864e5); }
     while (d <= last) {
       const iso = d.toISOString().slice(0, 10);
       if (!skip.includes(iso)) { sessions.push(iso); }
-      d = new Date(d.getTime() + 7 * 24 * 60 * 60 * 1000);
+      d = new Date(d.getTime() + 7 * 864e5);
     }
     return sessions;
   }
 
-  const pretty = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-NZ", {
-    weekday: "long", day: "numeric", month: "long", timeZone: "UTC"
-  });
+  const pretty = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-NZ", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 
   loadCR1().then(function (cfg) {
-
     if (!cfg) {
-      makeCard("CR1 Programme", "Dates Coming Soon",
-        "Our next CR1 session dates will be announced here shortly.", "");
+      makeCard("CR1 Programme", "Dates Coming Soon", "Our next CR1 session dates will be announced here shortly.", "");
       return;
     }
-
     const endHour = Number(cfg.endHour) || 12;
     const sessions = buildSessions(cfg);
-
-    // Current NZ date and hour
     const now = new Date();
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(now);
-    const hour = parseInt(
-      new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hour12: false }).format(now), 10
-    );
+    const hour = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hour12: false }).format(now), 10);
+    const upcoming = sessions.filter(s => s > today || (s === today && hour < endHour)).slice(0, HOW_MANY);
 
-    // A session is still "upcoming" until it has finished
-    const upcoming = sessions
-      .filter(s => s > today || (s === today && hour < endHour))
-      .slice(0, HOW_MANY);
-
-    if (upcoming.length === 0) {
-      makeCard("CR1 Programme", "Season Complete",
-        "Thanks to everyone who took part. Keep an eye here for future CR1 updates.", "");
+    if (!upcoming.length) {
+      makeCard("CR1 Programme", "Season Complete", "Thanks to everyone who took part. Keep an eye here for future CR1 updates.", "");
       return;
     }
 
     upcoming.forEach(function (iso, i) {
       const number = sessions.indexOf(iso) + 1;
       const isToday = iso === today;
-
       const kicker = isToday ? "Today" : (i === 0 ? "Next Session" : "Following Session");
-      const title = number === 1
-        ? "CR1 Project Start Date"
-        : "CR1 Session " + number + " of " + sessions.length;
-      const body = cfg.timeText || (number === 1
-        ? "Our first CR1 session starts here."
-        : "Join us for our next CR1 session.");
-
+      const title = number === 1 ? "CR1 Project Start Date" : "CR1 Session " + number + " of " + sessions.length;
+      const body = cfg.timeText || (number === 1 ? "Our first CR1 session starts here." : "Join us for our next CR1 session.");
       makeCard(kicker, title, body, isToday ? "Today" : pretty(iso));
     });
   });
 })();
+
+/* CR1 gallery */
+let cr1SlideIndex = 0, cr1AutoSlideTimer;
+const cr1Slides = document.querySelectorAll(".gallery-slide");
+
+function showCR1Slide(index) {
+  if (!cr1Slides.length) { return; }
+  cr1SlideIndex = index >= cr1Slides.length ? 0 : index < 0 ? cr1Slides.length - 1 : index;
+  cr1Slides.forEach(function (s) { s.classList.remove("active"); });
+  cr1Slides[cr1SlideIndex].classList.add("active");
+}
+
+function startCR1AutoSlide() {
+  cr1AutoSlideTimer = setInterval(function () { showCR1Slide(cr1SlideIndex + 1); }, 8000);
+}
+
+function changeCR1Slide(direction) {
+  showCR1Slide(cr1SlideIndex + direction);
+  clearInterval(cr1AutoSlideTimer);
+  startCR1AutoSlide();
+}
+
+showCR1Slide(0);
+startCR1AutoSlide();
 </script>
-
-
-
-    <!-- =======================================================
-         CALL TO ACTION
-         ======================================================= -->
-
-    <section class="section registration-box">
-
-      <span class="home-section-label">
-        Ngongotahā Football Club
-      </span>
-
-      <h2>
-        Football For The Community
-      </h2>
-
-      <p>
-        The CR1 Project is part of Ngongotahā Football Club's
-        commitment to creating positive opportunities through
-        football and community.
-      </p>
-
-      <a
-        href="registrations.html"
-        class="registration-button"
-      >
-        Get Involved
-      </a>
-
-    </section>
-
-
-  </main>
-
-
-
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
-
-  <footer>
-
-  © 2027 Ngongotahā Football Club |
-
-  <a href="mailto:info@ngongotahafootball.co.nz?subject=Enquiry%20for%20Ngongotah%C4%81%20Football%20Club">
-    info@ngongotahafootball.co.nz
-</a>
-
-</footer>
-
-
-
-
-  <!-- =========================================================
-       JAVASCRIPT
-       ========================================================= -->
-
-  <script>
-
-    /* =========================================================
-       NAVBAR SCROLL
-       ========================================================= */
-
-    window.addEventListener("scroll", function () {
-
-      const navbar =
-        document.getElementById("navbar");
-
-      if (window.scrollY > 30) {
-
-        navbar.classList.add("scrolled");
-
-      } else {
-
-        navbar.classList.remove("scrolled");
-
-      }
-
-    }, { passive: true });
-
-
-
-    /* =========================================================
-       TEAMS DROPDOWN
-       Positions the menu just below the button on phones so it
-       never covers the button. Desktop uses the CSS (opens flush
-       under the button, so hover never loses the menu).
-       ========================================================= */
-
-    (function () {
-
-      function initialiseDropdown() {
-
-        const dropdown =
-          document.querySelector(".dropdown");
-
-        const dropButton =
-          document.querySelector(".dropbtn");
-
-        const dropMenu =
-          document.querySelector(".dropdown-content");
-
-        const navbar =
-          document.getElementById("navbar");
-
-        const navLinks =
-          document.querySelector(".nav-links");
-
-
-        if (!dropdown || !dropButton || !dropMenu) {
-          return;
-        }
-
-
-        const mobileQuery =
-          window.matchMedia("(max-width: 900px)");
-
-        /* Space between the button and the menu on phones */
-        const GAP = 6;
-
-
-        function positionDropdown() {
-
-          /* Desktop: let the CSS handle it */
-
-          if (!mobileQuery.matches) {
-
-            dropMenu.style.top = "";
-            dropMenu.style.left = "";
-            dropMenu.style.transform = "";
-
-            return;
-
-          }
-
-
-          const buttonRect =
-            dropButton.getBoundingClientRect();
-
-          const navRect =
-            navbar
-              ? navbar.getBoundingClientRect()
-              : buttonRect;
-
-          const menuWidth =
-            dropMenu.offsetWidth || 190;
-
-
-          /* Always below the button and the navbar edge */
-
-          const top =
-            Math.max(buttonRect.bottom, navRect.bottom) + GAP;
-
-
-          /* Centre under the button, but keep on screen */
-
-          let left =
-            buttonRect.left +
-            buttonRect.width / 2 -
-            menuWidth / 2;
-
-          left =
-            Math.max(
-              10,
-              Math.min(
-                left,
-                window.innerWidth - menuWidth - 10
-              )
-            );
-
-
-          dropMenu.style.top = top + "px";
-          dropMenu.style.left = left + "px";
-          dropMenu.style.transform = "none";
-
-        }
-
-
-        function openDropdown() {
-
-          dropdown.classList.add("mobile-open");
-
-          dropButton.setAttribute("aria-expanded", "true");
-
-          positionDropdown();
-
-        }
-
-
-        function closeDropdown() {
-
-          dropdown.classList.remove("mobile-open");
-
-          dropButton.setAttribute("aria-expanded", "false");
-
-        }
-
-
-        dropButton.addEventListener(
-          "click",
-          function (event) {
-
-            event.preventDefault();
-
-            event.stopPropagation();
-
-
-            if (dropdown.classList.contains("mobile-open")) {
-
-              closeDropdown();
-
-            } else {
-
-              openDropdown();
-
-            }
-
-          }
-        );
-
-
-        /* Desktop hover: keep the position correct */
-
-        dropdown.addEventListener(
-          "mouseenter",
-          positionDropdown
-        );
-
-
-        document.addEventListener(
-          "click",
-          function (event) {
-
-            if (!dropdown.contains(event.target)) {
-
-              closeDropdown();
-
-            }
-
-          }
-        );
-
-
-        document.addEventListener(
-          "keydown",
-          function (event) {
-
-            if (event.key === "Escape") {
-
-              closeDropdown();
-
-            }
-
-          }
-        );
-
-
-        dropMenu.querySelectorAll("a").forEach(
-          function (link) {
-
-            link.addEventListener("click", closeDropdown);
-
-          }
-        );
-
-
-        /* Re-position if the phone rotates or resizes */
-
-        window.addEventListener(
-          "resize",
-          positionDropdown
-        );
-
-
-        /* If the nav bar is swiped sideways, close the menu */
-
-        if (navLinks) {
-
-          navLinks.addEventListener(
-            "scroll",
-            closeDropdown,
-            { passive: true }
-          );
-
-        }
-
-      }
-
-
-      if (document.readyState === "loading") {
-
-        document.addEventListener(
-          "DOMContentLoaded",
-          initialiseDropdown
-        );
-
-      } else {
-
-        initialiseDropdown();
-
-      }
-
-    })();
-
-
-
-    /* =========================================================
-       CR1 GALLERY
-       ========================================================= */
-
-    let cr1SlideIndex = 0;
-
-    const cr1Slides =
-      document.querySelectorAll(".gallery-slide");
-
-
-    function showCR1Slide(index) {
-
-      if (!cr1Slides.length) {
-        return;
-      }
-
-
-      if (index >= cr1Slides.length) {
-
-        cr1SlideIndex = 0;
-
-      } else if (index < 0) {
-
-        cr1SlideIndex =
-          cr1Slides.length - 1;
-
-      } else {
-
-        cr1SlideIndex = index;
-
-      }
-
-
-      cr1Slides.forEach(function (slide) {
-
-        slide.classList.remove("active");
-
-      });
-
-
-      cr1Slides[cr1SlideIndex]
-        .classList.add("active");
-
-    }
-
-
-
-    function changeCR1Slide(direction) {
-
-      showCR1Slide(cr1SlideIndex + direction);
-
-      resetCR1AutoSlide();
-
-    }
-
-
-
-    let cr1AutoSlideTimer;
-
-
-    function startCR1AutoSlide() {
-
-      cr1AutoSlideTimer =
-        setInterval(function () {
-
-          showCR1Slide(cr1SlideIndex + 1);
-
-        }, 8000);
-
-    }
-
-
-
-    function resetCR1AutoSlide() {
-
-      clearInterval(cr1AutoSlideTimer);
-
-      startCR1AutoSlide();
-
-    }
-
-
-
-    /* =========================================================
-       INITIALISE
-       ========================================================= */
-
-    showCR1Slide(cr1SlideIndex);
-
-    startCR1AutoSlide();
-
-
-  </script>
-
+<script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
 
 </body>
-
 </html>
