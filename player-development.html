@@ -10,6 +10,10 @@
 <style>
 [hidden] { display: none !important; }
 
+/* ---------- Background: one fixed layer, so it never stretches over the whole page on phones ---------- */
+body.pd-page { background: #0b0b0b; }
+body.pd-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.84)), url("background.jpg") center / cover no-repeat; }
+
 /* ---------- Reveal on scroll ---------- */
 .js .pd-reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
 .js .pd-reveal.in { opacity: 1; transform: none; }
@@ -154,10 +158,10 @@
 /* The pathway stages. Edit the wording here. "future" marks stages still being built. */
 var STAGES = [
   { age: "3–4", unit: "years old", label: "3–4", title: "Little Dribblers", text: "Where it all begins. Fun, games and a ball at every foot, so our youngest players fall in love with football before anything else.", tags: ["Little Dribblers", "Play-based"] },
-  { age: "5–6", unit: "years old", label: "5–6", title: "First Steps in Junior Football", text: "Small-sided games, lots of touches on the ball and plenty of smiles as players start to enjoy being part of a team.", tags: ["5th–6th Grade", "3v3"] },
-  { age: "7–8", unit: "years old", label: "7–8", title: "Building Skills", text: "Players grow in confidence, learn to pass and move, and start playing games with goalkeepers as the game gets a little bigger.", tags: ["7th–8th Grade", "3v3 to 5v5"] },
-  { age: "9–10", unit: "years old", label: "9–10", title: "Growing the Game", text: "More space, more teammates and more tactics. Players start to understand positions, teamwork and how to play together.", tags: ["9th–10th Grade", "5v5 to 7v7"] },
-  { age: "11–13", unit: "years old", label: "11–13", title: "Ready for the Big Pitch", text: "Our oldest juniors build the game understanding, fitness and resilience they need as football moves towards full size.", tags: ["11th–12/13th Grade", "7v7 to 9v9"] },
+  { age: "5–7", unit: "years old", label: "5–7", title: "First Steps in Junior Football", text: "Small-sided 3v3 games with lots of touches on the ball and plenty of smiles as players learn to enjoy being part of a team.", tags: ["5th–7th Grade", "3v3"] },
+  { age: "8–9", unit: "years old", label: "8–9", title: "Building Skills", text: "Players grow in confidence, learn to pass and move, and step up to 5v5 games on bigger fields with goalkeepers.", tags: ["8th–9th Grade", "5v5", "Goalkeepers"] },
+  { age: "10–11", unit: "years old", label: "10–11", title: "Growing Understanding", text: "More space and more tactics. In 7v7 games players start to understand positions, teamwork and how to play together.", tags: ["10th–11th Grade", "7v7"] },
+  { age: "12–13", unit: "years old", label: "12–13", title: "Ready for the Big Pitch", text: "Our oldest juniors play 9v9 on the biggest pitches before youth level, building the game understanding and resilience for the next step.", tags: ["12th–13th Grade", "9v9"] },
   { age: "U15–16", unit: "youth football", label: "U15/16", title: "Stepping Into Youth Football", text: "The next piece of the pathway. We are working towards entering the youth space with Under 15s and Under 16s, so players can keep progressing at their home club.", tags: ["Youth", "Planned"], future: "Coming soon" },
   { age: "U19", unit: "youth football", label: "U19", title: "The Bridge to Senior Football", text: "We are looking at an Under 19s team as a vital link between youth football and our men's and women's senior sides.", tags: ["Youth", "Being explored"], future: "Under consideration" },
   { age: "Seniors", unit: "men's · women's · bay", label: "Senior", title: "Senior Football at Ngongotahā", text: "The pathway leads home: the First Team, Bay League football and our new women's team. Players who started at three can one day pull on the orange and black as adults.", tags: ["First Team", "Bay League", "Women's"] }
