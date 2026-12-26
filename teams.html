@@ -32,6 +32,32 @@ body.tl-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
 .tl-link span { display: inline-block; margin-left: 6px; color: #ff914d; transition: transform 0.25s ease; }
 .tl-card:hover .tl-link span { transform: translateX(6px); }
 
+/* ---------- Pathway map ---------- */
+.pm-wrap { text-align: center; }
+.pm-hint { margin: 0 auto; max-width: 640px; color: #bbb; }
+.pm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 30px; text-align: left; counter-reset: pm; }
+.pm-card { position: relative; display: flex; flex-direction: column; padding: 14px 14px 20px; text-decoration: none; background: linear-gradient(145deg, rgba(24,24,24,0.98), rgba(7,7,7,0.98)); border: 1px solid rgba(255,145,77,0.25); border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.5); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+.pm-card:hover, .pm-card:focus-visible { transform: translateY(-6px); border-color: #ff914d; box-shadow: 0 20px 44px rgba(0,0,0,0.65), 0 0 26px rgba(254,67,0,0.25); outline: none; }
+.js .pm-card.in:hover, .js .pm-card.in:focus-visible { transform: translateY(-6px); }
+.pm-pitch { display: block; width: 100%; height: auto; margin-bottom: 14px; border-radius: 6px; }
+.pm-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; color: #ff914d; font-size: 15px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+.pm-tag { padding: 3px 9px; color: #111; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-transform: none; background: #fff; border-radius: 4px; }
+.pm-card h3 { margin: 0 0 8px; color: #fff; font-size: 21px; line-height: 1.1; text-transform: uppercase; }
+.pm-card p { flex: 1; margin: 0 0 14px; color: #d6d6d6; font-size: 14px; line-height: 1.6; }
+.pm-go { color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.pm-go span { display: inline-block; margin-left: 5px; color: #ff914d; transition: transform 0.25s ease; }
+.pm-card:hover .pm-go span { transform: translateX(6px); }
+.pm-card.pm-top { background: linear-gradient(145deg, #ff6a00, #c93a00); border-color: #ffb27e; }
+.pm-card.pm-top .pm-label, .pm-card.pm-top .pm-go span { color: #1a1a1a; }
+.pm-card.pm-top p { color: #fff; }
+.pm-card.pm-top h3 { font-size: 24px; }
+.pm-extra { margin-top: 40px; }
+.pm-extra h3 { margin: 0 0 6px; color: #fff; font-size: clamp(24px, 4vw, 34px); text-transform: uppercase; }
+.pm-extra .pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+.pm-extra .pm-card { flex-direction: row; align-items: stretch; gap: 16px; }
+.pm-extra .pm-pitch { width: 38%; max-width: 170px; align-self: flex-start; margin: 0; }
+.pm-extra .pm-body { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+
 .tl-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; text-align: left; }
 .tl-step { padding: 26px 22px; background: linear-gradient(145deg, rgba(24,24,24,0.98), rgba(7,7,7,0.98)); border: 1px solid rgba(255,145,77,0.25); border-radius: 14px; }
 .tl-step b { display: block; margin-bottom: 12px; color: #ff914d; font-size: 12px; font-weight: 900; letter-spacing: 3px; }
@@ -44,7 +70,9 @@ body.tl-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
 .tl-cta p { max-width: 680px; margin-left: auto; margin-right: auto; }
 .tl-cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; }
 
+@media (max-width: 1000px) { .pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .tl-steps { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .pm-grid, .pm-extra .pm-grid { grid-template-columns: 1fr; } .pm-extra .pm-card { flex-direction: column; } .pm-extra .pm-pitch { width: 100%; max-width: none; margin-bottom: 14px; } }
 @media (max-width: 600px) { .tl-card { min-height: 360px; border-radius: 14px; } .tl-card-body { padding: 22px 20px; } .tl-cta-buttons { flex-direction: column; } .tl-cta-buttons a { width: 100%; text-align: center; box-sizing: border-box; } }
 @media (prefers-reduced-motion: reduce) { .js .pd-reveal { opacity: 1; transform: none; transition: none; } }
 </style>
@@ -74,7 +102,19 @@ body.tl-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
     <p id="tlIntro">Ngongotahā AFC offers football for every age and ability. Choose a pathway below to meet the teams and find out how to join.</p>
   </section>
 
+  <section class="section pm-wrap" id="pmSection" hidden>
+    <span class="home-section-label">THE PLAYER PATHWAY</span>
+    <h2>From First Kick To The Senior Team</h2>
+    <p class="pm-hint">Tap any stage to find out more about those teams.</p>
+    <div class="pm-grid" id="pmGrid"></div>
+    <div class="pm-extra" id="pmExtra" hidden>
+      <h3>And You Never Have To Stop</h3>
+      <div class="pm-grid" id="pmExtraGrid"></div>
+    </div>
+  </section>
+
   <section class="section" id="tlSection" hidden>
+    <span class="home-section-label" style="display:block;text-align:center;">OR GO STRAIGHT TO</span>
     <div class="tl-grid" id="teamsGrid"></div>
   </section>
 
