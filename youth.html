@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youth Football | Ngongotahā Football Club</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="description" content="Youth football at Ngongotahā AFC: register your interest in our Under 15/16 and Bay Division 1 teams.">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden] { display: none !important; }
+body.yt-page { background: #0b0b0b; }
+body.yt-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.84)), url("background.jpg") center / cover no-repeat; }
+
+.js .pd-reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js .pd-reveal.in { opacity: 1; transform: none; }
+
+.yt-badge { display: inline-block; margin-bottom: 16px; padding: 8px 18px; color: #ffb07a; font-size: 12px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; border: 1px solid rgba(255,145,77,0.45); border-radius: 30px; background: rgba(254,67,0,0.10); }
+
+.yt-intro { text-align: center; }
+.yt-intro p { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+.yt-notice { max-width: 860px; margin: 0 auto; padding: 22px 24px; text-align: left; background: rgba(254,67,0,0.08); border: 1px solid rgba(255,145,77,0.45); border-left: 4px solid #fe4300; border-radius: 12px; }
+.yt-notice b { display: block; margin-bottom: 6px; color: #ff914d; font-size: 12px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+.yt-notice p { margin: 0; color: #e6e6e6; font-size: 15px; line-height: 1.7; }
+
+.yt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 30px; text-align: left; }
+.yt-card { display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(145deg, rgba(24,24,24,0.98), rgba(7,7,7,0.98)); border: 1px solid rgba(255,145,77,0.25); border-radius: 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
+.yt-card-img { height: 200px; background: #050505 center / cover no-repeat; }
+.yt-card-body { padding: 26px 24px; }
+.yt-kicker { display: block; margin-bottom: 9px; color: #ff914d; font-size: 12px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+.yt-card h3 { margin: 0 0 12px; color: #fff; font-size: 24px; line-height: 1.15; text-transform: uppercase; }
+.yt-card p { margin: 0 0 12px; color: #ccc; font-size: 15px; line-height: 1.7; }
+.yt-card p:last-child { margin-bottom: 0; }
+
+.yt-cta { text-align: center; }
+.yt-cta p { max-width: 680px; margin-left: auto; margin-right: auto; }
+.yt-cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; }
+.yt-note { margin-top: 16px; color: #999; font-size: 12px; }
+
+@media (max-width: 600px) { .yt-card h3 { font-size: 21px; } .yt-cta-buttons { flex-direction: column; } .yt-cta-buttons a { width: 100%; text-align: center; box-sizing: border-box; } }
+@media (prefers-reduced-motion: reduce) { .js .pd-reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+
+<body class="yt-page">
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo" aria-label="Ngongotāhā AFC home"><img src="logo.png" alt="Ngongotāhā Football Club Logo"></a>
+  <div class="nav-links"></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-small">NGONGOTAHĀ AFC</span>
+    <h1>Youth Football</h1>
+    <h2>The Next Steps On The Pathway</h2>
+    <p id="ytHeroText">Under 15/16 football and Bay Division 1, the step before our men's team.</p>
+  </div>
+</section>
+
+<main class="content">
+
+  <section class="section yt-intro pd-reveal">
+    <span class="yt-badge" id="ytBadge">Expressions of interest open</span>
+    <h2 id="ytHeading">Be Part Of What Comes Next</h2>
+    <p id="ytIntro"></p>
+  </section>
+
+  <section class="section pd-reveal" id="ytNoticeSection" hidden>
+    <div class="yt-notice"><b id="ytNoticeTitle"></b><p id="ytNoticeText"></p></div>
+  </section>
+
+  <section class="section" id="ytCardsSection" hidden>
+    <div class="yt-grid" id="ytCards"></div>
+  </section>
+
+  <section class="section yt-cta registration-box pd-reveal" id="ytCta">
+    <span class="home-section-label">GET INVOLVED</span>
+    <h2 id="ytEoiHeading">Register Your Interest</h2>
+    <p id="ytEoiText">It takes about a minute. Tell us who you are and which team you are interested in.</p>
+    <div class="yt-cta-buttons">
+      <a class="registration-button" id="ytEoiBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdGhNtGwSaTOu9NTs4q01jJy6tP_Dt1vS5qHCrOfolgIQykEQ/viewform?usp=sharing&amp;ouid=102688686813723825472" target="_blank" rel="noopener noreferrer">Register Your Interest</a>
+      <a class="registration-button" href="teams.html">All Teams</a>
+    </div>
+    <p class="yt-note" id="ytEoiNote">Opens a Google Form in a new tab.</p>
+  </section>
+
+</main>
+
+<footer>
+  © 2027 Ngongotahā Football Club |
+  <a href="mailto:info@ngongotahafootball.co.nz?subject=Enquiry%20for%20Ngongotah%C4%81%20Football%20Club">info@ngongotahafootball.co.nz</a>
+</footer>
+
+<script>
+(function () {
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }) : null;
+  window.pdObserve = function (scope) {
+    (scope || document).querySelectorAll(".pd-reveal:not(.in)").forEach(function (n) {
+      if (io) { io.observe(n); } else { n.classList.add("in"); }
+    });
+  };
+  window.pdObserve();
+})();
+</script>
+<script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
+
+</body>
+</html>
