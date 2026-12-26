@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upcoming Programs | Ngongotahā Football Club</title>
+<meta name="description" content="Upcoming programs and events at Ngongotahā AFC. Find the details and register.">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden] { display: none !important; }
+
+body.prog-page { background: #0b0b0b; }
+body.prog-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.84)), url("background.jpg") center / cover no-repeat; }
+
+.js .pd-reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
+.js .pd-reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Programs ---------- */
+.prog-list { display: grid; gap: 30px; margin-top: 28px; }
+.prog { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: 32px; align-items: start; padding: 24px; background: linear-gradient(145deg, rgba(24,24,24,0.98), rgba(7,7,7,0.98)); border: 1px solid rgba(255,145,77,0.25); border-radius: 18px; box-shadow: 0 15px 40px rgba(0,0,0,0.55); }
+.prog-poster { display: block; overflow: hidden; border-radius: 12px; border: 1px solid rgba(255,145,77,0.3); box-shadow: 0 12px 30px rgba(0,0,0,0.6); background: #080808; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+a.prog-poster:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.7), 0 0 24px rgba(254,67,0,0.22); }
+.prog-poster img { display: block; width: 100%; height: auto; }
+.prog-info { min-width: 0; padding-top: 6px; }
+.prog-kicker { display: inline-block; margin-bottom: 10px; padding: 6px 12px; color: #ffb07a; font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; border: 1px solid rgba(255,145,77,0.45); border-radius: 20px; background: rgba(254,67,0,0.1); }
+.prog-info h3 { margin: 0 0 18px; color: #fff; font-size: clamp(26px, 4vw, 40px); line-height: 1.1; text-transform: uppercase; letter-spacing: -0.5px; }
+.prog-keylabel { margin-bottom: 8px; color: #ff914d; font-size: 12px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; }
+.prog-key { padding: 18px 20px; margin-bottom: 22px; background: rgba(255,255,255,0.04); border-left: 3px solid #fe4300; border-radius: 0 10px 10px 0; }
+.prog-key p { margin: 0 0 10px; color: #e6e6e6; font-size: 16px; line-height: 1.75; }
+.prog-key p:last-child { margin-bottom: 0; }
+.prog-btn { display: inline-block; }
+
+.prog-empty { margin-top: 28px; padding: 50px 24px; text-align: center; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,145,77,0.4); border-radius: 16px; }
+.prog-empty-icon { font-size: 40px; margin-bottom: 12px; }
+.prog-empty h3 { margin: 0 0 8px; color: #fff; font-size: 22px; }
+.prog-empty p { margin: 0; color: #bbb; font-size: 15px; }
+
+/* ---------- Sponsor board (moved by JavaScript, same as the home page) ---------- */
+.sponsors-board { overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sponsors-board:active { cursor: grabbing; }
+.sponsors-track { display: flex; width: max-content; animation: none !important; -webkit-animation: none !important; transition: none !important; will-change: transform; }
+.sponsors-group { display: flex; flex-shrink: 0; }
+.sponsor-item { flex-shrink: 0; }
+.sponsor-item img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .prog { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
+  .prog-poster { max-width: 440px; width: 100%; margin: 0 auto; }
+  .prog-info { padding-top: 0; }
+  .prog-key p { font-size: 15px; }
+  .prog-btn { display: block; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .js .pd-reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+
+<body class="page-home prog-page">
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo" aria-label="Ngongotāhā AFC home"><img src="logo.png" alt="Ngongotāhā Football Club Logo"></a>
+  <div class="nav-links"></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-small">What's On</span>
+    <h1>Upcoming Programs</h1>
+    <h2>Get Involved At Ngongotahā AFC</h2>
+    <p>See what is coming up at the club, check the key info, then tap through to register or find out more.</p>
+  </div>
+</section>
+
+<main class="content">
+
+  <section class="section">
+    <span class="home-section-label">What's On</span>
+    <h2>Programs &amp; Events</h2>
+
+    <div class="prog-list" id="programsList"></div>
+
+    <div class="prog-empty" id="programsEmpty">
+      <div class="prog-empty-icon">⚽</div>
+      <h3>Sorry, there are no upcoming programs right now.</h3>
+      <p>Check back soon, or keep an eye on our home page for the latest club news.</p>
+    </div>
+  </section>
+
+  <section class="section sponsors-section">
+    <div class="home-section-label">CLUB SUPPORTERS</div>
+    <h2>Our Sponsors</h2>
+    <p>Ngongotahā Football Club is proud to be supported by the businesses and organisations that contribute to our club and football community.</p>
+    <div class="sponsors-board">
+      <div class="sponsors-track">
+        <div class="sponsors-group"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2027 Ngongotahā Football Club |
+  <a href="mailto:info@ngongotahafootball.co.nz?subject=Enquiry%20for%20Ngongotah%C4%81%20Football%20Club">info@ngongotahafootball.co.nz</a>
+</footer>
+
+<script>
+(function () {
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }) : null;
+
+  window.pdObserve = function (scope) {
+    (scope || document).querySelectorAll(".pd-reveal:not(.in)").forEach(function (n) {
+      if (io) { io.observe(n); } else { n.classList.add("in"); }
+    });
+  };
+})();
+</script>
+<script src="java.js"></script>
+<script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
+
+</body>
+</html>
