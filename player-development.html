@@ -80,6 +80,13 @@ body.pd-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
 .pd-link:hover { text-decoration: underline; }
 .pd-cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
+/* ---------- Full pathway image ---------- */
+.pd-map { text-align: center; }
+.pd-map-link { display: block; margin-top: 26px; overflow: hidden; border: 1px solid rgba(255,145,77,0.3); border-radius: 16px; background: #080808; box-shadow: 0 15px 40px rgba(0,0,0,0.55); transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.pd-map-link:hover { border-color: #ff914d; box-shadow: 0 20px 48px rgba(0,0,0,0.65), 0 0 28px rgba(254,67,0,0.22); }
+.pd-map-link img { display: block; width: 100%; height: auto; }
+.pd-map-tip { margin: 12px 0 0; color: #8e8e8e; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+
 @media (max-width: 600px) {
   .pd-statements { padding-top: 50px; }
   .pd-statement { margin-bottom: 48px; }
@@ -136,6 +143,15 @@ body.pd-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
     <span class="home-section-label">Latest</span>
     <h2>Pathway News &amp; Updates</h2>
     <div class="pd-articles" id="pathwayArticles"></div>
+  </section>
+
+  <section class="section pd-map pd-reveal" id="pdMap">
+    <span class="home-section-label">The Big Picture</span>
+    <h2>The Full Ngongotahā Pathway</h2>
+    <a class="pd-map-link" href="pathway.jpg" target="_blank" rel="noopener" aria-label="Open the full pathway image in a new tab">
+      <img src="pathway.jpg" alt="The full player pathway at Ngongotahā Football Club, from Little Dribblers through junior and youth football to senior football" loading="lazy" onerror="document.getElementById('pdMap').hidden=true">
+    </a>
+    <p class="pd-map-tip">Tap the image to view it full size</p>
   </section>
 
   <section class="section registration-box pd-reveal">
