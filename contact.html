@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Ngongotahā Football Club</title>
+<meta name="description" content="Contact Ngongotahā AFC. Email addresses, club contacts and where to find us.">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden] { display: none !important; }
+body.ct-page { background: #0b0b0b; }
+body.ct-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.84)), url("background.jpg") center / cover no-repeat; }
+
+.js .pd-reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js .pd-reveal.in { opacity: 1; transform: none; }
+
+.ct-head { text-align: center; }
+.ct-head p { max-width: 720px; margin-left: auto; margin-right: auto; }
+
+.ct-emails { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 28px; }
+.ct-email { display: block; padding: 26px 24px; text-decoration: none; background: linear-gradient(145deg, rgba(24,24,24,0.98), rgba(7,7,7,0.98)); border: 1px solid rgba(255,145,77,0.28); border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.5); transition: transform 0.3s ease, border-color 0.3s ease; }
+.ct-email:hover { transform: translateY(-5px); border-color: #ff914d; }
+.ct-email small { display: block; margin-bottom: 8px; color: #ff914d; font-size: 12px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+.ct-email strong { display: block; color: #fff; font-size: 17px; word-break: break-word; }
+.ct-email span { display: block; margin-top: 8px; color: #bbb; font-size: 14px; line-height: 1.55; }
+
+.ct-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 28px; }
+.ct-person { overflow: hidden; background: linear-gradient(145deg, rgba(24,24,24,0.98), rgba(7,7,7,0.98)); border: 1px solid rgba(255,145,77,0.25); border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.5); text-align: center; }
+.ct-photo { width: 100%; aspect-ratio: 1 / 1; background: #151515 center / cover no-repeat; display: flex; align-items: center; justify-content: center; color: #ff914d; font-size: 56px; font-weight: 900; }
+.ct-person-body { padding: 20px 18px 24px; }
+.ct-role { display: block; margin-bottom: 6px; color: #ff914d; font-size: 12px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+.ct-person h3 { margin: 0 0 10px; color: #fff; font-size: 22px; }
+.ct-person p { margin: 0 0 10px; color: #ccc; font-size: 14px; line-height: 1.6; }
+.ct-person a { display: block; margin-top: 4px; color: #ff914d; font-weight: bold; font-size: 14px; word-break: break-word; text-decoration: none; }
+.ct-person a:hover { text-decoration: underline; }
+
+.ct-find { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; text-align: left; }
+.ct-find-card { padding: 24px 22px; background: rgba(255,255,255,0.04); border-left: 3px solid #fe4300; border-radius: 0 12px 12px 0; }
+.ct-find-card b { display: block; margin-bottom: 8px; color: #ff914d; font-size: 12px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+.ct-find-card p { margin: 0; color: #e6e6e6; font-size: 15px; line-height: 1.7; }
+.ct-find-card a { color: #ff914d; font-weight: bold; }
+.ct-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
+
+@media (max-width: 600px) { .ct-buttons { flex-direction: column; } .ct-buttons a { width: 100%; text-align: center; box-sizing: border-box; } }
+@media (prefers-reduced-motion: reduce) { .js .pd-reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+
+<body class="ct-page">
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo" aria-label="Ngongotāhā AFC home"><img src="logo.png" alt="Ngongotāhā Football Club Logo"></a>
+  <div class="nav-links"></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-small">NGONGOTAHĀ AFC</span>
+    <h1>Contact Us</h1>
+    <h2>We'd Love To Hear From You</h2>
+    <p>Questions about teams, registrations, hire or sponsorship? Get in touch with the right person below.</p>
+  </div>
+</section>
+
+<main class="content">
+
+  <section class="section ct-head pd-reveal" id="ctEmailsSection" hidden>
+    <span class="home-section-label">GET IN TOUCH</span>
+    <h2>Email The Club</h2>
+    <p id="ctIntro"></p>
+    <div class="ct-emails" id="ctEmails"></div>
+  </section>
+
+  <section class="section ct-head" id="ctPeopleSection" hidden>
+    <span class="home-section-label">CLUB CONTACTS</span>
+    <h2>Meet The People</h2>
+    <div class="ct-people" id="ctPeople"></div>
+  </section>
+
+  <section class="section ct-head pd-reveal" id="ctFindSection" hidden>
+    <span class="home-section-label">FIND US</span>
+    <h2>Visit Or Follow The Club</h2>
+    <div class="ct-find" id="ctFind"></div>
+    <div class="ct-buttons" id="ctButtons"></div>
+  </section>
+
+</main>
+
+<footer>
+  © 2027 Ngongotahā Football Club |
+  <a href="mailto:info@ngongotahafootball.co.nz?subject=Enquiry%20for%20Ngongotah%C4%81%20Football%20Club">info@ngongotahafootball.co.nz</a>
+</footer>
+
+<script>
+(function () {
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }) : null;
+  window.pdObserve = function (scope) {
+    (scope || document).querySelectorAll(".pd-reveal:not(.in)").forEach(function (n) {
+      if (io) { io.observe(n); } else { n.classList.add("in"); }
+    });
+  };
+  window.pdObserve();
+})();
+</script>
+<script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
+
+</body>
+</html>
