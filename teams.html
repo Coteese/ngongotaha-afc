@@ -72,7 +72,20 @@ body.tl-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
 
 @media (max-width: 1000px) { .pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .tl-steps { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .pm-grid, .pm-extra .pm-grid { grid-template-columns: 1fr; } .pm-extra .pm-card { flex-direction: column; } .pm-extra .pm-pitch { width: 100%; max-width: none; margin-bottom: 14px; } }
+@media (max-width: 600px) {
+  .pm-grid { gap: 10px; margin-top: 22px; }
+  .pm-card { padding: 8px 8px 14px; border-radius: 10px; }
+  .pm-pitch { margin-bottom: 9px; }
+  .pm-label { gap: 5px; margin-bottom: 3px; font-size: 11px; letter-spacing: 0.5px; }
+  .pm-tag { padding: 2px 6px; font-size: 9px; }
+  .pm-card h3, .pm-card.pm-top h3 { margin-bottom: 6px; font-size: 15px; }
+  .pm-card p { margin-bottom: 10px; font-size: 12px; line-height: 1.45; }
+  .pm-go { font-size: 10px; letter-spacing: 1px; }
+  .pm-extra { margin-top: 30px; }
+  .pm-extra .pm-grid { grid-template-columns: 1fr; }
+  .pm-extra .pm-card { gap: 10px; }
+  .pm-extra .pm-pitch { width: 34%; }
+}
 @media (max-width: 600px) { .tl-card { min-height: 360px; border-radius: 14px; } .tl-card-body { padding: 22px 20px; } .tl-cta-buttons { flex-direction: column; } .tl-cta-buttons a { width: 100%; text-align: center; box-sizing: border-box; } }
 @media (prefers-reduced-motion: reduce) { .js .pd-reveal { opacity: 1; transform: none; transition: none; } }
 </style>
@@ -102,6 +115,10 @@ body.tl-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
     <p id="tlIntro">Ngongotahā AFC offers football for every age and ability. Choose a pathway below to meet the teams and find out how to join.</p>
   </section>
 
+  <section class="section" id="tlSection" hidden>
+    <div class="tl-grid" id="teamsGrid"></div>
+  </section>
+
   <section class="section pm-wrap" id="pmSection" hidden>
     <span class="home-section-label">THE PLAYER PATHWAY</span>
     <h2>From First Kick To The Senior Team</h2>
@@ -111,11 +128,6 @@ body.tl-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
       <h3>And You Never Have To Stop</h3>
       <div class="pm-grid" id="pmExtraGrid"></div>
     </div>
-  </section>
-
-  <section class="section" id="tlSection" hidden>
-    <span class="home-section-label" style="display:block;text-align:center;">OR GO STRAIGHT TO</span>
-    <div class="tl-grid" id="teamsGrid"></div>
   </section>
 
   <section class="section pd-reveal">
