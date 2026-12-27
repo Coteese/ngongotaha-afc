@@ -158,11 +158,7 @@ body.pd-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
     <span class="home-section-label">Start Your Journey</span>
     <h2>Be Part of the Pathway</h2>
     <p>Whether your child is taking their first kick or you're ready to pull on the senior shirt, there is a place for you at Ngongotahā AFC.</p>
-    <div class="pd-cta-buttons">
-      <a href="https://ngongotahaafc.friendlymanager.com/public/register?form=5&pre=" class="registration-button" target="_blank" rel="noopener noreferrer">Register a Junior</a>
-      <a href="junior-teams.html" class="registration-button">Junior Teams</a>
-      <a href="senior-teams.html" class="registration-button">Senior Teams</a>
-    </div>
+    <div class="pd-cta-buttons" id="pdCtaButtons"></div>
   </section>
 
 </main>
@@ -173,22 +169,22 @@ body.pd-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
 </footer>
 
 <script>
-/* The pathway stages. Edit the wording here. "future" marks stages still being built. */
+/* The pathway stages. "team" ties each stage to the Teams on/off switches in the admin. "future" marks stages still being built. */
 var STAGES = [
-  { age: "3–4", unit: "years old", label: "3–4", title: "Little Dribblers", text: "Where it all begins. Fun, games and a ball at every foot, so our youngest players fall in love with football before anything else.", tags: ["Little Dribblers", "Play-based"] },
-  { age: "5–7", unit: "years old", label: "5–7", title: "First Steps in Junior Football", text: "Small-sided 3v3 games with lots of touches on the ball and plenty of smiles as players learn to enjoy being part of a team.", tags: ["5th–7th Grade", "3v3"] },
-  { age: "8–9", unit: "years old", label: "8–9", title: "Building Skills", text: "Players grow in confidence, learn to pass and move, and step up to 5v5 games on bigger fields with goalkeepers.", tags: ["8th–9th Grade", "5v5", "Goalkeepers"] },
-  { age: "10–11", unit: "years old", label: "10–11", title: "Growing Understanding", text: "More space and more tactics. In 7v7 games players start to understand positions, teamwork and how to play together.", tags: ["10th–11th Grade", "7v7"] },
-  { age: "12–13", unit: "years old", label: "12–13", title: "Ready for the Big Pitch", text: "Our oldest juniors play 9v9 on the biggest pitches before youth level, building the game understanding and resilience for the next step.", tags: ["12th–13th Grade", "9v9"] },
-  { age: "U15–16", unit: "youth football", label: "U15/16", title: "Stepping Into Youth Football", text: "The next piece of the pathway. We are working towards entering the youth space with Under 15s and Under 16s, so players can keep progressing at their home club.", tags: ["Youth", "Planned"], future: "Coming soon" },
-  { age: "Div 1", unit: "bay of plenty · open age", label: "Div 1", title: "The Step Before the Men's Team", text: "Bay Division 1 is the next step for our young players. It is not a youth league: they play against senior men aged roughly 18 to 35, in a league that is a great introduction to senior football. It gets them ready for the First Team without being the hardest level.", tags: ["Bay Division 1", "Men's football", "Pathway step"], future: "Planned" },
-  { age: "Seniors", unit: "men's football", label: "Senior", title: "Senior Football at Ngongotahā", text: "The pathway leads home: Bay League football and the First Team. Players who started at three can one day pull on the orange and black as adults.", tags: ["First Team", "Bay League"] }
+  { team: "junior", age: "3–4", unit: "years old", label: "3–4", title: "Little Dribblers", text: "Where it all begins. Fun, games and a ball at every foot, so our youngest players fall in love with football before anything else.", tags: ["Little Dribblers", "Play-based"] },
+  { team: "junior", age: "5–7", unit: "years old", label: "5–7", title: "First Steps in Junior Football", text: "Small-sided 3v3 games with lots of touches on the ball and plenty of smiles as players learn to enjoy being part of a team.", tags: ["5th–7th Grade", "3v3"] },
+  { team: "junior", age: "8–9", unit: "years old", label: "8–9", title: "Building Skills", text: "Players grow in confidence, learn to pass and move, and step up to 5v5 games on bigger fields with goalkeepers.", tags: ["8th–9th Grade", "5v5", "Goalkeepers"] },
+  { team: "junior", age: "10–11", unit: "years old", label: "10–11", title: "Growing Understanding", text: "More space and more tactics. In 7v7 games players start to understand positions, teamwork and how to play together.", tags: ["10th–11th Grade", "7v7"] },
+  { team: "junior", age: "12–13", unit: "years old", label: "12–13", title: "Ready for the Big Pitch", text: "Our oldest juniors play 9v9 on the biggest pitches before youth level, building the game understanding and resilience for the next step.", tags: ["12th–13th Grade", "9v9"] },
+  { team: "youth", age: "U15–16", unit: "youth football", label: "U15/16", title: "Stepping Into Youth Football", text: "The next piece of the pathway. We are working towards entering the youth space with Under 15s and Under 16s, so players can keep progressing at their home club.", tags: ["Youth", "Planned"], future: "Coming soon" },
+  { team: "bay1", age: "Div 1", unit: "bay of plenty · open age", label: "Div 1", title: "The Step Before the Men's Team", text: "Bay Division 1 is the next step for our young players. It is not a youth league: they play against senior men aged roughly 18 to 35, in a league that is a great introduction to senior football. It gets them ready for the First Team without being the hardest level.", tags: ["Bay Division 1", "Men's football", "Pathway step"], future: "Planned" },
+  { team: "seniorMen", age: "Seniors", unit: "men's football", label: "Senior", title: "Senior Football at Ngongotahā", text: "The pathway leads home: Bay League football and the First Team. Players who started at three can one day pull on the orange and black as adults.", tags: ["First Team", "Bay League"] }
 ];
 
 (function () {
   "use strict";
 
-  var N = STAGES.length;
+  var ACTIVE = STAGES.slice(), N = ACTIVE.length;
   var g = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
   var navbar = g("navbar");
@@ -197,8 +193,6 @@ var STAGES = [
   var countEl = g("pdCount"), meterEl = g("pdMeter");
   var heroInner = g("pdHeroInner"), hero = g("pdHero");
 
-  root.style.setProperty("--n", N);
-  path.style.setProperty("--n", N);
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -207,35 +201,66 @@ var STAGES = [
     return e;
   }
 
-  /* Build the stage text, bars and labels once. */
-  STAGES.forEach(function (s, i) {
-    var st = el("div", "pd-stage");
-    st.appendChild(el("div", "pd-age", s.age));
-    st.appendChild(el("div", "pd-unit", s.unit));
-    st.appendChild(el("h2", "", s.title));
-    st.appendChild(el("p", "", s.text));
-    var tags = el("div", "pd-tags");
-    if (s.future) { tags.appendChild(el("span", "pd-soon", s.future)); }
-    s.tags.forEach(function (t) { tags.appendChild(el("span", "", t)); });
-    st.appendChild(tags);
-    stagesEl.appendChild(st);
-
-    var bar = el("i", s.future ? "future" : "");
-    bar.style.setProperty("--h", (22 + i * (78 / (N - 1))) + "%");
-    barsEl.appendChild(bar);
-
-    labelsEl.appendChild(el("span", "", s.label));
-  });
-
   var stageNodes = stagesEl.children, barNodes = barsEl.children, labelNodes = labelsEl.children;
   var current = -1, ticking = false;
+
+  /* Build the stage text, bars and labels for the teams that are switched on. */
+  function build(on) {
+    ACTIVE = STAGES.filter(function (s) { return on[s.team] !== false; });
+    N = ACTIVE.length;
+    stagesEl.textContent = ""; barsEl.textContent = ""; labelsEl.textContent = "";
+    path.hidden = N === 0;
+    root.style.setProperty("--n", N || 1);
+    path.style.setProperty("--n", N || 1);
+
+    ACTIVE.forEach(function (s, i) {
+      var st = el("div", "pd-stage");
+      st.appendChild(el("div", "pd-age", s.age));
+      st.appendChild(el("div", "pd-unit", s.unit));
+      st.appendChild(el("h2", "", s.title));
+      st.appendChild(el("p", "", s.text));
+      var tags = el("div", "pd-tags");
+      if (s.future) { tags.appendChild(el("span", "pd-soon", s.future)); }
+      s.tags.forEach(function (t) { tags.appendChild(el("span", "", t)); });
+      st.appendChild(tags);
+      stagesEl.appendChild(st);
+
+      var bar = el("i", s.future ? "future" : "");
+      bar.style.setProperty("--h", (22 + i * (78 / Math.max(N - 1, 1))) + "%");
+      barsEl.appendChild(bar);
+
+      labelsEl.appendChild(el("span", "", s.label));
+    });
+    current = -1;
+    update();
+  }
+
+  /* The buttons at the bottom only show for teams that are switched on. */
+  var CTAS = [
+    { team: "junior", text: "Register a Junior", href: "https://ngongotahaafc.friendlymanager.com/public/register?form=5&pre=", ext: true },
+    { team: "junior", text: "Junior Teams", href: "junior-teams.html" },
+    { team: "youth", text: "Youth Teams", href: "youth.html" },
+    { team: "senior", text: "Senior Teams", href: "senior-teams.html" },
+    { team: "womens", text: "Women's Teams", href: "womens-teams.html" }
+  ];
+  function buildCta(on) {
+    var box = g("pdCtaButtons");
+    box.textContent = "";
+    CTAS.forEach(function (c) {
+      if (on[c.team] === false) { return; }
+      var a = el("a", "registration-button", c.text);
+      a.href = c.href;
+      if (c.ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      box.appendChild(a);
+    });
+  }
 
   function setStage(idx) {
     if (idx === current) { return; }
     current = idx;
     for (var i = 0; i < N; i++) {
       stageNodes[i].className = "pd-stage" + (i === idx ? " on" : (i < idx ? " past" : ""));
-      var cls = (STAGES[i].future ? "future " : "") + (i <= idx ? "unlocked " : "") + (i === idx ? "on" : "");
+      var cls = (ACTIVE[i].future ? "future " : "") + (i <= idx ? "unlocked " : "") + (i === idx ? "on" : "");
       barNodes[i].className = cls.trim();
       labelNodes[i].className = i === idx ? "on" : "";
     }
@@ -270,7 +295,16 @@ var STAGES = [
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   window.addEventListener("load", update);
-  update();
+
+  /* Build straight away from the last saved copy of the settings (no flash), then again when the latest arrives. */
+  function apply(d) {
+    var on = (d && d.teamsOn && typeof d.teamsOn === "object") ? d.teamsOn : {};
+    build(on); buildCta(on);
+  }
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem("ngoSiteContentCache")); } catch (e) { saved = null; }
+  apply(saved);
+  window.pdApplyTeams = apply;
 
   /* Fade things in as they come into view (also used by content.js for articles). */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
@@ -288,6 +322,7 @@ var STAGES = [
 })();
 </script>
 <script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
+<script>if (window.SiteContentPromise && window.pdApplyTeams) { window.SiteContentPromise.then(window.pdApplyTeams); }</script>
 
 </body>
 </html>
