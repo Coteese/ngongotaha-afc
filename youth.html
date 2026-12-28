@@ -6,7 +6,7 @@
 <title>Youth Football | Ngongotahā Football Club</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
-<meta name="description" content="Youth football at Ngongotahā AFC: register your interest in our Under 15/16 and Bay Division 1 teams.">
+<meta name="description" content="Youth football at Ngongotahā AFC: 14 and 15 year olds, the Baywide competition, the rules, and how to register your interest.">
 <script>document.documentElement.className += " js";</script>
 <link rel="stylesheet" href="style.css">
 <style>
@@ -14,19 +14,57 @@
 body.yt-page { background: #0b0b0b; }
 body.yt-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.84)), url("background.jpg") center / cover no-repeat; }
 
+/* ---------- Reveal on scroll ---------- */
 .js .pd-reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
 .js .pd-reveal.in { opacity: 1; transform: none; }
 
-.yt-badge { display: inline-block; margin-bottom: 16px; padding: 8px 18px; color: #ffb07a; font-size: 12px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; border: 1px solid rgba(255,145,77,0.45); border-radius: 30px; background: rgba(254,67,0,0.10); }
+/* ---------- Hero (same look as the Player Development page) ---------- */
+.yt-hero { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; padding: 50px 20px; min-height: calc(100vh - var(--nav, 82px)); min-height: calc(100svh - var(--nav, 82px)); overflow: hidden; }
+.yt-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(254,67,0,0.30), transparent 62%), linear-gradient(180deg, rgba(5,5,5,0.15), rgba(5,5,5,0.9)); pointer-events: none; }
+.yt-hero-inner { position: relative; max-width: 920px; will-change: transform, opacity; }
+.yt-hero h1 { margin: 0 0 20px; font-size: clamp(48px, 11vw, 128px); line-height: 0.94; font-weight: 900; letter-spacing: -3px; text-transform: uppercase; background: linear-gradient(90deg, #ffffff 0%, #ffffff 35%, #ffb27e 65%, #ff6a00 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.yt-hero h2 { margin: 0 0 18px; color: #ff914d; font-size: clamp(18px, 3vw, 28px); letter-spacing: 1.5px; text-transform: uppercase; }
+.yt-hero p { max-width: 620px; margin: 0 auto; color: #dddddd; font-size: clamp(16px, 2.4vw, 20px); line-height: 1.65; text-wrap: balance; }
+.yt-hero .registration-button { margin-top: 28px; }
+.yt-cue { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 34px; color: #ff914d; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.yt-cue i { display: block; width: 2px; height: 42px; background: linear-gradient(#ff914d, transparent); animation: ytCue 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes ytCue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
+/* ---------- Introduction ---------- */
+.yt-lead { max-width: 1200px; margin: 50px auto 0; padding: 0 25px; }
+
+/* ---------- Key points (scroll-driven) ---------- */
+.yt-path { position: relative; height: calc((var(--n, 3) + 1) * 65vh); margin-bottom: 60px; background: linear-gradient(rgba(5,5,5,0), rgba(5,5,5,0.55) 60vh, rgba(5,5,5,0.55) calc(100% - 30vh), rgba(5,5,5,0)); }
+.yt-stick { position: sticky; top: var(--nav, 82px); height: calc(100vh - var(--nav, 82px)); height: calc(100svh - var(--nav, 82px)); max-width: 1100px; margin: 0 auto; padding: 22px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.yt-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.yt-count { color: #ff914d; font-size: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.yt-meter { flex: 1; max-width: 320px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+.yt-meter i { display: block; height: 100%; background: linear-gradient(90deg, #ff914d, #fe4300); transform-origin: left; transform: scaleX(0); }
+.yt-stages { flex: 1; display: grid; align-items: center; }
+.yt-stage { grid-area: 1 / 1; opacity: 0; transform: translateY(26px); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.yt-stage.on { opacity: 1; transform: none; pointer-events: auto; }
+.yt-stage.past { transform: translateY(-26px); }
+.yt-big { width: fit-content; max-width: 100%; padding-right: 0.06em; font-size: clamp(56px, 14vw, 156px); line-height: 1; font-weight: 900; letter-spacing: -0.03em; background: linear-gradient(90deg, #ffffff, #ffb27e 60%, #ff6a00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.yt-stage h3 { margin: 8px 0 12px; color: #ffffff; font-size: clamp(24px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -0.5px; }
+.yt-stage p { max-width: 620px; margin: 0; color: #d6d6d6; font-size: clamp(15px, 2vw, 18px); line-height: 1.65; }
+.yt-bars, .yt-labels { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: clamp(4px, 1.2vw, 12px); }
+.yt-bars { align-items: end; height: clamp(80px, 21vh, 180px); padding-top: 10px; }
+.yt-bars i { display: block; height: var(--h); border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #ff914d, #fe4300); transform: scaleY(0.1); transform-origin: bottom; opacity: 0.2; transition: transform 0.6s cubic-bezier(.2,.7,.2,1), opacity 0.4s ease, box-shadow 0.4s ease; }
+.yt-bars i.unlocked { transform: scaleY(1); opacity: 0.5; }
+.yt-bars i.on { opacity: 1; box-shadow: 0 0 26px rgba(254,67,0,0.55); }
+.yt-labels { margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; }
+.yt-labels span { color: #9a9a9a; font-size: clamp(9px, 2.2vw, 13px); font-weight: 700; text-align: center; transition: color 0.3s ease; }
+.yt-labels span.on { color: #ff914d; }
+@media (max-height: 520px) { .yt-chart { display: none; } .yt-big { font-size: 56px; } }
+
+/* ---------- Intro, notice and admin boxes ---------- */
+.yt-badge { display: inline-block; margin-bottom: 16px; padding: 8px 18px; color: #ffb07a; font-size: 12px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; border: 1px solid rgba(255,145,77,0.45); border-radius: 30px; background: rgba(254,67,0,0.10); }
 .yt-intro { text-align: center; }
 .yt-intro p { max-width: 760px; margin-left: auto; margin-right: auto; }
-
-.yt-notice { max-width: 860px; margin: 0 auto; padding: 22px 24px; text-align: left; background: rgba(254,67,0,0.08); border: 1px solid rgba(255,145,77,0.45); border-left: 4px solid #fe4300; border-radius: 12px; }
+.yt-notice { max-width: 860px; margin: 0 auto; padding: 22px 24px; text-align: left; background: rgba(254,67,0,0.08); border: 1px solid rgba(255,145,77,0.45); border-radius: 12px; }
 .yt-notice b { display: block; margin-bottom: 6px; color: #ff914d; font-size: 12px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
 .yt-notice p { margin: 0; color: #e6e6e6; font-size: 15px; line-height: 1.7; }
-
-.yt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 30px; text-align: left; }
+.yt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; text-align: left; }
 .yt-card { display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(145deg, rgba(24,24,24,0.98), rgba(7,7,7,0.98)); border: 1px solid rgba(255,145,77,0.25); border-radius: 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
 .yt-card-img { height: 200px; background: #050505 center / cover no-repeat; }
 .yt-card-body { padding: 26px 24px; }
@@ -35,13 +73,50 @@ body.yt-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
 .yt-card p { margin: 0 0 12px; color: #ccc; font-size: 15px; line-height: 1.7; }
 .yt-card p:last-child { margin-bottom: 0; }
 
-.yt-cta { text-align: center; }
+/* ---------- Competition + rules ---------- */
+.yt-steps { counter-reset: s; margin: 26px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.yt-steps li { counter-increment: s; padding: 22px; color: #dcdcdc; font-size: 15px; line-height: 1.65; border: 1px solid rgba(255,145,77,0.28); border-radius: 14px; background: rgba(0,0,0,0.45); }
+.yt-steps li::before { content: counter(s); display: block; margin-bottom: 8px; color: #ff914d; font-size: 40px; font-weight: 900; line-height: 1; }
+.yt-steps b { display: block; margin-bottom: 6px; color: #fff; font-size: 18px; }
+.yt-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; margin: 26px 0 0; padding: 24px; border: 1px solid rgba(255,145,77,0.28); border-radius: 14px; background: rgba(0,0,0,0.45); }
+.yt-facts dt { margin-bottom: 5px; color: #ff914d; font-size: 14px; font-weight: 800; }
+.yt-facts dd { margin: 0; color: #fff; font-size: 22px; font-weight: 800; line-height: 1.25; }
+.yt-facts small { display: block; margin-top: 4px; color: #bdbdbd; font-size: 14px; font-weight: 400; line-height: 1.45; }
+.yt-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 44px; }
+.section .yt-split h3 { margin: 32px 0 6px; color: #fff; font-size: 21px; }
+.yt-list { margin: 0; padding: 0; list-style: none; }
+.yt-list li { position: relative; padding: 12px 0 12px 30px; color: #e6e6e6; font-size: 16px; line-height: 1.6; border-bottom: 1px solid rgba(255,255,255,0.09); }
+.yt-list li:last-child { border-bottom: 0; }
+.yt-list li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 12px; height: 6px; border-left: 3px solid #ff914d; border-bottom: 3px solid #ff914d; transform: rotate(-45deg); }
+.yt-list b { color: #fff; }
+.section p.yt-source { margin-top: 22px; color: #a8a8a8; font-size: 13px; line-height: 1.6; }
+
+/* ---------- Register ---------- */
+.yt-cta { text-align: center; scroll-margin-top: 120px; }
 .yt-cta p { max-width: 680px; margin-left: auto; margin-right: auto; }
 .yt-cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; }
-.yt-note { margin-top: 16px; color: #999; font-size: 12px; }
+.yt-cta p.yt-note { margin-top: 16px; color: #a8a8a8; font-size: 13px; }
 
-@media (max-width: 600px) { .yt-card h3 { font-size: 21px; } .yt-cta-buttons { flex-direction: column; } .yt-cta-buttons a { width: 100%; text-align: center; box-sizing: border-box; } }
-@media (prefers-reduced-motion: reduce) { .js .pd-reveal { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 800px) {
+  .yt-split { grid-template-columns: 1fr; gap: 0; }
+  .yt-lead { padding: 0 15px; margin-top: 30px; }
+  .yt-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .yt-hero h1 { letter-spacing: -2px; }
+  .yt-stick { padding: 16px 16px 14px; }
+  .yt-card h3 { font-size: 21px; }
+  .yt-badge { padding: 8px 14px; font-size: 11px; letter-spacing: 1.5px; }
+  .yt-facts { grid-template-columns: 1fr 1fr; padding: 20px 18px; }
+  .yt-facts dd { font-size: 18px; }
+  .yt-cta-buttons { flex-direction: column; }
+  .yt-cta-buttons a { width: 100%; text-align: center; box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .pd-reveal { opacity: 1; transform: none; transition: none; }
+  .yt-stage, .yt-bars i { transition: none; }
+  .yt-cue i { animation: none; transform: none; }
+}
 </style>
 </head>
 
@@ -52,23 +127,47 @@ body.yt-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
   <div class="nav-links"></div>
 </nav>
 
-<section class="hero">
-  <div class="hero-content">
-    <span class="hero-small">NGONGOTAHĀ AFC</span>
-    <h1>Youth Football</h1>
-    <h2>The Next Steps On The Pathway</h2>
-    <p id="ytHeroText">Under 15/16 football and Bay Division 1, the step before our men's team.</p>
+<!-- data-team="youth" hides these parts when Youth is switched off in the admin -->
+<div data-team="youth">
+
+  <header class="yt-hero" id="ytHero">
+    <div class="yt-hero-inner" id="ytHeroInner">
+      <span class="yt-badge">Ngongotahā AFC</span>
+      <h1>Youth Football</h1>
+      <h2>The Next Steps On The Pathway</h2>
+      <p id="ytHeroText">Football for 14 and 15 year olds, and the next step towards our men's team.</p>
+      <a class="registration-button" href="#ytCta">Register your interest</a>
+      <div class="yt-cue"><span>Scroll</span><i></i></div>
+    </div>
+  </header>
+
+  <div class="yt-lead">
+    <section class="section yt-intro pd-reveal">
+      <span class="yt-badge" id="ytBadge">Expressions of interest open</span>
+      <h2 id="ytHeading">Be Part Of What Comes Next</h2>
+      <p id="ytIntro">Ngongotahā AFC is looking to bring youth football to the club, so players can keep going at their home club once they finish junior football. We are asking for expressions of interest to see how many players are keen.</p>
+    </section>
   </div>
-</section>
+
+  <section class="yt-path" id="ytPath" aria-label="Youth football key points">
+    <div class="yt-stick" id="ytStick">
+      <div class="yt-top">
+        <span class="yt-count" id="ytCount">Key point 1</span>
+        <div class="yt-meter"><i id="ytMeter"></i></div>
+      </div>
+      <div class="yt-stages" id="ytStages"></div>
+      <div class="yt-chart" aria-hidden="true">
+        <div class="yt-bars" id="ytBars"></div>
+        <div class="yt-labels" id="ytLabels"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
 
 <main class="content">
 
-  <section class="section yt-intro pd-reveal">
-    <span class="yt-badge" id="ytBadge">Expressions of interest open</span>
-    <h2 id="ytHeading">Be Part Of What Comes Next</h2>
-    <p id="ytIntro"></p>
-  </section>
-
+  <!-- Filled in from the admin: Youth Page > Page text / Content boxes -->
   <section class="section pd-reveal" id="ytNoticeSection" hidden>
     <div class="yt-notice"><b id="ytNoticeTitle"></b><p id="ytNoticeText"></p></div>
   </section>
@@ -77,12 +176,61 @@ body.yt-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
     <div class="yt-grid" id="ytCards"></div>
   </section>
 
+  <!-- THE COMPETITION -->
+  <section class="section pd-reveal" id="ytCompetition">
+    <h2>Where We Would Play</h2>
+    <p>We will most likely enter the <strong>Baywide 14th/15th Grade</strong>, a competition against teams from around the Bay of Plenty.</p>
+    <ol class="yt-steps">
+      <li><b>Grading games</b>The season starts with four weeks of grading games.</li>
+      <li><b>Find our division</b>After grading, teams are sorted into divisions, so we won't know ours until then.</li>
+      <li><b>Home and away</b>Teams then play in groups of six and meet each other twice, usually once at home and once away.</li>
+    </ol>
+    <p class="yt-source">Based on the 2026 season format. This could change for 2027.</p>
+  </section>
+
+  <!-- THE RULES -->
+  <section class="section pd-reveal" id="ytRules">
+    <h2>The Rules</h2>
+    <p>Most of the rules now look like adult football. Here is what to expect in the 14th/15th Grade.</p>
+    <dl class="yt-facts">
+      <div><dt>Format</dt><dd>11v11</dd></div>
+      <div><dt>Game time</dt><dd>2 x 35 mins</dd></div>
+      <div><dt>Ball</dt><dd>Size 5</dd></div>
+      <div><dt>Pitch</dt><dd>85 x 55m <small>Can be 80 x 50m up to 90 x 60m</small></dd></div>
+      <div><dt>Goals</dt><dd>Full size <small>7.3 x 2.4m</small></dd></div>
+      <div><dt>Subs</dt><dd>3–5 rolling</dd></div>
+    </dl>
+    <div class="yt-split">
+      <div>
+        <h3>On the pitch</h3>
+        <ul class="yt-list">
+          <li><b>Full FIFA rules</b> apply, including offside, fouls and misconduct.</li>
+          <li><b>Offside</b> is from half way.</li>
+          <li><b>No retreating line.</b></li>
+          <li><b>Equal playing time</b> is recommended.</li>
+          <li><b>Results are recorded</b> and a table is kept.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What players need</h3>
+        <ul class="yt-list">
+          <li><b>Boots and shin pads</b> are compulsory. Socks must fully cover the shin pads.</li>
+          <li><b>Shirt, shorts and socks.</b> Goalkeepers wear a different colour.</li>
+          <li><b>No jewellery,</b> and no peaked caps for outfield players.</li>
+          <li><b>Casts or braces</b> that could be a danger must be cleared by the referee before kick-off.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="yt-source">A short summary of the Youth Framework Playing Rules 2026. If anything differs, the official rules apply.</p>
+  </section>
+
   <section class="section yt-cta registration-box pd-reveal" id="ytCta">
     <span class="home-section-label">GET INVOLVED</span>
     <h2 id="ytEoiHeading">Register Your Interest</h2>
-    <p id="ytEoiText">It takes about a minute. Tell us who you are and which team you are interested in.</p>
+    <p id="ytEoiText">It takes about a minute. We just need the player's name and age, and a parent's contact number.</p>
     <div class="yt-cta-buttons">
-      <a class="registration-button" id="ytEoiBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdGhNtGwSaTOu9NTs4q01jJy6tP_Dt1vS5qHCrOfolgIQykEQ/viewform?usp=sharing&amp;ouid=102688686813723825472" target="_blank" rel="noopener noreferrer">Register Your Interest</a>
+      <a class="registration-button" id="ytEoiBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdGhNtGwSaTOu9NTs4q01jJy6tP_Dt1vS5qHCrOfolgIQykEQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Register Your Interest</a>
+      <a class="registration-button" href="player-development.html">See The Full Pathway</a>
       <a class="registration-button" href="teams.html">All Teams</a>
     </div>
     <p class="yt-note" id="ytEoiNote">Opens a Google Form in a new tab.</p>
@@ -96,18 +244,91 @@ body.yt-page::before { content: ""; position: fixed; inset: 0; z-index: -1; poin
 </footer>
 
 <script>
+/* The key points in the scroll section. Edit the words here; add or remove a line and the rest adjusts itself.
+   big = the giant text, label = the short word under the bar. */
+var KEY_POINTS = [
+  { big: "11v11", label: "11v11", title: "The full game", text: "Eleven players a side on a big pitch with full-size goals. It is the same game our senior teams play." },
+  { big: "Growth", label: "Growth", title: "Development over winning", text: "Results count now, but getting better comes first. Players get time on the ball, time on the pitch and room to learn." },
+  { big: "Pathway", label: "Men's team", title: "Into our men's team", text: "Youth football links our juniors to senior football. From here the next steps are Bay Division 1, then the men's team." }
+];
+
 (function () {
+  "use strict";
+
+  /* ---------- Fade things in as they come into view (also used by content.js) ---------- */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
-  }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }) : null;
+  }, { threshold: 0.05, rootMargin: "0px 0px -5% 0px" }) : null;
   window.pdObserve = function (scope) {
     (scope || document).querySelectorAll(".pd-reveal:not(.in)").forEach(function (n) {
       if (io) { io.observe(n); } else { n.classList.add("in"); }
     });
   };
   window.pdObserve();
+
+  /* ---------- Scroll section (same feature as the Player Development page) ---------- */
+  var g = function (id) { return document.getElementById(id); };
+  var root = document.documentElement, navbar = g("navbar");
+  var path = g("ytPath"), stick = g("ytStick"), hero = g("ytHero"), heroInner = g("ytHeroInner");
+  var stages = g("ytStages"), bars = g("ytBars"), labels = g("ytLabels");
+  var N = KEY_POINTS.length, current = -1, ticking = false;
+
+  function add(parent, tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text) { e.textContent = text; }
+    parent.appendChild(e);
+    return e;
+  }
+
+  path.style.setProperty("--n", N);
+  KEY_POINTS.forEach(function (k, i) {
+    var s = add(stages, "div", "yt-stage");
+    add(s, "div", "yt-big", k.big);
+    add(s, "h3", "", k.title);
+    add(s, "p", "", k.text);
+    add(bars, "i").style.setProperty("--h", (22 + i * (78 / Math.max(N - 1, 1))) + "%");
+    add(labels, "span", "", k.label);
+  });
+
+  function setStage(idx) {
+    if (idx === current) { return; }
+    current = idx;
+    for (var i = 0; i < N; i++) {
+      stages.children[i].className = "yt-stage" + (i === idx ? " on" : (i < idx ? " past" : ""));
+      bars.children[i].className = ((i <= idx ? "unlocked " : "") + (i === idx ? "on" : "")).trim();
+      labels.children[i].className = i === idx ? "on" : "";
+    }
+    g("ytCount").textContent = "Key point " + (idx + 1) + " of " + N;
+  }
+
+  function update() {
+    ticking = false;
+    var navH = navbar.offsetHeight;
+    root.style.setProperty("--nav", navH + "px");
+
+    var total = path.offsetHeight - stick.offsetHeight;
+    var p = total > 0 ? (navH - path.getBoundingClientRect().top) / total : 0;
+    p = Math.max(0, Math.min(1, p));
+    setStage(Math.min(N - 1, Math.floor(p * N)));
+    g("ytMeter").style.transform = "scaleX(" + p.toFixed(3) + ")";
+
+    /* Hero fades and drifts as you scroll away */
+    var h = hero.offsetHeight, y = window.pageYOffset || 0;
+    if (h && y <= h) {
+      var hp = y / h;
+      heroInner.style.opacity = String(Math.max(0, 1 - hp * 1.15));
+      heroInner.style.transform = "translateY(" + (hp * 70).toFixed(1) + "px) scale(" + (1 - hp * 0.07).toFixed(3) + ")";
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  window.addEventListener("load", update);
+  update();
 })();
 </script>
 <script src="https://coteese.github.io/ngongotaha-data/content.js"></script>
